@@ -11,6 +11,7 @@ namespace Modules.Product.Application.UseCase.Products.Commands;
 
 public sealed class AddProductFavoriteCommandHandler(
     IProductFavoriteCommandRepository favoriteRepository,
+    IProductFavoriteQueryRepository favoriteQueryRepository,
     IProductQueryRepository productQueryRepository)
     : ICommandHandler<AddProductFavoriteCommand, bool>
 {
@@ -24,7 +25,7 @@ public sealed class AddProductFavoriteCommandHandler(
         if (product is null)
             return Result.NotFound("محصول موردنظر پیدا نشد.");
 
-        var favorite = await favoriteRepository.GetByUserAndProductAsync(
+        var favorite = await favoriteQueryRepository.GetByUserAndProductAsync(
             command.UserId,
             command.ProductId,
             cancellationToken);

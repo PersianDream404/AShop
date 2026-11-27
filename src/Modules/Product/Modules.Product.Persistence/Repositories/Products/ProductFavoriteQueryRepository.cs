@@ -29,4 +29,15 @@ public sealed class ProductFavoriteQueryRepository : IProductFavoriteQueryReposi
             .Select(ProductMapper.ToGetAllDto())
             .ToListAsync(cancellationToken);
     }
+
+    public Task<ProductFavorite?> GetByUserAndProductAsync(
+        long userId,
+        long productId,
+        CancellationToken cancellationToken = default)
+    {
+        return _context.Set<ProductFavorite>()
+            .FirstOrDefaultAsync(
+                favorite => favorite.UserId == userId && favorite.ProductId == productId,
+                cancellationToken);
+    }
 }

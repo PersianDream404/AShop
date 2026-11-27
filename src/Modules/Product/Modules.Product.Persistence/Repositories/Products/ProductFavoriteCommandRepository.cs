@@ -16,14 +16,5 @@ public sealed class ProductFavoriteCommandRepository
         _productContext = context;
     }
 
-    public Task<ProductFavorite?> GetByUserAndProductAsync(
-        long userId,
-        long productId,
-        CancellationToken cancellationToken = default)
-    {
-        return _productContext.Set<ProductFavorite>()
-            .FirstOrDefaultAsync(
-                favorite => favorite.UserId == userId && favorite.ProductId == productId,
-                cancellationToken);
-    }
+
 }
