@@ -1,7 +1,7 @@
 using Microsoft.AspNetCore.Http;
 using System.Security.Claims;
 
-namespace Modules.Product.Presentation.Endpoints.Products;
+namespace Modules.Product.Presentation.Endpoints.ProductFavorite;
 
 internal static class FavoriteEndpointHelpers
 {

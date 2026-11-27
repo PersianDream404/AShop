@@ -7,15 +7,15 @@ using Microsoft.AspNetCore.Routing;
 using Modules.Product.Application.Contract.UseCase.Products.Commands;
 using SharedKernel.Interface;
 
-namespace Modules.Product.Presentation.Endpoints.Products.Write;
+namespace Modules.Product.Presentation.Endpoints.ProductFavorite.Write;
 
-public static class AddProductFavoriteEndpoint
+public static class RemoveProductFavoriteEndpoint
 {
     public sealed class EndPoint : BaseEndpoint, IEndpoint
     {
         public void MapEndpoint(IEndpointRouteBuilder app)
         {
-            app.MapPut($"{ApiInfo.Prefix}/{{productId:long}}/favorite", async (
+            app.MapDelete($"{ApiInfo.Prefix}/{{productId:long}}/favorite", async (
                 long productId,
                 HttpContext httpContext,
                 [FromServices] ICommandBus commandBus,
@@ -24,14 +24,14 @@ public static class AddProductFavoriteEndpoint
                 if (!FavoriteEndpointHelpers.TryGetUserId(httpContext, out var userId))
                     return Unauthorized();
 
-                var result = await commandBus.Send<AddProductFavoriteCommand, bool>(
-                    new AddProductFavoriteCommand(userId, productId),
+                var result = await commandBus.Send<RemoveProductFavoriteCommand, bool>(
+                    new RemoveProductFavoriteCommand(userId, productId),
                     cancellationToken);
 
                 if (!result.IsSuccess)
                     return BadRequest(result.GetErrorMessage());
 
-                return Ok("محصول به علاقه‌مندی‌ها اضافه شد.");
+                return Ok("محصول از علاقه‌مندی‌ها حذف شد.");
             })
             .RequireAuthorization()
             .WithTags(ApiInfo.Tag);
