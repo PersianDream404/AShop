@@ -119,6 +119,23 @@ public class OrderQueryRepository : QueryRepository<OrderEntity>, IOrderQueryRep
         
     }
 
+    public async Task<OrderDto?> GetActiveOrderByCartIdProjectedAsync(
+        long cartId,
+        long userId,
+        CancellationToken cancellationToken = default)
+    {
+        return await _context.Orders
+            .AsNoTracking()
+            .Where(order =>
+                order.ShoppingCartId == cartId &&
+                order.ShoppingCart.UserId == userId &&
+                order.OrderStatus == OrderStatus.PendingPayment)
+            .OrderByDescending(order => order.CreatedAt)
+            .ThenByDescending(order => order.Id)
+            .Select(OrderMapper.ToGetByIdDto())
+            .FirstOrDefaultAsync(cancellationToken);
+    }
+
 
     public async Task<decimal> GetTotalAmountByItemsAsync(long orderId)
     {

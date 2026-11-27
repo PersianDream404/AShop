@@ -110,6 +110,7 @@ src/Modules/Order/
 - `Modules.Order.Domain/Entities/OrderItem.cs` - Order item domain model
 
 **To Understand the API:**
+- `Modules.Order.Presentation/Endpoints/Orders/Read/GetActiveOrderByCartIdEndpoint.cs` - Active pending order for the current user's cart
 - `Modules.Order.Presentation/Endpoints/Orders/Write/OrderWriteEndpoints.cs` - Order write operations
 - `Modules.Order.Presentation/Endpoints/Orders/Read/OrderReadEndpoints.cs` - Order read operations
 - `Modules.Order.Presentation/Endpoints/ShoppingCarts/Write/ShoppingCartWriteEndpoints.cs` - Cart write operations

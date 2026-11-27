@@ -12,6 +12,10 @@ public interface IOrderQueryRepository : IQueryRepository<OrderEntity>
 {
 
     Task<OrderEntity?> GetByCartIdAsync(long cartId, CancellationToken cancellationToken = default);
+    Task<OrderDto?> GetActiveOrderByCartIdProjectedAsync(
+        long cartId,
+        long userId,
+        CancellationToken cancellationToken = default);
     Task<IEnumerable<OrderEntity>> GetByUserIdAsync(long userId, CancellationToken cancellationToken = default);
     Task<IEnumerable<OrderEntity>> GetBySessionIdAsync(Guid sessionId, CancellationToken cancellationToken = default);
     Task<IEnumerable<OrderDto>> GetAllProjectedAsync(CancellationToken cancellationToken = default);
