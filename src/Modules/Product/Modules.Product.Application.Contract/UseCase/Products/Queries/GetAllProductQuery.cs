@@ -9,3 +9,5 @@ public record GetAllProductQuery(GetAllProductRequestDto request) : IQuery<Paged
 public record GetSelectListProductQuery(GetSelectListProductRequestDto request) :
     IQuery<PagedList<GetSelectListProductResponseDto>>;
 public record GetByIdProductQuery(long Id) : IQuery<GetByIdProductResponseDto>;
+public record GetProductFavoritesQuery(long UserId) :
+    IQuery<IReadOnlyList<GetAllProductResponseDto>>;

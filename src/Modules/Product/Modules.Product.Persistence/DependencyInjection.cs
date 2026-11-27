@@ -21,6 +21,7 @@ using Modules.Product.Persistence.Repositories.Colors;
 using Modules.Product.Persistence.Repositories.FeaturesCategorys;
 using Modules.Product.Persistence.Repositories.FeaturesValuess;
 using Modules.Product.Persistence.Repositories.ProductFeaturess;
+using Modules.Product.Persistence.Repositories.Products;
 using Modules.Product.Persistence.Repositories.Users;
 using Infrastructure.Migrations;
 using SharedKernel.Constants;
@@ -66,6 +67,8 @@ public static class DependencyInjection
 
         services.AddScoped<IProductCommandRepository, ProductCommandRepository>();
         services.AddScoped<IProductQueryRepository, ProductQueryRepository>();
+        services.AddScoped<IProductFavoriteCommandRepository, ProductFavoriteCommandRepository>();
+        services.AddScoped<IProductFavoriteQueryRepository, ProductFavoriteQueryRepository>();
 
 
 

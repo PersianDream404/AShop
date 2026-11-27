@@ -1,0 +1,32 @@
+using Identity.Persistence.Context;
+using Microsoft.EntityFrameworkCore;
+using Modules.Product.Application.Contract.DTOs.Products.GetAll;
+using Modules.Product.Application.Contract.Interface.Products;
+using Modules.Product.Domain.Entities.Products;
+using Modules.Product.Persistence.Mapper.Brands;
+
+namespace Modules.Product.Persistence.Repositories.Products;
+
+public sealed class ProductFavoriteQueryRepository : IProductFavoriteQueryRepository
+{
+    private readonly ProductReadDbContext _context;
+
+    public ProductFavoriteQueryRepository(ProductReadDbContext context)
+    {
+        _context = context;
+    }
+
+    public async Task<IReadOnlyList<GetAllProductResponseDto>> GetByUserIdAsync(
+        long userId,
+        CancellationToken cancellationToken = default)
+    {
+        return await _context.Set<ProductFavorite>()
+            .AsNoTracking()
+            .Where(favorite => favorite.UserId == userId && !favorite.Product.Deleted)
+            .OrderByDescending(favorite => favorite.CreatedAt)
+            .ThenByDescending(favorite => favorite.Id)
+            .Select(favorite => favorite.Product)
+            .Select(ProductMapper.ToGetAllDto())
+            .ToListAsync(cancellationToken);
+    }
+}
