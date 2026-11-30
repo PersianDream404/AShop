@@ -100,6 +100,40 @@ Adjust names and folders to match the neighboring feature in the same module.
 - Review generated migration operations before keeping them. Treat `DropColumn`, `DropTable`, and narrowing/required `AlterColumn` operations as potentially destructive; do not apply them without confirming the data and intended behavior.
 - Do not suppress `PendingModelChangesWarning`. Generate the missing migration and verify that it represents the intended model change.
 
+## Unit tests
+
+After implementing a backend feature, add focused Unit Tests before considering the work complete.
+
+- Keep tests in `tests/Ashop.UnitTest/` using xUnit facts.
+- Use FluentAssertions for result and value assertions and Moq for application dependencies.
+- Reference the affected Application project from `Ashop.UnitTest.csproj`; add module project references only when domain or contract types used by the tests are not already exposed through that project.
+- Keep one feature or behavior under test per test class or file.
+- Cover the handler's success path and meaningful failure branches, including missing resources, duplicate/existing data, invalid domain state, and repository non-execution paths.
+- Test domain factories and validators when the feature introduces or changes business rules.
+- Use `CancellationToken.None` for direct handler tests and verify repository calls with `It.IsAny<CancellationToken>()`.
+- Assert `Ardalis.Result` status and value explicitly; do not turn business failures into success-shaped test expectations.
+- If a test requires a new package, add its version to `Directory.Packages.props` and reference it through the test project using central package management.
+- Do not replace existing tests merely to make a suite pass; remove or rewrite placeholder tests only when adding real coverage.
+
+## k6 load tests
+
+After implementing a backend feature with HTTP endpoints, add focused k6 tests before considering the work complete.
+
+- Keep k6 scripts in `tests/k6/`; use one script per endpoint or feature scenario.
+- Exercise the real HTTP route and use environment variables for the base URL and authentication data, for example `BASE_URL` and `ACCESS_TOKEN`.
+- Keep smoke and load behavior in explicit scenarios; do not use only a hard-coded fixed VU count.
+- Include thresholds for HTTP errors and response time, such as `http_req_failed: ['rate<0.01']` and `http_req_duration: ['p(95)<500']`.
+- Use `check()` for required status codes and response fields, and group logically related requests with `group()`.
+- Add setup data or request payloads as environment variables or from `setup()`; never commit real credentials or secrets.
+- Clean up test-created resources when the endpoint behavior requires it.
+- Start the Web application, then run the smallest relevant k6 script before completion:
+
+  ```powershell
+  k6 run tests/k6/<feature>.js
+  ```
+
+- Add scenarios for normal success, validation or authorization failures, missing resources, and duplicate or idempotent operations when supported by the endpoint.
+
 ## Verification
 
 After implementation:
@@ -107,3 +141,4 @@ After implementation:
 1. Build the smallest affected project; build the Web project when shared wiring or module registration changes.
 2. Verify new endpoints, commands, handlers, and repository implementations are discovered and registered through the existing module scanning and DI patterns.
 3. If a migration is created, inspect both `Up` and `Down` and verify the model snapshot was updated.
+4. Run `dotnet test tests/Ashop.UnitTest/Ashop.UnitTest.csproj --nologo` and fix the implementation or tests until all Unit Tests pass.
