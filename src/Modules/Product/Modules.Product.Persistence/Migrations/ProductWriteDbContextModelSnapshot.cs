@@ -17,7 +17,7 @@ namespace Modules.Product.Persistence.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "10.0.1")
+                .HasAnnotation("ProductVersion", "10.0.5")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
@@ -407,17 +407,28 @@ namespace Modules.Product.Persistence.Migrations
                     b.Property<long>("ProductId")
                         .HasColumnType("bigint");
 
-                    b.Property<long>("UserId")
+                    b.Property<Guid?>("SessionId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<long?>("UserId")
                         .HasColumnType("bigint");
 
                     b.HasKey("Id");
 
                     b.HasIndex("ProductId");
 
-                    b.HasIndex("UserId", "ProductId")
-                        .IsUnique();
+                    b.HasIndex("SessionId", "ProductId")
+                        .IsUnique()
+                        .HasFilter("[SessionId] IS NOT NULL");
 
-                    b.ToTable("ProductFavorites", (string)null);
+                    b.HasIndex("UserId", "ProductId")
+                        .IsUnique()
+                        .HasFilter("[UserId] IS NOT NULL");
+
+                    b.ToTable("ProductFavorites", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_ProductFavorites_Owner", "([UserId] IS NOT NULL AND [SessionId] IS NULL) OR ([UserId] IS NULL AND [SessionId] IS NOT NULL)");
+                        });
                 });
 
             modelBuilder.Entity("Modules.Product.Domain.Entities.Products.ProductGallery", b =>

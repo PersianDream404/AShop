@@ -40,4 +40,29 @@ public sealed class ProductFavoriteQueryRepository : IProductFavoriteQueryReposi
                 favorite => favorite.UserId == userId && favorite.ProductId == productId,
                 cancellationToken);
     }
+
+    public async Task<IReadOnlyList<GetAllProductResponseDto>> GetBySessionIdAsync(
+        Guid sessionId,
+        CancellationToken cancellationToken = default)
+    {
+        return await _context.Set<ProductFavorite>()
+            .AsNoTracking()
+            .Where(favorite => favorite.SessionId == sessionId && !favorite.Product.Deleted)
+            .OrderByDescending(favorite => favorite.CreatedAt)
+            .ThenByDescending(favorite => favorite.Id)
+            .Select(favorite => favorite.Product)
+            .Select(ProductMapper.ToGetAllDto())
+            .ToListAsync(cancellationToken);
+    }
+
+    public Task<ProductFavorite?> GetBySessionAndProductAsync(
+        Guid sessionId,
+        long productId,
+        CancellationToken cancellationToken = default)
+    {
+        return _context.Set<ProductFavorite>()
+            .FirstOrDefaultAsync(
+                favorite => favorite.SessionId == sessionId && favorite.ProductId == productId,
+                cancellationToken);
+    }
 }

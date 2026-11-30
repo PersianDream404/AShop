@@ -13,4 +13,13 @@ public interface IProductFavoriteQueryRepository
         long userId,
         long productId,
         CancellationToken cancellationToken = default);
+
+    Task<IReadOnlyList<GetAllProductResponseDto>> GetBySessionIdAsync(
+        Guid sessionId,
+        CancellationToken cancellationToken = default);
+
+    Task<ProductFavorite?> GetBySessionAndProductAsync(
+        Guid sessionId,
+        long productId,
+        CancellationToken cancellationToken = default);
 }
