@@ -12,4 +12,25 @@ public sealed class FooterSettingsEntity : BaseEntityIdentity
     public string? MobilePhone { get; set; }
     public ICollection<FooterQuickLinkEntity> QuickLinks { get; set; } = [];
     public ICollection<FooterSocialNetworkEntity> SocialNetworks { get; set; } = [];
+
+    public void Active() => Status = true;
+
+    public void UpdateFrom(FooterSettingsEntity settings)
+    {
+        LogoAddress = settings.LogoAddress;
+        Title = settings.Title;
+        LandlinePhone = settings.LandlinePhone;
+        MobilePhone = settings.MobilePhone;
+        Active();
+
+        foreach (var link in QuickLinks)
+            link.SoftDelete();
+        foreach (var network in SocialNetworks)
+            network.SoftDelete();
+
+        foreach (var link in settings.QuickLinks)
+            QuickLinks.Add(link);
+        foreach (var network in settings.SocialNetworks)
+            SocialNetworks.Add(network);
+    }
 }

@@ -22,25 +22,12 @@ public sealed class FooterSettingsCommandRepository(SettingsWriteDbContext conte
 
         if (existing is null)
         {
+            settings.Active();
             await context.FooterSettings.AddAsync(settings, cancellationToken);
         }
         else
         {
-            existing.LogoAddress = settings.LogoAddress;
-            existing.Title = settings.Title;
-            existing.LandlinePhone = settings.LandlinePhone;
-            existing.MobilePhone = settings.MobilePhone;
-            existing.Status = settings.Status;
-
-            foreach (var link in existing.QuickLinks)
-                link.Deleted = true;
-            foreach (var network in existing.SocialNetworks)
-                network.Deleted = true;
-
-            foreach (var link in settings.QuickLinks)
-                existing.QuickLinks.Add(link);
-            foreach (var network in settings.SocialNetworks)
-                existing.SocialNetworks.Add(network);
+            existing.UpdateFrom(settings);
         }
 
         await context.SaveChangesAsync(cancellationToken);

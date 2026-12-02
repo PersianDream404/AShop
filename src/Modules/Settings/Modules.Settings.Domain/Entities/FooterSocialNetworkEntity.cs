@@ -11,4 +11,6 @@ public sealed class FooterSocialNetworkEntity : BaseEntityIdentity
     public int Order { get; set; }
     public long FooterSettingsId { get; set; }
     public FooterSettingsEntity FooterSettings { get; set; } = null!;
+
+    public void SoftDelete() => Deleted = true;
 }
