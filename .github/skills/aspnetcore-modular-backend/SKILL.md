@@ -91,6 +91,9 @@ Adjust names and folders to match the neighboring feature in the same module.
 - Keep command and query repository implementations in separate Persistence files.
 - Reuse the module's generic `CommandRepository<TEntity>` or `QueryRepository<TEntity>` where the context type and behavior are compatible. If they are not compatible, add a module-specific generic base in Persistence rather than changing unrelated modules.
 - Keep EF Core access and persistence details out of Presentation and handlers.
+- Put manual entity-to-DTO projections in a module-specific `Persistence/Mapper` class, preferably as `Expression<Func<TEntity, TDto>>` projections used by query repositories with `Select`; do not construct DTOs inline in repository queries.
+- Keep repositories focused on data access and orchestration. Put state changes in Domain entities: use entity methods such as `Active()` and `SoftDelete()` rather than setting `Status` or `Deleted` directly in repositories.
+- Put aggregate updates in aggregate-root methods such as `UpdateFrom(...)`; these methods should update scalar state and coordinate child soft-deletion/replacement. Repositories should load the aggregate, call its domain method, and save changes rather than copying fields or mutating child state themselves.
 
 ## EF Core migrations
 
