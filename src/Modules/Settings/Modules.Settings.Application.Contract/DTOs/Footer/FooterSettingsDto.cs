@@ -1,0 +1,11 @@
+namespace Modules.Settings.Application.Contract.DTOs.Footer;
+
+public sealed class FooterSettingsDto
+{
+    public string? LogoAddress { get; set; }
+    public string? Title { get; set; }
+    public string? LandlinePhone { get; set; }
+    public string? MobilePhone { get; set; }
+    public List<FooterQuickLinkDto> QuickLinks { get; set; } = [];
+    public List<FooterSocialNetworkDto> SocialNetworks { get; set; } = [];
+}

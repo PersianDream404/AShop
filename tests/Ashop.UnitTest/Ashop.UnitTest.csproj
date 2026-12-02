@@ -17,6 +17,9 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\src\Modules\Product\Modules.Product.Application\Modules.Product.Application.csproj" />
+    <ProjectReference Include="..\..\src\Modules\Identity\Identity.Application\Identity.Application.csproj" />
+    <ProjectReference Include="..\..\src\Modules\Settings\Modules.Settings.Application\Modules.Settings.Application.csproj" />
+    <ProjectReference Include="..\..\src\Modules\Settings\Modules.Settings.Persistence\Modules.Settings.Persistence.csproj" />
   </ItemGroup>
 
   <ItemGroup>

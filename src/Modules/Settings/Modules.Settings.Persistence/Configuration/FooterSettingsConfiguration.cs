@@ -1,0 +1,37 @@
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using Modules.Settings.Domain.Entities;
+
+namespace Modules.Settings.Persistence.Configuration;
+
+public sealed class FooterSettingsConfiguration : IEntityTypeConfiguration<FooterSettingsEntity>
+{
+    public void Configure(EntityTypeBuilder<FooterSettingsEntity> builder)
+    {
+        builder.ToTable("FooterSettings");
+        builder.HasKey(settings => settings.Id);
+        builder.Property(settings => settings.Id).ValueGeneratedNever();
+
+        builder.Property(settings => settings.LogoAddress).HasMaxLength(1000);
+        builder.Property(settings => settings.Title).HasMaxLength(200);
+        builder.Property(settings => settings.LandlinePhone).HasMaxLength(30);
+        builder.Property(settings => settings.MobilePhone).HasMaxLength(30);
+
+        builder.HasMany(settings => settings.QuickLinks)
+            .WithOne(link => link.FooterSettings)
+            .HasForeignKey(link => link.FooterSettingsId)
+            .OnDelete(DeleteBehavior.Cascade);
+
+        builder.HasMany(settings => settings.SocialNetworks)
+            .WithOne(network => network.FooterSettings)
+            .HasForeignKey(network => network.FooterSettingsId)
+            .OnDelete(DeleteBehavior.Cascade);
+
+        builder.HasData(new FooterSettingsEntity
+        {
+            Id = FooterSettingsEntity.SingletonId,
+            Deleted = false,
+            Status = true
+        });
+    }
+}

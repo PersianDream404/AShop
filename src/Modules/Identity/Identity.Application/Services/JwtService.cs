@@ -39,7 +39,7 @@ public class JwtService(IOptions<JwtSetting> options) : IJwtService,IScopedDepen
         };
         foreach (var role in roles)
         {
-            claims.Add(new(CustomClaims.AccessLevel, nameof(role)));
+            claims.Add(new(ClaimTypes.Role, role));
         }
 
         var token = GenerateToken(claims, expiredDate, secretKey);

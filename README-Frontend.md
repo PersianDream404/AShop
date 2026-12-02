@@ -19,6 +19,42 @@
 
 در مثال‌های این سند، مقدار موردنیاز فرانت داخل `data` قرار دارد. پاسخ بعضی خطاها یا redirect پرداخت ممکن است این قالب را نداشته باشد.
 
+## تنظیمات فوتر سایت
+
+فوتر شامل عنوان و لوگو، شماره تلفن ثابت و موبایل، فهرست دسترسی سریع و فهرست شبکه‌های اجتماعی است. برای لینک‌ها و شبکه‌های اجتماعی امکان فعال‌سازی و مرتب‌سازی وجود دارد.
+
+| عملیات | روش و مسیر | دسترسی |
+|---|---|---|
+| دریافت فوتر برای نمایش سایت | `GET /api/Settings/Footer` | عمومی؛ فقط لینک‌ها و شبکه‌های فعال را به ترتیب نمایش برمی‌گرداند |
+| دریافت تنظیمات برای پنل مدیریت | `GET /api/Settings/Admin/Footer` | نیازمند Bearer token با نقش `Admin`؛ موارد غیرفعال نیز برمی‌گردند |
+| ذخیره یا جایگزینی تنظیمات فوتر | `PUT /api/Settings/Admin/Footer` | نیازمند Bearer token با نقش `Admin` |
+
+بدنه‌ی `PUT` کل تنظیمات فوتر را جایگزین می‌کند. برای افزودن، ویرایش یا حذف لینک یا شبکه اجتماعی، فهرست کامل مربوطه را ارسال کنید.
+
+```json
+{
+  "logoAddress": "/uploads/site/logo.png",
+  "title": "عنوان فوتر",
+  "landlinePhone": "02112345678",
+  "mobilePhone": "09123456789",
+  "quickLinks": [
+    { "title": "خانه", "address": "/", "isActive": true, "order": 1 },
+    { "title": "تماس با ما", "address": "/contact", "isActive": true, "order": 2 }
+  ],
+  "socialNetworks": [
+    {
+      "type": "Instagram",
+      "logoAddress": "/uploads/icons/instagram.svg",
+      "address": "https://instagram.com/example",
+      "isActive": true,
+      "order": 1
+    }
+  ]
+}
+```
+
+تنظیمات به‌صورت رابطه‌ای در جدول‌های `FooterSettings`، `FooterQuickLinks` و `FooterSocialNetworks` ذخیره می‌شود. migration ردیف تنظیم اصلی را ایجاد می‌کند؛ API سایت برای نمایش فوتر از `GET /api/Settings/Footer` استفاده می‌کند.
+
 ## ورود و پنل کاربر
 
 ### ثبت‌نام

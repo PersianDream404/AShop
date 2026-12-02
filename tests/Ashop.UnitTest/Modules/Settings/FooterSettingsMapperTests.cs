@@ -1,0 +1,48 @@
+using FluentAssertions;
+using Modules.Settings.Domain.Entities;
+using Modules.Settings.Persistence.Mapper.Footers;
+
+namespace Ashop.UnitTest.Modules.Settings;
+
+public sealed class FooterSettingsMapperTests
+{
+    [Fact]
+    public void ToDto_PublicMappingIncludesOnlyActiveItemsInConfiguredOrder()
+    {
+        var settings = CreateSettings();
+
+        var result = FooterSettingsMapper.ToDto(includeInactive: false).Compile()(settings);
+
+        result.QuickLinks.Select(link => link.Title).Should().Equal("خانه", "درباره");
+        result.SocialNetworks.Select(network => network.Type).Should().Equal("Instagram");
+    }
+
+    [Fact]
+    public void ToDto_AdminMappingIncludesInactiveItemsAndKeepsConfiguredOrder()
+    {
+        var settings = CreateSettings();
+
+        var result = FooterSettingsMapper.ToDto(includeInactive: true).Compile()(settings);
+
+        result.QuickLinks.Select(link => link.Title).Should().Equal("پنهان", "خانه", "درباره");
+        result.SocialNetworks.Select(network => network.Type).Should().Equal("Instagram", "WhatsApp");
+    }
+
+    private static FooterSettingsEntity CreateSettings()
+    {
+        return new FooterSettingsEntity
+        {
+            QuickLinks =
+            [
+                new FooterQuickLinkEntity { Title = "درباره", Address = "/about", Order = 2 },
+                new FooterQuickLinkEntity { Title = "خانه", Address = "/", Order = 1 },
+                new FooterQuickLinkEntity { Title = "پنهان", Address = "/hidden", IsActive = false, Order = 0 }
+            ],
+            SocialNetworks =
+            [
+                new FooterSocialNetworkEntity { Type = "WhatsApp", Address = "https://wa.me/x", IsActive = false, Order = 2 },
+                new FooterSocialNetworkEntity { Type = "Instagram", Address = "https://instagram.com/x", Order = 1 }
+            ]
+        };
+    }
+}

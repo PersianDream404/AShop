@@ -1,0 +1,48 @@
+using FluentValidation;
+using Modules.Settings.Application.Contract.UseCase.Footer.Commands;
+
+namespace Modules.Settings.Application.UseCase.Footer.Commands;
+
+public sealed class UpdateFooterSettingsCommandValidator
+    : AbstractValidator<UpdateFooterSettingsCommand>
+{
+    public UpdateFooterSettingsCommandValidator()
+    {
+        RuleFor(command => command.Settings)
+            .NotNull()
+            .WithMessage("اطلاعات تنظیمات فوتر الزامی است.");
+
+        When(command => command.Settings is not null, () =>
+        {
+            RuleFor(command => command.Settings.LogoAddress)
+                .MaximumLength(1000)
+                .WithMessage("نشانی لوگو نباید بیشتر از ۱۰۰۰ نویسه باشد.");
+
+            RuleFor(command => command.Settings.Title)
+                .MaximumLength(200)
+                .WithMessage("عنوان فوتر نباید بیشتر از ۲۰۰ نویسه باشد.");
+
+            RuleFor(command => command.Settings.LandlinePhone)
+                .MaximumLength(30)
+                .WithMessage("شماره تلفن ثابت نباید بیشتر از ۳۰ نویسه باشد.");
+
+            RuleFor(command => command.Settings.MobilePhone)
+                .MaximumLength(30)
+                .WithMessage("شماره موبایل نباید بیشتر از ۳۰ نویسه باشد.");
+
+            RuleFor(command => command.Settings.QuickLinks)
+                .NotNull()
+                .WithMessage("فهرست دسترسی سریع الزامی است.");
+
+            RuleFor(command => command.Settings.SocialNetworks)
+                .NotNull()
+                .WithMessage("فهرست شبکه‌های اجتماعی الزامی است.");
+
+            RuleForEach(command => command.Settings.QuickLinks)
+                .SetValidator(new FooterQuickLinkDtoValidator());
+
+            RuleForEach(command => command.Settings.SocialNetworks)
+                .SetValidator(new FooterSocialNetworkDtoValidator());
+        });
+    }
+}
