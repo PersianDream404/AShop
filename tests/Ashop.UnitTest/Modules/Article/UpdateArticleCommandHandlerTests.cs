@@ -19,7 +19,11 @@ public sealed class UpdateArticleCommandHandlerTests
             Id = 17,
             Title = "Old title",
             Slug = "old-slug",
-            CategoryId = 3,
+            ArticleCategories =
+            [
+                new ArticleCategoryEntity { CategoryId = 3 },
+                new ArticleCategoryEntity { CategoryId = 4 }
+            ],
             CreatedAt = createdAt,
             AuthorName = "Old author"
         };
@@ -29,7 +33,9 @@ public sealed class UpdateArticleCommandHandlerTests
             .Setup(value => value.GetTrackedByIdAsync(17, It.IsAny<CancellationToken>()))
             .ReturnsAsync(article);
         repository
-            .Setup(value => value.CategoryExistsAsync(9, It.IsAny<CancellationToken>()))
+            .Setup(value => value.CategoriesExistAsync(
+                It.IsAny<IReadOnlyCollection<long>>(),
+                It.IsAny<CancellationToken>()))
             .ReturnsAsync(true);
         repository
             .Setup(value => value.SlugExistsAsync("new-slug", 17, It.IsAny<CancellationToken>()))
@@ -50,7 +56,7 @@ public sealed class UpdateArticleCommandHandlerTests
                 ShortDescription = "New short description",
                 Content = "New article content",
                 ImageUrl = "/article.png",
-                CategoryId = 9,
+                CategoryIds = [9, 12],
                 IsPublish = true,
                 AuthorName = "New author"
             }),
@@ -60,7 +66,14 @@ public sealed class UpdateArticleCommandHandlerTests
         updatedArticle.Should().BeSameAs(article);
         article.Title.Should().Be("New title");
         article.Slug.Should().Be("new-slug");
-        article.CategoryId.Should().Be(9);
+        article.ArticleCategories
+            .Select(category => category.CategoryId)
+            .Should().Equal(9, 12);
+        repository.Verify(
+            value => value.CategoriesExistAsync(
+                It.Is<IReadOnlyCollection<long>>(ids => ids.SequenceEqual(new long[] { 9, 12 })),
+                It.IsAny<CancellationToken>()),
+            Times.Once);
         article.CreatedAt.Should().Be(createdAt);
         article.PublishedAt.Should().NotBeNull();
         article.AuthorName.Should().Be("New author");

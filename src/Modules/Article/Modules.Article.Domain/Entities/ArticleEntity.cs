@@ -9,11 +9,18 @@ public sealed class ArticleEntity : BaseEntityIdentity
     public string ShortDescription { get; set; } = string.Empty;
     public string Content { get; set; } = string.Empty;
     public string? ImageUrl { get; set; }
-    public long CategoryId { get; set; }
+    public ICollection<ArticleCategoryEntity> ArticleCategories { get; set; } = [];
     public DateTime CreatedAt { get; set; }
     public DateTime? PublishedAt { get; set; }
     public bool IsPublish { get; set; }
     public string AuthorName { get; set; } = string.Empty;
+
+    public void SetCategories(IEnumerable<long> categoryIds)
+    {
+        ArticleCategories.Clear();
+        foreach (var categoryId in categoryIds.Distinct())
+            ArticleCategories.Add(new ArticleCategoryEntity { CategoryId = categoryId });
+    }
 
     public void UpdateFrom(ArticleEntity article)
     {
@@ -22,7 +29,7 @@ public sealed class ArticleEntity : BaseEntityIdentity
         ShortDescription = article.ShortDescription;
         Content = article.Content;
         ImageUrl = article.ImageUrl;
-        CategoryId = article.CategoryId;
+        SetCategories(article.ArticleCategories.Select(category => category.CategoryId));
         PublishedAt = article.PublishedAt;
         IsPublish = article.IsPublish;
         AuthorName = article.AuthorName;

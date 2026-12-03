@@ -1,46 +1,52 @@
 using System.Linq.Expressions;
 using Modules.Article.Application.Contract.DTOs.Articles;
+using Modules.Article.Domain.Entities;
+using Modules.Article.Persistence.ReadModels;
 
 namespace Modules.Article.Persistence.Mapper.Articles;
 
 public static class ArticleMapper
 {
-    public static Expression<Func<ArticleReadModel, ArticleResponseDto>> ToDto()
+    public static Expression<Func<ArticleEntity, ArticleResponseDto>> ToDto()
     {
         return row => new ArticleResponseDto
         {
-            Id = row.Article.Id,
-            Title = row.Article.Title,
-            Slug = row.Article.Slug,
-            ShortDescription = row.Article.ShortDescription,
-            Content = row.Article.Content,
-            ImageUrl = row.Article.ImageUrl,
-            CategoryId = row.Article.CategoryId,
-            CategoryTitle = row.CategoryTitle,
-            CategorySlug = row.CategorySlug,
-            CreatedAt = row.Article.CreatedAt,
-            PublishedAt = row.Article.PublishedAt,
-            IsPublish = row.Article.IsPublish,
-            AuthorName = row.Article.AuthorName
+            Id = row.Id,
+            Title = row.Title,
+            Slug = row.Slug,
+            ShortDescription = row.ShortDescription,
+            Content = row.Content,
+            ImageUrl = row.ImageUrl,
+            CreatedAt = row.CreatedAt,
+            PublishedAt = row.PublishedAt,
+            IsPublish = row.IsPublish,
+            AuthorName = row.AuthorName
         };
     }
 
-    public static Expression<Func<ArticleReadModel, ArticleListItemDto>> ToListItemDto()
+    public static Expression<Func<ArticleEntity, ArticleListItemDto>> ToListItemDto()
     {
         return row => new ArticleListItemDto
         {
-            Id = row.Article.Id,
-            Title = row.Article.Title,
-            Slug = row.Article.Slug,
-            ShortDescription = row.Article.ShortDescription,
-            ImageUrl = row.Article.ImageUrl,
-            CategoryId = row.Article.CategoryId,
-            CategoryTitle = row.CategoryTitle,
-            CategorySlug = row.CategorySlug,
-            CreatedAt = row.Article.CreatedAt,
-            PublishedAt = row.Article.PublishedAt,
-            IsPublish = row.Article.IsPublish,
-            AuthorName = row.Article.AuthorName
+            Id = row.Id,
+            Title = row.Title,
+            Slug = row.Slug,
+            ShortDescription = row.ShortDescription,
+            ImageUrl = row.ImageUrl,
+            CreatedAt = row.CreatedAt,
+            PublishedAt = row.PublishedAt,
+            IsPublish = row.IsPublish,
+            AuthorName = row.AuthorName
+        };
+    }
+
+    public static Expression<Func<ArticleCategoryReadModel, ArticleCategoryDto>> ToCategoryDto()
+    {
+        return row => new ArticleCategoryDto
+        {
+            CategoryId = row.CategoryId,
+            Title = row.Title,
+            Slug = row.Slug
         };
     }
 }

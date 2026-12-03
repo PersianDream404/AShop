@@ -8,9 +8,7 @@ public sealed class ArticleResponseDto
     public string ShortDescription { get; set; } = string.Empty;
     public string Content { get; set; } = string.Empty;
     public string? ImageUrl { get; set; }
-    public long CategoryId { get; set; }
-    public string CategoryTitle { get; set; } = string.Empty;
-    public string CategorySlug { get; set; } = string.Empty;
+    public List<ArticleCategoryDto> Categories { get; set; } = [];
     public DateTime CreatedAt { get; set; }
     public DateTime? PublishedAt { get; set; }
     public bool IsPublish { get; set; }

@@ -10,5 +10,7 @@ public interface IArticleCommandRepository : ICommandRepository<ArticleEntity>
         string slug,
         long? excludedArticleId,
         CancellationToken cancellationToken);
-    Task<bool> CategoryExistsAsync(long categoryId, CancellationToken cancellationToken);
+    Task<bool> CategoriesExistAsync(
+        IReadOnlyCollection<long> categoryIds,
+        CancellationToken cancellationToken);
 }

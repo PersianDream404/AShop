@@ -102,7 +102,7 @@ export default function () {
         shortDescription: 'k6 article short description',
         content: 'k6 article content',
         imageUrl: null,
-        categoryId,
+        categoryIds: [categoryId],
         publishedAt: null,
         isPublish: false,
         authorName: 'k6',

@@ -17,7 +17,9 @@ public sealed class CreateArticleCommandHandlerTests
         ArticleEntity? persistedArticle = null;
         var repository = new Mock<IArticleCommandRepository>();
         repository
-            .Setup(value => value.CategoryExistsAsync(9, It.IsAny<CancellationToken>()))
+            .Setup(value => value.CategoriesExistAsync(
+                It.IsAny<IReadOnlyCollection<long>>(),
+                It.IsAny<CancellationToken>()))
             .ReturnsAsync(true);
         repository
             .Setup(value => value.SlugExistsAsync("sample-article", null, It.IsAny<CancellationToken>()))
@@ -45,7 +47,14 @@ public sealed class CreateArticleCommandHandlerTests
         result.Value.Should().Be(42);
         persistedArticle.Should().NotBeNull();
         persistedArticle!.Title.Should().Be("Article title");
-        persistedArticle.CategoryId.Should().Be(9);
+        persistedArticle.ArticleCategories
+            .Select(category => category.CategoryId)
+            .Should().Equal(9, 12);
+        repository.Verify(
+            value => value.CategoriesExistAsync(
+                It.Is<IReadOnlyCollection<long>>(ids => ids.SequenceEqual(new long[] { 9, 12 })),
+                It.IsAny<CancellationToken>()),
+            Times.Once);
         persistedArticle.AuthorName.Should().Be("Author");
         persistedArticle.IsPublish.Should().BeTrue();
         persistedArticle.CreatedAt.Should().BeOnOrAfter(beforeCall).And.BeOnOrBefore(afterCall);
@@ -53,11 +62,13 @@ public sealed class CreateArticleCommandHandlerTests
     }
 
     [Fact]
-    public async Task Handle_ReturnsInvalidWhenCategoryDoesNotExist()
+    public async Task Handle_ReturnsInvalidWhenACategoryDoesNotExist()
     {
         var repository = new Mock<IArticleCommandRepository>();
         repository
-            .Setup(value => value.CategoryExistsAsync(9, It.IsAny<CancellationToken>()))
+            .Setup(value => value.CategoriesExistAsync(
+                It.IsAny<IReadOnlyCollection<long>>(),
+                It.IsAny<CancellationToken>()))
             .ReturnsAsync(false);
         var handler = new CreateArticleCommandHandler(repository.Object);
 
@@ -78,7 +89,9 @@ public sealed class CreateArticleCommandHandlerTests
     {
         var repository = new Mock<IArticleCommandRepository>();
         repository
-            .Setup(value => value.CategoryExistsAsync(9, It.IsAny<CancellationToken>()))
+            .Setup(value => value.CategoriesExistAsync(
+                It.IsAny<IReadOnlyCollection<long>>(),
+                It.IsAny<CancellationToken>()))
             .ReturnsAsync(true);
         repository
             .Setup(value => value.SlugExistsAsync("sample-article", null, It.IsAny<CancellationToken>()))
@@ -103,7 +116,7 @@ public sealed class CreateArticleCommandHandlerTests
         Slug = "sample-article",
         ShortDescription = "Short description",
         Content = "Article content",
-        CategoryId = 9,
+        CategoryIds = [9, 12],
         IsPublish = true,
         AuthorName = "Author"
     };

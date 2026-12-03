@@ -19,8 +19,8 @@ public sealed class UpdateArticleCommandHandler(IArticleCommandRepository comman
 
         var request = command.Article;
 
-        if (!await commandRepository.CategoryExistsAsync(request.CategoryId, cancellationToken))
-            return Result.Invalid(new ValidationError("دسته‌بندی انتخاب‌شده وجود ندارد یا غیرفعال است."));
+        if (!await commandRepository.CategoriesExistAsync(request.CategoryIds, cancellationToken))
+            return Result.Invalid(new ValidationError("یک یا چند دسته‌بندی انتخاب‌شده وجود ندارد یا غیرفعال است."));
 
         if (await commandRepository.SlugExistsAsync(request.Slug, article.Id, cancellationToken))
             return Result.Invalid(new ValidationError("این اسلاگ قبلاً برای مقاله دیگری ثبت شده است."));
@@ -32,12 +32,12 @@ public sealed class UpdateArticleCommandHandler(IArticleCommandRepository comman
             ShortDescription = request.ShortDescription,
             Content = request.Content,
             ImageUrl = request.ImageUrl,
-            CategoryId = request.CategoryId,
             PublishedAt = request.PublishedAt
                 ?? (request.IsPublish ? article.PublishedAt ?? DateTime.UtcNow : null),
             IsPublish = request.IsPublish,
             AuthorName = request.AuthorName
         };
+        updatedArticle.SetCategories(request.CategoryIds);
 
         article.UpdateFrom(updatedArticle);
         await commandRepository.UpdateAsync(article, cancellationToken);

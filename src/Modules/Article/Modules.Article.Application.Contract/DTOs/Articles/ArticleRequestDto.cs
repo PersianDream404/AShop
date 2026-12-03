@@ -7,7 +7,7 @@ public sealed class ArticleRequestDto
     public string ShortDescription { get; set; } = string.Empty;
     public string Content { get; set; } = string.Empty;
     public string? ImageUrl { get; set; }
-    public long CategoryId { get; set; }
+    public List<long> CategoryIds { get; set; } = [];
     public DateTime? PublishedAt { get; set; }
     public bool IsPublish { get; set; }
     public string AuthorName { get; set; } = string.Empty;

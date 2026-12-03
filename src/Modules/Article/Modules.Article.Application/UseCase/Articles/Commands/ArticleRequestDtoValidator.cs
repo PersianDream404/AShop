@@ -30,9 +30,13 @@ public sealed class ArticleRequestDtoValidator : AbstractValidator<ArticleReques
             .MaximumLength(1000)
             .WithMessage("آدرس تصویر مقاله نباید بیشتر از ۱۰۰۰ نویسه باشد.");
 
-        RuleFor(article => article.CategoryId)
-            .GreaterThan(0)
-            .WithMessage("دسته‌بندی مقاله را انتخاب کنید.");
+        RuleFor(article => article.CategoryIds)
+            .NotNull()
+            .NotEmpty()
+            .Must(categoryIds => categoryIds is not null
+                && categoryIds.All(categoryId => categoryId > 0)
+                && categoryIds.Distinct().Count() == categoryIds.Count)
+            .WithMessage("حداقل یک دسته‌بندی معتبر و بدون تکرار برای مقاله انتخاب کنید.");
 
         RuleFor(article => article.AuthorName)
             .NotEmpty()

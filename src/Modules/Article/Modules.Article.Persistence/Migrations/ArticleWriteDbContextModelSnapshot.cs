@@ -22,6 +22,21 @@ namespace Modules.Article.Persistence.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("Modules.Article.Domain.Entities.ArticleCategoryEntity", b =>
+                {
+                    b.Property<long>("ArticleId")
+                        .HasColumnType("bigint");
+
+                    b.Property<long>("CategoryId")
+                        .HasColumnType("bigint");
+
+                    b.HasKey("ArticleId", "CategoryId");
+
+                    b.HasIndex("CategoryId");
+
+                    b.ToTable("ArticleCategories", (string)null);
+                });
+
             modelBuilder.Entity("Modules.Article.Domain.Entities.ArticleEntity", b =>
                 {
                     b.Property<long>("Id")
@@ -34,9 +49,6 @@ namespace Modules.Article.Persistence.Migrations
                         .IsRequired()
                         .HasMaxLength(150)
                         .HasColumnType("nvarchar(150)");
-
-                    b.Property<long>("CategoryId")
-                        .HasColumnType("bigint");
 
                     b.Property<string>("Content")
                         .IsRequired()
@@ -114,6 +126,20 @@ namespace Modules.Article.Persistence.Migrations
                         {
                             t.ExcludeFromMigrations();
                         });
+                });
+
+            modelBuilder.Entity("Modules.Article.Domain.Entities.ArticleCategoryEntity", b =>
+                {
+                    b.HasOne("Modules.Article.Domain.Entities.ArticleEntity", null)
+                        .WithMany("ArticleCategories")
+                        .HasForeignKey("ArticleId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Modules.Article.Domain.Entities.ArticleEntity", b =>
+                {
+                    b.Navigation("ArticleCategories");
                 });
 #pragma warning restore 612, 618
         }

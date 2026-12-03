@@ -9,5 +9,6 @@ public sealed class ArticleWriteDbContext(DbContextOptions<BaseDbContext> option
     : BaseDbContext(options)
 {
     public DbSet<ArticleEntity> Articles => Set<ArticleEntity>();
+    public DbSet<ArticleCategoryEntity> ArticleCategories => Set<ArticleCategoryEntity>();
     public DbSet<ProductCategoryReadModel> ProductCategories => Set<ProductCategoryReadModel>();
 }

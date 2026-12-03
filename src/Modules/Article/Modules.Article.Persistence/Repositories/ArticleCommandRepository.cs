@@ -13,7 +13,9 @@ public sealed class ArticleCommandRepository(ArticleWriteDbContext context)
         long id,
         CancellationToken cancellationToken)
     {
-        return context.Articles.SingleOrDefaultAsync(
+        return context.Articles
+            .Include(article => article.ArticleCategories)
+            .SingleOrDefaultAsync(
             article => article.Id == id,
             cancellationToken);
     }
@@ -31,10 +33,19 @@ public sealed class ArticleCommandRepository(ArticleWriteDbContext context)
             cancellationToken);
     }
 
-    public Task<bool> CategoryExistsAsync(long categoryId, CancellationToken cancellationToken)
+    public async Task<bool> CategoriesExistAsync(
+        IReadOnlyCollection<long> categoryIds,
+        CancellationToken cancellationToken)
     {
-        return context.ProductCategories.AnyAsync(
-            category => category.Id == categoryId && category.Status && !category.Deleted,
+        if (categoryIds.Count == 0 || categoryIds.Distinct().Count() != categoryIds.Count)
+            return false;
+
+        var existingCategoryCount = await context.ProductCategories.CountAsync(
+            category => categoryIds.Contains(category.Id)
+                && category.Status
+                && !category.Deleted,
             cancellationToken);
+
+        return existingCategoryCount == categoryIds.Count;
     }
 }

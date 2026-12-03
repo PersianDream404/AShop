@@ -22,6 +22,11 @@ public sealed class ArticleConfiguration : IEntityTypeConfiguration<ArticleEntit
         builder.HasIndex(article => article.Slug)
             .IsUnique();
 
+        builder.HasMany(article => article.ArticleCategories)
+            .WithOne()
+            .HasForeignKey(category => category.ArticleId)
+            .OnDelete(DeleteBehavior.Cascade);
+
         builder.Property(article => article.ShortDescription)
             .IsRequired()
             .HasMaxLength(500);
