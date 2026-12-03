@@ -39,7 +39,7 @@ public sealed class CreateArticleCommandHandlerTests
         var beforeCall = DateTime.UtcNow;
 
         var result = await handler.Handle(
-            new CreateArticleCommand(CreateRequest()),
+            new CreateArticleCommand(CreateRequest(), 73),
             CancellationToken.None);
 
         var afterCall = DateTime.UtcNow;
@@ -56,6 +56,7 @@ public sealed class CreateArticleCommandHandlerTests
                 It.IsAny<CancellationToken>()),
             Times.Once);
         persistedArticle.AuthorName.Should().Be("Author");
+        persistedArticle.AuthorId.Should().Be(73);
         persistedArticle.IsPublish.Should().BeTrue();
         persistedArticle.CreatedAt.Should().BeOnOrAfter(beforeCall).And.BeOnOrBefore(afterCall);
         persistedArticle.PublishedAt.Should().Be(persistedArticle.CreatedAt);
@@ -73,7 +74,7 @@ public sealed class CreateArticleCommandHandlerTests
         var handler = new CreateArticleCommandHandler(repository.Object);
 
         var result = await handler.Handle(
-            new CreateArticleCommand(CreateRequest()),
+            new CreateArticleCommand(CreateRequest(), 73),
             CancellationToken.None);
 
         result.Status.Should().Be(ResultStatus.Invalid);
@@ -99,7 +100,7 @@ public sealed class CreateArticleCommandHandlerTests
         var handler = new CreateArticleCommandHandler(repository.Object);
 
         var result = await handler.Handle(
-            new CreateArticleCommand(CreateRequest()),
+            new CreateArticleCommand(CreateRequest(), 73),
             CancellationToken.None);
 
         result.Status.Should().Be(ResultStatus.Invalid);

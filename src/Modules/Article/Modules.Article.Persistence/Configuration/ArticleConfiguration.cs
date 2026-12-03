@@ -41,5 +41,8 @@ public sealed class ArticleConfiguration : IEntityTypeConfiguration<ArticleEntit
         builder.Property(article => article.AuthorName)
             .IsRequired()
             .HasMaxLength(150);
+
+        builder.Property(article => article.AuthorId)
+            .IsRequired(false);
     }
 }

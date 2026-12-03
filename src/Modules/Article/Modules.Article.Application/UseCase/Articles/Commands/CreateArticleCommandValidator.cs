@@ -7,6 +7,10 @@ public sealed class CreateArticleCommandValidator : AbstractValidator<CreateArti
 {
     public CreateArticleCommandValidator()
     {
+        RuleFor(command => command.AuthorId)
+            .GreaterThan(0)
+            .WithMessage("شناسه نویسنده معتبر نیست.");
+
         RuleFor(command => command.Article)
             .NotNull()
             .SetValidator(new ArticleRequestDtoValidator());

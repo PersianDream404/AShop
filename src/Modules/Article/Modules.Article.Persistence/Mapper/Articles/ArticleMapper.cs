@@ -20,7 +20,8 @@ public static class ArticleMapper
             CreatedAt = row.CreatedAt,
             PublishedAt = row.PublishedAt,
             IsPublish = row.IsPublish,
-            AuthorName = row.AuthorName
+            AuthorName = row.AuthorName,
+            AuthorId = row.AuthorId
         };
     }
 
@@ -36,7 +37,8 @@ public static class ArticleMapper
             CreatedAt = row.CreatedAt,
             PublishedAt = row.PublishedAt,
             IsPublish = row.IsPublish,
-            AuthorName = row.AuthorName
+            AuthorName = row.AuthorName,
+            AuthorId = row.AuthorId
         };
     }
 

@@ -45,6 +45,9 @@ namespace Modules.Article.Persistence.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("Id"));
 
+                    b.Property<long?>("AuthorId")
+                        .HasColumnType("bigint");
+
                     b.Property<string>("AuthorName")
                         .IsRequired()
                         .HasMaxLength(150)

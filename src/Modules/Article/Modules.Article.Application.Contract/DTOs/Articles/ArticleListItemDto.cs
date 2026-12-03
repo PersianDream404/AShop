@@ -12,4 +12,5 @@ public sealed class ArticleListItemDto
     public DateTime? PublishedAt { get; set; }
     public bool IsPublish { get; set; }
     public string AuthorName { get; set; } = string.Empty;
+    public long? AuthorId { get; set; }
 }

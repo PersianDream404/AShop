@@ -33,6 +33,7 @@ public sealed class CreateArticleCommandHandler(IArticleCommandRepository comman
             PublishedAt = request.PublishedAt ?? (request.IsPublish ? now : null),
             IsPublish = request.IsPublish,
             AuthorName = request.AuthorName,
+            AuthorId = command.AuthorId,
             Status = true
         };
         article.SetCategories(request.CategoryIds);

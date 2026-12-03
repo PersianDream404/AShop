@@ -25,7 +25,8 @@ public sealed class UpdateArticleCommandHandlerTests
                 new ArticleCategoryEntity { CategoryId = 4 }
             ],
             CreatedAt = createdAt,
-            AuthorName = "Old author"
+            AuthorName = "Old author",
+            AuthorId = 73
         };
         ArticleEntity? updatedArticle = null;
         var repository = new Mock<IArticleCommandRepository>();
@@ -77,5 +78,6 @@ public sealed class UpdateArticleCommandHandlerTests
         article.CreatedAt.Should().Be(createdAt);
         article.PublishedAt.Should().NotBeNull();
         article.AuthorName.Should().Be("New author");
+        article.AuthorId.Should().Be(73);
     }
 }
