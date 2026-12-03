@@ -28,6 +28,7 @@ public sealed class UpdateFooterSettingsCommandHandlerTests
             Title = "فروشگاه",
             LandlinePhone = "02112345678",
             MobilePhone = "09123456789",
+            CompanyAddress = "تهران، خیابان نمونه",
             QuickLinksTitle = "دسترسی سریع",
             SocialNetworksTitle = "ما را دنبال کنید",
             QuickLinks =
@@ -48,6 +49,15 @@ public sealed class UpdateFooterSettingsCommandHandlerTests
                     Address = "https://instagram.com/example",
                     Order = 2
                 }
+            ],
+            CompanyDocuments =
+            [
+                new FooterCompanyDocumentDto
+                {
+                    Title = "اینماد",
+                    ImageAddress = "/enamad.png",
+                    Link = "https://trustseal.enamad.ir/?id=123"
+                }
             ]
         };
         var handler = new UpdateFooterSettingsCommandHandler(repository.Object);
@@ -63,10 +73,14 @@ public sealed class UpdateFooterSettingsCommandHandlerTests
         persistedSettings.Title.Should().Be(settings.Title);
         persistedSettings.LandlinePhone.Should().Be(settings.LandlinePhone);
         persistedSettings.MobilePhone.Should().Be(settings.MobilePhone);
+        persistedSettings.CompanyAddress.Should().Be(settings.CompanyAddress);
         persistedSettings.QuickLinksTitle.Should().Be(settings.QuickLinksTitle);
         persistedSettings.SocialNetworksTitle.Should().Be(settings.SocialNetworksTitle);
         persistedSettings.QuickLinks.Single().Address.Should().Be("/");
         persistedSettings.SocialNetworks.Single().LogoAddress.Should().Be("/instagram.svg");
+        persistedSettings.CompanyDocuments.Should().ContainSingle().Which.Title.Should().Be("اینماد");
+        persistedSettings.CompanyDocuments.Single().ImageAddress.Should().Be("/enamad.png");
+        persistedSettings.CompanyDocuments.Single().Link.Should().Be("https://trustseal.enamad.ir/?id=123");
         repository.Verify(
             value => value.ReplaceAsync(
                 It.IsAny<FooterSettingsEntity>(),

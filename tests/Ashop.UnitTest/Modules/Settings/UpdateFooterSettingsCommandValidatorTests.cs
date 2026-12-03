@@ -44,4 +44,23 @@ public sealed class UpdateFooterSettingsCommandValidatorTests
         result.IsValid.Should().BeFalse();
         result.Errors.Should().Contain(error => error.PropertyName.Contains("QuickLinksTitle"));
     }
+
+    [Fact]
+    public async Task Validate_RejectsCompanyDocumentWithoutImageAddressOrLink()
+    {
+        var command = new UpdateFooterSettingsCommand(new FooterSettingsDto
+        {
+            CompanyDocuments =
+            [
+                new FooterCompanyDocumentDto { Title = "اینماد" }
+            ]
+        });
+        var validator = new UpdateFooterSettingsCommandValidator();
+
+        var result = await validator.ValidateAsync(command);
+
+        result.IsValid.Should().BeFalse();
+        result.Errors.Should().Contain(error => error.PropertyName.Contains("ImageAddress"));
+        result.Errors.Should().Contain(error => error.PropertyName.Contains("Link"));
+    }
 }

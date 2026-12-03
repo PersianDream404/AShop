@@ -15,8 +15,16 @@ public sealed class FooterSettingsMapperTests
 
         result.QuickLinksTitle.Should().Be("دسترسی سریع");
         result.SocialNetworksTitle.Should().Be("ما را دنبال کنید");
+        result.CompanyAddress.Should().Be("تهران، خیابان نمونه");
         result.QuickLinks.Select(link => link.Title).Should().Equal("خانه", "درباره");
         result.SocialNetworks.Select(network => network.Type).Should().Equal("Instagram");
+        result.CompanyDocuments.Should().ContainSingle().Which.Should().BeEquivalentTo(
+            new
+            {
+                Title = "اینماد",
+                ImageAddress = "/enamad.png",
+                Link = "https://trustseal.enamad.ir/?id=123"
+            });
     }
 
     [Fact]
@@ -34,6 +42,7 @@ public sealed class FooterSettingsMapperTests
     {
         return new FooterSettingsEntity
         {
+            CompanyAddress = "تهران، خیابان نمونه",
             QuickLinksTitle = "دسترسی سریع",
             SocialNetworksTitle = "ما را دنبال کنید",
             QuickLinks =
@@ -46,6 +55,15 @@ public sealed class FooterSettingsMapperTests
             [
                 new FooterSocialNetworkEntity { Type = "WhatsApp", Address = "https://wa.me/x", IsActive = false, Order = 2 },
                 new FooterSocialNetworkEntity { Type = "Instagram", Address = "https://instagram.com/x", Order = 1 }
+            ],
+            CompanyDocuments =
+            [
+                new FooterCompanyDocumentEntity
+                {
+                    Title = "اینماد",
+                    ImageAddress = "/enamad.png",
+                    Link = "https://trustseal.enamad.ir/?id=123"
+                }
             ]
         };
     }

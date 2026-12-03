@@ -10,4 +10,5 @@ public sealed class SettingsReadDbContext(DbContextOptions<BaseDbContext> option
     public DbSet<FooterSettingsEntity> FooterSettings => Set<FooterSettingsEntity>();
     public DbSet<FooterQuickLinkEntity> FooterQuickLinks => Set<FooterQuickLinkEntity>();
     public DbSet<FooterSocialNetworkEntity> FooterSocialNetworks => Set<FooterSocialNetworkEntity>();
+    public DbSet<FooterCompanyDocumentEntity> FooterCompanyDocuments => Set<FooterCompanyDocumentEntity>();
 }

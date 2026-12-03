@@ -16,6 +16,7 @@ public sealed class FooterSettingsConfiguration : IEntityTypeConfiguration<Foote
         builder.Property(settings => settings.Title).HasMaxLength(200);
         builder.Property(settings => settings.LandlinePhone).HasMaxLength(30);
         builder.Property(settings => settings.MobilePhone).HasMaxLength(30);
+        builder.Property(settings => settings.CompanyAddress).HasMaxLength(1000);
         builder.Property(settings => settings.QuickLinksTitle).HasMaxLength(200);
         builder.Property(settings => settings.SocialNetworksTitle).HasMaxLength(200);
 
@@ -27,6 +28,11 @@ public sealed class FooterSettingsConfiguration : IEntityTypeConfiguration<Foote
         builder.HasMany(settings => settings.SocialNetworks)
             .WithOne(network => network.FooterSettings)
             .HasForeignKey(network => network.FooterSettingsId)
+            .OnDelete(DeleteBehavior.Cascade);
+
+        builder.HasMany(settings => settings.CompanyDocuments)
+            .WithOne(document => document.FooterSettings)
+            .HasForeignKey(document => document.FooterSettingsId)
             .OnDelete(DeleteBehavior.Cascade);
 
         builder.HasData(new FooterSettingsEntity

@@ -24,6 +24,7 @@ public sealed class UpdateFooterSettingsCommandHandler(
             Title = settings.Title,
             LandlinePhone = settings.LandlinePhone,
             MobilePhone = settings.MobilePhone,
+            CompanyAddress = settings.CompanyAddress,
             QuickLinksTitle = settings.QuickLinksTitle,
             SocialNetworksTitle = settings.SocialNetworksTitle,
             Status = true,
@@ -41,6 +42,12 @@ public sealed class UpdateFooterSettingsCommandHandler(
                 Address = network.Address,
                 IsActive = network.IsActive,
                 Order = network.Order
+            }).ToList(),
+            CompanyDocuments = settings.CompanyDocuments.Select(document => new FooterCompanyDocumentEntity
+            {
+                Title = document.Title,
+                ImageAddress = document.ImageAddress,
+                Link = document.Link
             }).ToList()
         };
 

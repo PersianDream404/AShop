@@ -30,6 +30,10 @@ public sealed class UpdateFooterSettingsCommandValidator
                 .MaximumLength(30)
                 .WithMessage("شماره موبایل نباید بیشتر از ۳۰ نویسه باشد.");
 
+            RuleFor(command => command.Settings.CompanyAddress)
+                .MaximumLength(1000)
+                .WithMessage("آدرس شرکت نباید بیشتر از ۱۰۰۰ نویسه باشد.");
+
             RuleFor(command => command.Settings.QuickLinksTitle)
                 .MaximumLength(200)
                 .WithMessage("عنوان فهرست دسترسی سریع نباید بیشتر از ۲۰۰ نویسه باشد.");
@@ -46,11 +50,18 @@ public sealed class UpdateFooterSettingsCommandValidator
                 .NotNull()
                 .WithMessage("فهرست شبکه‌های اجتماعی الزامی است.");
 
+            RuleFor(command => command.Settings.CompanyDocuments)
+                .NotNull()
+                .WithMessage("فهرست مدارک شرکت الزامی است.");
+
             RuleForEach(command => command.Settings.QuickLinks)
                 .SetValidator(new FooterQuickLinkDtoValidator());
 
             RuleForEach(command => command.Settings.SocialNetworks)
                 .SetValidator(new FooterSocialNetworkDtoValidator());
+
+            RuleForEach(command => command.Settings.CompanyDocuments)
+                .SetValidator(new FooterCompanyDocumentDtoValidator());
         });
     }
 }
