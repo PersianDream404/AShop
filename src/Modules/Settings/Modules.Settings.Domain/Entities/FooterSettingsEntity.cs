@@ -16,6 +16,7 @@ public sealed class FooterSettingsEntity : BaseEntityIdentity
     public ICollection<FooterQuickLinkEntity> QuickLinks { get; set; } = [];
     public ICollection<FooterSocialNetworkEntity> SocialNetworks { get; set; } = [];
     public ICollection<FooterCompanyDocumentEntity> CompanyDocuments { get; set; } = [];
+    public ICollection<FooterStoreBenefitEntity> StoreBenefits { get; set; } = [];
 
     public void Active() => Status = true;
 
@@ -36,6 +37,8 @@ public sealed class FooterSettingsEntity : BaseEntityIdentity
             network.SoftDelete();
         foreach (var document in CompanyDocuments)
             document.SoftDelete();
+        foreach (var benefit in StoreBenefits)
+            benefit.SoftDelete();
 
         foreach (var link in settings.QuickLinks)
             QuickLinks.Add(link);
@@ -43,5 +46,7 @@ public sealed class FooterSettingsEntity : BaseEntityIdentity
             SocialNetworks.Add(network);
         foreach (var document in settings.CompanyDocuments)
             CompanyDocuments.Add(document);
+        foreach (var benefit in settings.StoreBenefits)
+            StoreBenefits.Add(benefit);
     }
 }

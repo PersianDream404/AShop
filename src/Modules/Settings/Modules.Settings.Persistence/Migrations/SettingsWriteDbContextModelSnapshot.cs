@@ -196,6 +196,40 @@ namespace Modules.Settings.Persistence.Migrations
                     b.ToTable("FooterSocialNetworks", (string)null);
                 });
 
+            modelBuilder.Entity("Modules.Settings.Domain.Entities.FooterStoreBenefitEntity", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<bool>("Deleted")
+                        .HasColumnType("bit");
+
+                    b.Property<long>("FooterSettingsId")
+                        .HasColumnType("bigint");
+
+                    b.Property<string>("IconName")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<bool>("Status")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("nvarchar(150)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("FooterSettingsId");
+
+                    b.ToTable("FooterStoreBenefits", (string)null);
+                });
+
             modelBuilder.Entity("Modules.Settings.Domain.Entities.FooterCompanyDocumentEntity", b =>
                 {
                     b.HasOne("Modules.Settings.Domain.Entities.FooterSettingsEntity", "FooterSettings")
@@ -229,6 +263,17 @@ namespace Modules.Settings.Persistence.Migrations
                     b.Navigation("FooterSettings");
                 });
 
+            modelBuilder.Entity("Modules.Settings.Domain.Entities.FooterStoreBenefitEntity", b =>
+                {
+                    b.HasOne("Modules.Settings.Domain.Entities.FooterSettingsEntity", "FooterSettings")
+                        .WithMany("StoreBenefits")
+                        .HasForeignKey("FooterSettingsId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("FooterSettings");
+                });
+
             modelBuilder.Entity("Modules.Settings.Domain.Entities.FooterSettingsEntity", b =>
                 {
                     b.Navigation("CompanyDocuments");
@@ -236,6 +281,8 @@ namespace Modules.Settings.Persistence.Migrations
                     b.Navigation("QuickLinks");
 
                     b.Navigation("SocialNetworks");
+
+                    b.Navigation("StoreBenefits");
                 });
 #pragma warning restore 612, 618
         }

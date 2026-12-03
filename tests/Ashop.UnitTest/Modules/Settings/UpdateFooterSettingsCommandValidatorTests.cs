@@ -63,4 +63,22 @@ public sealed class UpdateFooterSettingsCommandValidatorTests
         result.Errors.Should().Contain(error => error.PropertyName.Contains("ImageAddress"));
         result.Errors.Should().Contain(error => error.PropertyName.Contains("Link"));
     }
+
+    [Fact]
+    public async Task Validate_RejectsStoreBenefitWithoutIconName()
+    {
+        var command = new UpdateFooterSettingsCommand(new FooterSettingsDto
+        {
+            StoreBenefits =
+            [
+                new FooterStoreBenefitDto { Title = "ارسال سریع" }
+            ]
+        });
+        var validator = new UpdateFooterSettingsCommandValidator();
+
+        var result = await validator.ValidateAsync(command);
+
+        result.IsValid.Should().BeFalse();
+        result.Errors.Should().Contain(error => error.PropertyName.Contains("IconName"));
+    }
 }

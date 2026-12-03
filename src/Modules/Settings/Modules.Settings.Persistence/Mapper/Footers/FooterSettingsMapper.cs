@@ -50,6 +50,13 @@ public static class FooterSettingsMapper
                     ImageAddress = document.ImageAddress,
                     Link = document.Link
                 })
+                .ToList(),
+            StoreBenefits = settings.StoreBenefits
+                .Select(benefit => new FooterStoreBenefitDto
+                {
+                    Title = benefit.Title,
+                    IconName = benefit.IconName
+                })
                 .ToList()
         };
     }

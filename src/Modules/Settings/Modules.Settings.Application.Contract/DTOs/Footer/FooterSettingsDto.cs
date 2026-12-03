@@ -12,4 +12,5 @@ public sealed class FooterSettingsDto
     public List<FooterQuickLinkDto> QuickLinks { get; set; } = [];
     public List<FooterSocialNetworkDto> SocialNetworks { get; set; } = [];
     public List<FooterCompanyDocumentDto> CompanyDocuments { get; set; } = [];
+    public List<FooterStoreBenefitDto> StoreBenefits { get; set; } = [];
 }

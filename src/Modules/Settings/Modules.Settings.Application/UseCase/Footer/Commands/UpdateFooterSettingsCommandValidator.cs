@@ -54,6 +54,10 @@ public sealed class UpdateFooterSettingsCommandValidator
                 .NotNull()
                 .WithMessage("فهرست مدارک شرکت الزامی است.");
 
+            RuleFor(command => command.Settings.StoreBenefits)
+                .NotNull()
+                .WithMessage("فهرست مزیت‌های فروشگاه الزامی است.");
+
             RuleForEach(command => command.Settings.QuickLinks)
                 .SetValidator(new FooterQuickLinkDtoValidator());
 
@@ -62,6 +66,9 @@ public sealed class UpdateFooterSettingsCommandValidator
 
             RuleForEach(command => command.Settings.CompanyDocuments)
                 .SetValidator(new FooterCompanyDocumentDtoValidator());
+
+            RuleForEach(command => command.Settings.StoreBenefits)
+                .SetValidator(new FooterStoreBenefitDtoValidator());
         });
     }
 }

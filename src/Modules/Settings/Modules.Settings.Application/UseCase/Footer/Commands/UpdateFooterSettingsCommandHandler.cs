@@ -48,6 +48,11 @@ public sealed class UpdateFooterSettingsCommandHandler(
                 Title = document.Title,
                 ImageAddress = document.ImageAddress,
                 Link = document.Link
+            }).ToList(),
+            StoreBenefits = settings.StoreBenefits.Select(benefit => new FooterStoreBenefitEntity
+            {
+                Title = benefit.Title,
+                IconName = benefit.IconName
             }).ToList()
         };
 

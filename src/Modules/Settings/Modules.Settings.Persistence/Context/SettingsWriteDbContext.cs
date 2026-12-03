@@ -11,4 +11,5 @@ public sealed class SettingsWriteDbContext(DbContextOptions<BaseDbContext> optio
     public DbSet<FooterQuickLinkEntity> FooterQuickLinks => Set<FooterQuickLinkEntity>();
     public DbSet<FooterSocialNetworkEntity> FooterSocialNetworks => Set<FooterSocialNetworkEntity>();
     public DbSet<FooterCompanyDocumentEntity> FooterCompanyDocuments => Set<FooterCompanyDocumentEntity>();
+    public DbSet<FooterStoreBenefitEntity> FooterStoreBenefits => Set<FooterStoreBenefitEntity>();
 }

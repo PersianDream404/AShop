@@ -58,6 +58,14 @@ public sealed class UpdateFooterSettingsCommandHandlerTests
                     ImageAddress = "/enamad.png",
                     Link = "https://trustseal.enamad.ir/?id=123"
                 }
+            ],
+            StoreBenefits =
+            [
+                new FooterStoreBenefitDto
+                {
+                    Title = "ارسال سریع",
+                    IconName = "truck-fast"
+                }
             ]
         };
         var handler = new UpdateFooterSettingsCommandHandler(repository.Object);
@@ -81,6 +89,8 @@ public sealed class UpdateFooterSettingsCommandHandlerTests
         persistedSettings.CompanyDocuments.Should().ContainSingle().Which.Title.Should().Be("اینماد");
         persistedSettings.CompanyDocuments.Single().ImageAddress.Should().Be("/enamad.png");
         persistedSettings.CompanyDocuments.Single().Link.Should().Be("https://trustseal.enamad.ir/?id=123");
+        persistedSettings.StoreBenefits.Should().ContainSingle().Which.Title.Should().Be("ارسال سریع");
+        persistedSettings.StoreBenefits.Single().IconName.Should().Be("truck-fast");
         repository.Verify(
             value => value.ReplaceAsync(
                 It.IsAny<FooterSettingsEntity>(),

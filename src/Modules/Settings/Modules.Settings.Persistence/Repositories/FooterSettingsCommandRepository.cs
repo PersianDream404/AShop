@@ -17,6 +17,7 @@ public sealed class FooterSettingsCommandRepository(SettingsWriteDbContext conte
             .Include(item => item.QuickLinks)
             .Include(item => item.SocialNetworks)
             .Include(item => item.CompanyDocuments)
+            .Include(item => item.StoreBenefits)
             .SingleOrDefaultAsync(
                 item => item.Id == FooterSettingsEntity.SingletonId,
                 cancellationToken);

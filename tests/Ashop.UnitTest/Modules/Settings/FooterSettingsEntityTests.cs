@@ -16,12 +16,18 @@ public sealed class FooterSettingsEntityTests
             ImageAddress = "/old.png",
             Link = "/old"
         };
+        var oldBenefit = new FooterStoreBenefitEntity
+        {
+            Title = "Old benefit",
+            IconName = "old-icon"
+        };
         var existing = new FooterSettingsEntity
         {
             Status = false,
             QuickLinks = [oldLink],
             SocialNetworks = [oldNetwork],
-            CompanyDocuments = [oldDocument]
+            CompanyDocuments = [oldDocument],
+            StoreBenefits = [oldBenefit]
         };
         var newLink = new FooterQuickLinkEntity { Title = "New link", Address = "/new" };
         var newNetwork = new FooterSocialNetworkEntity { Type = "New network", Address = "/new" };
@@ -30,6 +36,11 @@ public sealed class FooterSettingsEntityTests
             Title = "New badge",
             ImageAddress = "/new.png",
             Link = "/new"
+        };
+        var newBenefit = new FooterStoreBenefitEntity
+        {
+            Title = "New benefit",
+            IconName = "new-icon"
         };
         var settings = new FooterSettingsEntity
         {
@@ -42,7 +53,8 @@ public sealed class FooterSettingsEntityTests
             SocialNetworksTitle = "Follow us",
             QuickLinks = [newLink],
             SocialNetworks = [newNetwork],
-            CompanyDocuments = [newDocument]
+            CompanyDocuments = [newDocument],
+            StoreBenefits = [newBenefit]
         };
 
         existing.UpdateFrom(settings);
@@ -58,11 +70,14 @@ public sealed class FooterSettingsEntityTests
         oldLink.Deleted.Should().BeTrue();
         oldNetwork.Deleted.Should().BeTrue();
         oldDocument.Deleted.Should().BeTrue();
+        oldBenefit.Deleted.Should().BeTrue();
         existing.QuickLinks.Should().Contain(newLink);
         existing.SocialNetworks.Should().Contain(newNetwork);
         existing.CompanyDocuments.Should().Contain(newDocument);
+        existing.StoreBenefits.Should().Contain(newBenefit);
         newLink.Deleted.Should().BeFalse();
         newNetwork.Deleted.Should().BeFalse();
         newDocument.Deleted.Should().BeFalse();
+        newBenefit.Deleted.Should().BeFalse();
     }
 }

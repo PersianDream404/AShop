@@ -35,6 +35,11 @@ public sealed class FooterSettingsConfiguration : IEntityTypeConfiguration<Foote
             .HasForeignKey(document => document.FooterSettingsId)
             .OnDelete(DeleteBehavior.Cascade);
 
+        builder.HasMany(settings => settings.StoreBenefits)
+            .WithOne(benefit => benefit.FooterSettings)
+            .HasForeignKey(benefit => benefit.FooterSettingsId)
+            .OnDelete(DeleteBehavior.Cascade);
+
         builder.HasData(new FooterSettingsEntity
         {
             Id = FooterSettingsEntity.SingletonId,

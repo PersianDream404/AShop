@@ -25,6 +25,12 @@ public sealed class FooterSettingsMapperTests
                 ImageAddress = "/enamad.png",
                 Link = "https://trustseal.enamad.ir/?id=123"
             });
+        result.StoreBenefits.Should().ContainSingle().Which.Should().BeEquivalentTo(
+            new
+            {
+                Title = "ارسال سریع",
+                IconName = "truck-fast"
+            });
     }
 
     [Fact]
@@ -63,6 +69,14 @@ public sealed class FooterSettingsMapperTests
                     Title = "اینماد",
                     ImageAddress = "/enamad.png",
                     Link = "https://trustseal.enamad.ir/?id=123"
+                }
+            ],
+            StoreBenefits =
+            [
+                new FooterStoreBenefitEntity
+                {
+                    Title = "ارسال سریع",
+                    IconName = "truck-fast"
                 }
             ]
         };
