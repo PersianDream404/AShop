@@ -1,0 +1,14 @@
+namespace Modules.Article.Application.Contract.DTOs.Articles;
+
+public sealed class ArticleRequestDto
+{
+    public string Title { get; set; } = string.Empty;
+    public string Slug { get; set; } = string.Empty;
+    public string ShortDescription { get; set; } = string.Empty;
+    public string Content { get; set; } = string.Empty;
+    public string? ImageUrl { get; set; }
+    public long CategoryId { get; set; }
+    public DateTime? PublishedAt { get; set; }
+    public bool IsPublish { get; set; }
+    public string AuthorName { get; set; } = string.Empty;
+}
