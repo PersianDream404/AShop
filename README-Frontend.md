@@ -69,6 +69,38 @@
 
 تنظیمات به‌صورت رابطه‌ای در جدول‌های `FooterSettings`، `FooterQuickLinks`، `FooterSocialNetworks`، `FooterCompanyDocuments` و `FooterStoreBenefits` ذخیره می‌شود. API سایت برای نمایش فوتر از `GET /api/Settings/Footer` استفاده می‌کند.
 
+## مقالات
+
+مقاله شامل عنوان، slug یکتا، توضیح کوتاه، متن، تصویر، شناسه دسته‌بندی، تاریخ ایجاد، تاریخ انتشار، وضعیت انتشار و نام نویسنده است. دسته‌بندی مقاله به دسته‌بندی موجود در ماژول Product اشاره می‌کند؛ برای گزینه‌های دسته‌بندی از `GET /api/Category/SelectList` استفاده کنید. پاسخ فهرست، خلاصه‌ی مقاله را برمی‌گرداند و متن کامل در دریافت مقاله با slug ارائه می‌شود. `CreatedAt` در سرور تنظیم می‌شود. اگر `IsPublish` برابر `true` باشد و `PublishedAt` ارسال نشود، زمان فعلی UTC به‌عنوان تاریخ انتشار ثبت می‌شود. مقاله‌ی عمومی فقط پس از رسیدن تاریخ انتشار نمایش داده می‌شود.
+
+| عملیات | روش و مسیر | دسترسی |
+|---|---|---|
+| دریافت مقالات منتشرشده | `GET /api/Articles?pageNumber=1&pageSize=50` | عمومی؛ امکان فیلتر با `q` و `categoryId` |
+| دریافت مقاله با slug | `GET /api/Articles/{slug}` | عمومی؛ فقط مقالات منتشرشده |
+| دریافت همه مقالات | `GET /api/Articles/Admin?pageNumber=1&pageSize=50` | نیازمند Bearer token با نقش `Admin`؛ شامل پیش‌نویس‌ها |
+| دریافت مقاله با شناسه | `GET /api/Articles/Admin/{id}` | نیازمند نقش `Admin` |
+| ایجاد مقاله | `POST /api/Articles/Admin` | نیازمند نقش `Admin` |
+| ویرایش مقاله | `PUT /api/Articles/Admin/{id}` | نیازمند نقش `Admin` |
+| حذف مقاله | `DELETE /api/Articles/Admin/{id}` | نیازمند نقش `Admin`؛ حذف نرم |
+
+نمونه‌ی بدنه‌ی ایجاد یا ویرایش:
+
+```json
+{
+  "title": "عنوان مقاله",
+  "slug": "article-title",
+  "shortDescription": "توضیح کوتاه مقاله",
+  "content": "متن کامل مقاله",
+  "imageUrl": "/uploads/articles/article.png",
+  "categoryId": 12,
+  "publishedAt": null,
+  "isPublish": true,
+  "authorName": "نام نویسنده"
+}
+```
+
+مقاله‌ها در جدول `Articles` ذخیره می‌شوند و مقدار `categoryId` از جدول `ProductCategories` اعتبارسنجی می‌شود.
+
 ## ورود و پنل کاربر
 
 ### ثبت‌نام
