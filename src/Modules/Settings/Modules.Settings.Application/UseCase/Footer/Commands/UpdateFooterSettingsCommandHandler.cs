@@ -24,6 +24,8 @@ public sealed class UpdateFooterSettingsCommandHandler(
             Title = settings.Title,
             LandlinePhone = settings.LandlinePhone,
             MobilePhone = settings.MobilePhone,
+            QuickLinksTitle = settings.QuickLinksTitle,
+            SocialNetworksTitle = settings.SocialNetworksTitle,
             Status = true,
             QuickLinks = settings.QuickLinks.Select(link => new FooterQuickLinkEntity
             {

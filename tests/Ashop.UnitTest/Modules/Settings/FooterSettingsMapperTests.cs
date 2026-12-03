@@ -13,6 +13,8 @@ public sealed class FooterSettingsMapperTests
 
         var result = FooterSettingsMapper.ToDto(includeInactive: false).Compile()(settings);
 
+        result.QuickLinksTitle.Should().Be("دسترسی سریع");
+        result.SocialNetworksTitle.Should().Be("ما را دنبال کنید");
         result.QuickLinks.Select(link => link.Title).Should().Equal("خانه", "درباره");
         result.SocialNetworks.Select(network => network.Type).Should().Equal("Instagram");
     }
@@ -32,6 +34,8 @@ public sealed class FooterSettingsMapperTests
     {
         return new FooterSettingsEntity
         {
+            QuickLinksTitle = "دسترسی سریع",
+            SocialNetworksTitle = "ما را دنبال کنید",
             QuickLinks =
             [
                 new FooterQuickLinkEntity { Title = "درباره", Address = "/about", Order = 2 },

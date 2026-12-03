@@ -30,6 +30,14 @@ public sealed class UpdateFooterSettingsCommandValidator
                 .MaximumLength(30)
                 .WithMessage("شماره موبایل نباید بیشتر از ۳۰ نویسه باشد.");
 
+            RuleFor(command => command.Settings.QuickLinksTitle)
+                .MaximumLength(200)
+                .WithMessage("عنوان فهرست دسترسی سریع نباید بیشتر از ۲۰۰ نویسه باشد.");
+
+            RuleFor(command => command.Settings.SocialNetworksTitle)
+                .MaximumLength(200)
+                .WithMessage("عنوان فهرست شبکه‌های اجتماعی نباید بیشتر از ۲۰۰ نویسه باشد.");
+
             RuleFor(command => command.Settings.QuickLinks)
                 .NotNull()
                 .WithMessage("فهرست دسترسی سریع الزامی است.");

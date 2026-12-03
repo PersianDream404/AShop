@@ -24,6 +24,8 @@ public sealed class FooterSettingsEntityTests
             Title = "Updated title",
             LandlinePhone = "021",
             MobilePhone = "0912",
+            QuickLinksTitle = "Quick links",
+            SocialNetworksTitle = "Follow us",
             QuickLinks = [newLink],
             SocialNetworks = [newNetwork]
         };
@@ -35,6 +37,8 @@ public sealed class FooterSettingsEntityTests
         existing.Title.Should().Be("Updated title");
         existing.LandlinePhone.Should().Be("021");
         existing.MobilePhone.Should().Be("0912");
+        existing.QuickLinksTitle.Should().Be("Quick links");
+        existing.SocialNetworksTitle.Should().Be("Follow us");
         oldLink.Deleted.Should().BeTrue();
         oldNetwork.Deleted.Should().BeTrue();
         existing.QuickLinks.Should().Contain(newLink);

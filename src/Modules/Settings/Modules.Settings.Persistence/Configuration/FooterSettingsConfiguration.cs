@@ -16,6 +16,8 @@ public sealed class FooterSettingsConfiguration : IEntityTypeConfiguration<Foote
         builder.Property(settings => settings.Title).HasMaxLength(200);
         builder.Property(settings => settings.LandlinePhone).HasMaxLength(30);
         builder.Property(settings => settings.MobilePhone).HasMaxLength(30);
+        builder.Property(settings => settings.QuickLinksTitle).HasMaxLength(200);
+        builder.Property(settings => settings.SocialNetworksTitle).HasMaxLength(200);
 
         builder.HasMany(settings => settings.QuickLinks)
             .WithOne(link => link.FooterSettings)

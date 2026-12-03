@@ -10,6 +10,8 @@ public sealed class FooterSettingsEntity : BaseEntityIdentity
     public string? Title { get; set; }
     public string? LandlinePhone { get; set; }
     public string? MobilePhone { get; set; }
+    public string? QuickLinksTitle { get; set; }
+    public string? SocialNetworksTitle { get; set; }
     public ICollection<FooterQuickLinkEntity> QuickLinks { get; set; } = [];
     public ICollection<FooterSocialNetworkEntity> SocialNetworks { get; set; } = [];
 
@@ -21,6 +23,8 @@ public sealed class FooterSettingsEntity : BaseEntityIdentity
         Title = settings.Title;
         LandlinePhone = settings.LandlinePhone;
         MobilePhone = settings.MobilePhone;
+        QuickLinksTitle = settings.QuickLinksTitle;
+        SocialNetworksTitle = settings.SocialNetworksTitle;
         Active();
 
         foreach (var link in QuickLinks)

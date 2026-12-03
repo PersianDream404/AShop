@@ -15,6 +15,8 @@ public static class FooterSettingsMapper
             Title = settings.Title,
             LandlinePhone = settings.LandlinePhone,
             MobilePhone = settings.MobilePhone,
+            QuickLinksTitle = settings.QuickLinksTitle,
+            SocialNetworksTitle = settings.SocialNetworksTitle,
             QuickLinks = settings.QuickLinks
                 .Where(link => includeInactive || link.IsActive)
                 .OrderBy(link => link.Order)

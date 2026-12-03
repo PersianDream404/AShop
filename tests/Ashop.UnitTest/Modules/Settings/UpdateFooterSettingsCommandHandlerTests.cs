@@ -28,6 +28,8 @@ public sealed class UpdateFooterSettingsCommandHandlerTests
             Title = "فروشگاه",
             LandlinePhone = "02112345678",
             MobilePhone = "09123456789",
+            QuickLinksTitle = "دسترسی سریع",
+            SocialNetworksTitle = "ما را دنبال کنید",
             QuickLinks =
             [
                 new FooterQuickLinkDto
@@ -61,6 +63,8 @@ public sealed class UpdateFooterSettingsCommandHandlerTests
         persistedSettings.Title.Should().Be(settings.Title);
         persistedSettings.LandlinePhone.Should().Be(settings.LandlinePhone);
         persistedSettings.MobilePhone.Should().Be(settings.MobilePhone);
+        persistedSettings.QuickLinksTitle.Should().Be(settings.QuickLinksTitle);
+        persistedSettings.SocialNetworksTitle.Should().Be(settings.SocialNetworksTitle);
         persistedSettings.QuickLinks.Single().Address.Should().Be("/");
         persistedSettings.SocialNetworks.Single().LogoAddress.Should().Be("/instagram.svg");
         repository.Verify(

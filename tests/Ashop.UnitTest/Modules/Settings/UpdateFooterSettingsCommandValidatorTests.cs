@@ -29,4 +29,19 @@ public sealed class UpdateFooterSettingsCommandValidatorTests
         result.IsValid.Should().BeFalse();
         result.Errors.Should().Contain(error => error.PropertyName.Contains("Order"));
     }
+
+    [Fact]
+    public async Task Validate_RejectsFooterSectionTitlesLongerThan200Characters()
+    {
+        var command = new UpdateFooterSettingsCommand(new FooterSettingsDto
+        {
+            QuickLinksTitle = new string('a', 201)
+        });
+        var validator = new UpdateFooterSettingsCommandValidator();
+
+        var result = await validator.ValidateAsync(command);
+
+        result.IsValid.Should().BeFalse();
+        result.Errors.Should().Contain(error => error.PropertyName.Contains("QuickLinksTitle"));
+    }
 }
