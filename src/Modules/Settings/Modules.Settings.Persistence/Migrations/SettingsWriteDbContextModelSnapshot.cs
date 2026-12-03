@@ -230,6 +230,46 @@ namespace Modules.Settings.Persistence.Migrations
                     b.ToTable("FooterStoreBenefits", (string)null);
                 });
 
+            modelBuilder.Entity("Modules.Settings.Domain.Entities.GeneralSettingsEntity", b =>
+                {
+                    b.Property<long>("Id")
+                        .HasColumnType("bigint");
+
+                    b.Property<bool>("Deleted")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
+                    b.Property<string>("LogoAddress")
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
+                    b.Property<string>("SiteTitle")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<bool>("Status")
+                        .HasColumnType("bit");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("GeneralSettings", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1L,
+                            Deleted = false,
+                            Description = "",
+                            SiteTitle = "",
+                            Status = true
+                        });
+                });
+
             modelBuilder.Entity("Modules.Settings.Domain.Entities.FooterCompanyDocumentEntity", b =>
                 {
                     b.HasOne("Modules.Settings.Domain.Entities.FooterSettingsEntity", "FooterSettings")

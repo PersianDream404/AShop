@@ -29,6 +29,28 @@
 | دریافت تنظیمات برای پنل مدیریت | `GET /api/Settings/Admin/Footer` | نیازمند Bearer token با نقش `Admin`؛ موارد غیرفعال نیز برمی‌گردند |
 | ذخیره یا جایگزینی تنظیمات فوتر | `PUT /api/Settings/Admin/Footer` | نیازمند Bearer token با نقش `Admin` |
 
+### تنظیمات عمومی سایت
+
+برای تنظیم لوگو، عنوان و توضیحات سایت:
+
+| عملیات | روش و مسیر | دسترسی |
+|---|---|---|
+| دریافت تنظیمات جهت نمایش عمومی | `GET /api/Settings/General` | عمومی |
+| دریافت تنظیمات در پنل | `GET /api/Settings/Admin/General` | نیازمند Bearer token با نقش `Admin` |
+| ذخیره تنظیمات | `PUT /api/Settings/Admin/General` | نیازمند Bearer token با نقش `Admin` |
+
+نمونه‌ی بدنه‌ی ذخیره:
+
+```json
+{
+  "logoAddress": "/uploads/site-logo.svg",
+  "siteTitle": "فروشگاه نمونه",
+  "description": "توضیحات کوتاه فروشگاه"
+}
+```
+
+تنظیمات عمومی در جدول `GeneralSettings` به‌صورت یک رکورد نگهداری می‌شود. در پاسخ عمومی نیز فیلدهای `logoAddress`، `siteTitle` و `description` برگردانده می‌شوند.
+
 بدنه‌ی `PUT` کل تنظیمات فوتر را جایگزین می‌کند. برای افزودن، ویرایش یا حذف لینک، شبکه اجتماعی، مدرک شرکت یا مزیت فروشگاه، فهرست کامل مربوطه را ارسال کنید.
 
 ```json
