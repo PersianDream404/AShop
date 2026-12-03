@@ -7,6 +7,7 @@ namespace Modules.Settings.Persistence.Context;
 public sealed class SettingsReadDbContext(DbContextOptions<BaseDbContext> options)
     : BaseDbContext(options)
 {
+    public DbSet<AboutUsSettingsEntity> AboutUsSettings => Set<AboutUsSettingsEntity>();
     public DbSet<GeneralSettingsEntity> GeneralSettings => Set<GeneralSettingsEntity>();
     public DbSet<FooterSettingsEntity> FooterSettings => Set<FooterSettingsEntity>();
     public DbSet<FooterQuickLinkEntity> FooterQuickLinks => Set<FooterQuickLinkEntity>();

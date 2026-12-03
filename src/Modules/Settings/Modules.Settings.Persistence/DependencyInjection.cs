@@ -25,6 +25,8 @@ public static class DependencyInjection
             options.UseSqlServer(connectionString));
 
         services.AddScoped<IModuleMigration, DbContextMigration<SettingsWriteDbContext>>();
+        services.AddScoped<IAboutUsSettingsCommandRepository, AboutUsSettingsCommandRepository>();
+        services.AddScoped<IAboutUsSettingsQueryRepository, AboutUsSettingsQueryRepository>();
         services.AddScoped<IGeneralSettingsCommandRepository, GeneralSettingsCommandRepository>();
         services.AddScoped<IGeneralSettingsQueryRepository, GeneralSettingsQueryRepository>();
         services.AddScoped<IFooterSettingsCommandRepository, FooterSettingsCommandRepository>();
