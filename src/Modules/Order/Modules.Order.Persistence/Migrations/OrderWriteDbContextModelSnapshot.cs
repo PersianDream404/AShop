@@ -17,7 +17,8 @@ namespace Modules.Order.Persistence.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "10.0.1")
+                .HasDefaultSchema("Order")
+                .HasAnnotation("ProductVersion", "10.0.5")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
@@ -43,12 +44,12 @@ namespace Modules.Order.Persistence.Migrations
                     b.Property<int>("OrderStatus")
                         .HasColumnType("int");
 
-                    b.Property<long?>("ShippingAddressId")
-                        .HasColumnType("bigint");
-
                     b.Property<string>("ShippingAddress")
                         .HasMaxLength(500)
                         .HasColumnType("nvarchar(500)");
+
+                    b.Property<long?>("ShippingAddressId")
+                        .HasColumnType("bigint");
 
                     b.Property<string>("ShippingCity")
                         .HasMaxLength(100)
@@ -89,7 +90,7 @@ namespace Modules.Order.Persistence.Migrations
 
                     b.HasIndex("ShoppingCartId");
 
-                    b.ToTable("Orders", (string)null);
+                    b.ToTable("Orders", "Order");
                 });
 
             modelBuilder.Entity("Modules.Order.Domain.Entities.OrderItem", b =>
@@ -131,7 +132,7 @@ namespace Modules.Order.Persistence.Migrations
 
                     b.HasIndex("OrderId");
 
-                    b.ToTable("OrderItems", (string)null);
+                    b.ToTable("OrderItems", "Order");
                 });
 
             modelBuilder.Entity("Modules.Order.Domain.Entities.OrderTransaction", b =>
@@ -175,7 +176,7 @@ namespace Modules.Order.Persistence.Migrations
 
                     b.HasIndex("OrderId");
 
-                    b.ToTable("OrderTransactions", (string)null);
+                    b.ToTable("OrderTransactions", "Order");
                 });
 
             modelBuilder.Entity("Modules.Order.Domain.Entities.ShoppingCart", b =>
@@ -203,7 +204,7 @@ namespace Modules.Order.Persistence.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("ShoppingCarts", (string)null);
+                    b.ToTable("ShoppingCarts", "Order");
                 });
 
             modelBuilder.Entity("Modules.Order.Domain.Entities.OrderEntity", b =>

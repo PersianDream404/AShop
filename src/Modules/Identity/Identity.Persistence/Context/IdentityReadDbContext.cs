@@ -16,6 +16,7 @@ public class IdentityReadDbContext : IdentityDbContext<ApplicationUser, Identity
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
+        modelBuilder.HasDefaultSchema(ModuleDbSchema.GetSchemaName(GetType()));
         modelBuilder.ApplyConfigurationsFromAssembly(GetType().Assembly);
     }
     #region DbSet

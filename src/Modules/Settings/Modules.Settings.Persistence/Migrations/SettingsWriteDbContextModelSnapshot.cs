@@ -16,6 +16,7 @@ namespace Modules.Settings.Persistence.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
+                .HasDefaultSchema("Settings")
                 .HasAnnotation("ProductVersion", "10.0.5")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
@@ -47,7 +48,7 @@ namespace Modules.Settings.Persistence.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("AboutUsSettings", (string)null);
+                    b.ToTable("AboutUsSettings", "Settings");
 
                     b.HasData(
                         new
@@ -96,7 +97,7 @@ namespace Modules.Settings.Persistence.Migrations
 
                     b.HasIndex("FooterSettingsId");
 
-                    b.ToTable("FooterCompanyDocuments", (string)null);
+                    b.ToTable("FooterCompanyDocuments", "Settings");
                 });
 
             modelBuilder.Entity("Modules.Settings.Domain.Entities.FooterQuickLinkEntity", b =>
@@ -136,7 +137,7 @@ namespace Modules.Settings.Persistence.Migrations
 
                     b.HasIndex("FooterSettingsId", "Order");
 
-                    b.ToTable("FooterQuickLinks", (string)null);
+                    b.ToTable("FooterQuickLinks", "Settings");
                 });
 
             modelBuilder.Entity("Modules.Settings.Domain.Entities.FooterSettingsEntity", b =>
@@ -180,7 +181,7 @@ namespace Modules.Settings.Persistence.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("FooterSettings", (string)null);
+                    b.ToTable("FooterSettings", "Settings");
 
                     b.HasData(
                         new
@@ -232,7 +233,7 @@ namespace Modules.Settings.Persistence.Migrations
 
                     b.HasIndex("FooterSettingsId", "Order");
 
-                    b.ToTable("FooterSocialNetworks", (string)null);
+                    b.ToTable("FooterSocialNetworks", "Settings");
                 });
 
             modelBuilder.Entity("Modules.Settings.Domain.Entities.FooterStoreBenefitEntity", b =>
@@ -266,7 +267,7 @@ namespace Modules.Settings.Persistence.Migrations
 
                     b.HasIndex("FooterSettingsId");
 
-                    b.ToTable("FooterStoreBenefits", (string)null);
+                    b.ToTable("FooterStoreBenefits", "Settings");
                 });
 
             modelBuilder.Entity("Modules.Settings.Domain.Entities.GeneralSettingsEntity", b =>
@@ -296,7 +297,7 @@ namespace Modules.Settings.Persistence.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("GeneralSettings", (string)null);
+                    b.ToTable("GeneralSettings", "Settings");
 
                     b.HasData(
                         new

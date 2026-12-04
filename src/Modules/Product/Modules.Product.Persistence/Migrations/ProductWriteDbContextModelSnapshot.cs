@@ -17,6 +17,7 @@ namespace Modules.Product.Persistence.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
+                .HasDefaultSchema("Product")
                 .HasAnnotation("ProductVersion", "10.0.5")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
@@ -71,7 +72,7 @@ namespace Modules.Product.Persistence.Migrations
                     b.HasIndex("UrlName")
                         .IsUnique();
 
-                    b.ToTable("ProductBrands", (string)null);
+                    b.ToTable("ProductBrands", "Product");
                 });
 
             modelBuilder.Entity("Modules.Product.Domain.Entities.Categories.Category", b =>
@@ -118,7 +119,7 @@ namespace Modules.Product.Persistence.Migrations
                     b.HasIndex("UrlName")
                         .IsUnique();
 
-                    b.ToTable("ProductCategories", (string)null);
+                    b.ToTable("ProductCategories", "Product");
                 });
 
             modelBuilder.Entity("Modules.Product.Domain.Entities.Colors.Color", b =>
@@ -147,7 +148,7 @@ namespace Modules.Product.Persistence.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("ProductColors", (string)null);
+                    b.ToTable("ProductColors", "Product");
                 });
 
             modelBuilder.Entity("Modules.Product.Domain.Entities.Discounts.ProductDiscount", b =>
@@ -180,7 +181,7 @@ namespace Modules.Product.Persistence.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("ProductDiscounts", (string)null);
+                    b.ToTable("ProductDiscounts", "Product");
                 });
 
             modelBuilder.Entity("Modules.Product.Domain.Entities.Features.FeaturesValues", b =>
@@ -214,7 +215,7 @@ namespace Modules.Product.Persistence.Migrations
 
                     b.HasIndex("ProductFeaturesId");
 
-                    b.ToTable("FeaturesValues", (string)null);
+                    b.ToTable("FeaturesValues", "Product");
                 });
 
             modelBuilder.Entity("Modules.Product.Domain.Entities.Features.ProductFeatures", b =>
@@ -237,7 +238,7 @@ namespace Modules.Product.Persistence.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("ProductFeatures");
+                    b.ToTable("ProductFeatures", "Product");
                 });
 
             modelBuilder.Entity("Modules.Product.Domain.Entities.FeaturesCategories.FeaturesCategory", b =>
@@ -263,7 +264,7 @@ namespace Modules.Product.Persistence.Migrations
 
                     b.HasIndex("Title");
 
-                    b.ToTable("ProductFeaturesCategories", (string)null);
+                    b.ToTable("ProductFeaturesCategories", "Product");
                 });
 
             modelBuilder.Entity("Modules.Product.Domain.Entities.Products.Product", b =>
@@ -310,7 +311,7 @@ namespace Modules.Product.Persistence.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Products", (string)null);
+                    b.ToTable("Products", "Product");
                 });
 
             modelBuilder.Entity("Modules.Product.Domain.Entities.Products.ProductComment", b =>
@@ -356,7 +357,7 @@ namespace Modules.Product.Persistence.Migrations
 
                     b.HasIndex("ProductId");
 
-                    b.ToTable("ProductComments", (string)null);
+                    b.ToTable("ProductComments", "Product");
                 });
 
             modelBuilder.Entity("Modules.Product.Domain.Entities.Products.ProductDiscountUse", b =>
@@ -390,7 +391,7 @@ namespace Modules.Product.Persistence.Migrations
 
                     b.HasIndex("ProductId");
 
-                    b.ToTable("ProductDiscountUses", (string)null);
+                    b.ToTable("ProductDiscountUses", "Product");
                 });
 
             modelBuilder.Entity("Modules.Product.Domain.Entities.Products.ProductFavorite", b =>
@@ -425,7 +426,7 @@ namespace Modules.Product.Persistence.Migrations
                         .IsUnique()
                         .HasFilter("[UserId] IS NOT NULL");
 
-                    b.ToTable("ProductFavorites", null, t =>
+                    b.ToTable("ProductFavorites", "Product", t =>
                         {
                             t.HasCheckConstraint("CK_ProductFavorites_Owner", "([UserId] IS NOT NULL AND [SessionId] IS NULL) OR ([UserId] IS NULL AND [SessionId] IS NOT NULL)");
                         });
@@ -462,7 +463,7 @@ namespace Modules.Product.Persistence.Migrations
 
                     b.HasIndex("ProductId", "DisplayPriority");
 
-                    b.ToTable("ProductGalleries", (string)null);
+                    b.ToTable("ProductGalleries", "Product");
                 });
 
             modelBuilder.Entity("Modules.Product.Domain.Entities.Products.ProductSelectedBrands", b =>
@@ -492,7 +493,7 @@ namespace Modules.Product.Persistence.Migrations
                     b.HasIndex("ProductId", "ProductBrandId")
                         .IsUnique();
 
-                    b.ToTable("ProductSelectedBrands", (string)null);
+                    b.ToTable("ProductSelectedBrands", "Product");
                 });
 
             modelBuilder.Entity("Modules.Product.Domain.Entities.Products.ProductSelectedCategory", b =>
@@ -522,7 +523,7 @@ namespace Modules.Product.Persistence.Migrations
                     b.HasIndex("ProductId", "ProductCategoryId")
                         .IsUnique();
 
-                    b.ToTable("ProductSelectedCategories", (string)null);
+                    b.ToTable("ProductSelectedCategories", "Product");
                 });
 
             modelBuilder.Entity("Modules.Product.Domain.Entities.Products.ProductSelectedColors", b =>
@@ -552,7 +553,7 @@ namespace Modules.Product.Persistence.Migrations
                     b.HasIndex("ProductId", "ProductColorId")
                         .IsUnique();
 
-                    b.ToTable("ProductSelectedColors", (string)null);
+                    b.ToTable("ProductSelectedColors", "Product");
                 });
 
             modelBuilder.Entity("Modules.Product.Domain.Entities.Products.ProductSelectedFeatures", b =>
@@ -591,7 +592,7 @@ namespace Modules.Product.Persistence.Migrations
 
                     b.HasIndex("ProductId");
 
-                    b.ToTable("ProductSelectedFeatures", (string)null);
+                    b.ToTable("ProductSelectedFeatures", "Product");
                 });
 
             modelBuilder.Entity("Modules.Product.Domain.Entities.Brands.Brand", b =>

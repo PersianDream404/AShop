@@ -16,7 +16,8 @@ namespace Modules.Payment.Persistence.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "10.0.1")
+                .HasDefaultSchema("Payment")
+                .HasAnnotation("ProductVersion", "10.0.5")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
@@ -61,7 +62,7 @@ namespace Modules.Payment.Persistence.Migrations
 
                     b.HasIndex("TrackingNumber");
 
-                    b.ToTable("Payments", (string)null);
+                    b.ToTable("Payments", "Payment");
                 });
 #pragma warning restore 612, 618
         }

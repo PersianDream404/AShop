@@ -17,6 +17,7 @@ namespace Modules.Article.Persistence.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
+                .HasDefaultSchema("Article")
                 .HasAnnotation("ProductVersion", "10.0.5")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
@@ -34,7 +35,7 @@ namespace Modules.Article.Persistence.Migrations
 
                     b.HasIndex("CategoryId");
 
-                    b.ToTable("ArticleCategories", (string)null);
+                    b.ToTable("ArticleCategories", "Article");
                 });
 
             modelBuilder.Entity("Modules.Article.Domain.Entities.ArticleEntity", b =>
@@ -96,7 +97,7 @@ namespace Modules.Article.Persistence.Migrations
                     b.HasIndex("Slug")
                         .IsUnique();
 
-                    b.ToTable("Articles", (string)null);
+                    b.ToTable("Articles", "Article");
                 });
 
             modelBuilder.Entity("Modules.Article.Persistence.ReadModels.ProductCategoryReadModel", b =>
@@ -125,7 +126,7 @@ namespace Modules.Article.Persistence.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("ProductCategories", null, t =>
+                    b.ToTable("ProductCategories", "Article", t =>
                         {
                             t.ExcludeFromMigrations();
                         });
