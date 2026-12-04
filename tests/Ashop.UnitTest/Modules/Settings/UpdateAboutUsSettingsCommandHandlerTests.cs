@@ -5,6 +5,7 @@ using Modules.Settings.Application.Contract.UseCase.AboutUs.Commands;
 using Modules.Settings.Application.UseCase.AboutUs.Commands;
 using Modules.Settings.Domain.Entities;
 using Modules.Settings.Domain.Interface;
+using SharedKernel.Models;
 
 namespace Ashop.UnitTest.Modules.Settings;
 
@@ -25,7 +26,7 @@ public sealed class UpdateAboutUsSettingsCommandHandlerTests
         {
             Title = "درباره فروشگاه",
             Content = "متن معرفی فروشگاه",
-            ImageAddress = "/about.jpg"
+            Image = new FileReference { Url = "/about.jpg", FileId = 23 }
         };
         var handler = new UpdateAboutUsSettingsCommandHandler(repository.Object);
 
@@ -39,7 +40,7 @@ public sealed class UpdateAboutUsSettingsCommandHandlerTests
         storedSettings!.Id.Should().Be(AboutUsSettingsEntity.SingletonId);
         storedSettings.Title.Should().Be(dto.Title);
         storedSettings.Content.Should().Be(dto.Content);
-        storedSettings.ImageAddress.Should().Be(dto.ImageAddress);
+        storedSettings.Image.Should().BeEquivalentTo(dto.Image);
         repository.Verify(
             value => value.ReplaceAsync(
                 It.IsAny<AboutUsSettingsEntity>(),

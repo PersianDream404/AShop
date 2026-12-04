@@ -1,4 +1,5 @@
 using SharedKernel.Base;
+using SharedKernel.Models;
 
 namespace Modules.Settings.Domain.Entities;
 
@@ -6,13 +7,13 @@ public sealed class GeneralSettingsEntity : BaseEntityIdentity
 {
     public const long SingletonId = 1;
 
-    public string? LogoAddress { get; set; }
+    public FileReference? Logo { get; set; }
     public string SiteTitle { get; set; } = string.Empty;
     public string Description { get; set; } = string.Empty;
 
     public void UpdateFrom(GeneralSettingsEntity settings)
     {
-        LogoAddress = settings.LogoAddress;
+        Logo = settings.Logo;
         SiteTitle = settings.SiteTitle;
         Description = settings.Description;
         Status = true;

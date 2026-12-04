@@ -21,8 +21,14 @@ public sealed class ProductCategoryConfiguration
             .IsRequired()
             .HasMaxLength(250);
 
-        builder.Property(x => x.Image)
-            .HasMaxLength(250);
+        builder.OwnsOne(x => x.Image, image =>
+        {
+            image.Property(file => file.Url)
+                .HasColumnName("Image")
+                .HasMaxLength(250);
+            image.Property(file => file.FileId)
+                .HasColumnName("FileId");
+        });
 
         builder.Property(x => x.Icon)
             .HasMaxLength(250);

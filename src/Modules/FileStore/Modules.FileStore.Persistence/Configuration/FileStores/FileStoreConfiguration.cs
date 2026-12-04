@@ -46,6 +46,10 @@ public sealed class FileStoreConfiguration
             .HasDefaultValue(true)
             .IsRequired();
 
+        builder.Property(x => x.IsCleanupEligible)
+            .HasDefaultValue(false)
+            .IsRequired();
+
         builder.Property(x => x.UploadDate)
               .HasDefaultValueSql("GETDATE()");
 

@@ -1,4 +1,5 @@
 using SharedKernel.Base;
+using SharedKernel.Models;
 
 namespace Modules.Settings.Domain.Entities;
 
@@ -8,13 +9,13 @@ public sealed class AboutUsSettingsEntity : BaseEntityIdentity
 
     public string Title { get; set; } = string.Empty;
     public string Content { get; set; } = string.Empty;
-    public string? ImageAddress { get; set; }
+    public FileReference? Image { get; set; }
 
     public void UpdateFrom(AboutUsSettingsEntity settings)
     {
         Title = settings.Title;
         Content = settings.Content;
-        ImageAddress = settings.ImageAddress;
+        Image = settings.Image;
         Status = true;
     }
 }

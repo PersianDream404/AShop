@@ -1,4 +1,5 @@
 ﻿using SharedKernel.Base;
+using SharedKernel.Models;
 
 namespace Modules.Product.Domain.Entities.Products;
 
@@ -20,7 +21,7 @@ public class ProductGallery : BaseEntityIdentity
     /// <summary>
     /// نام فایل تصویر
     /// </summary>
-    public string ImageName { get; set; } = null!;
+    public FileReference Image { get; set; } = new();
 
     /// <summary>
     /// محصول مرتبط

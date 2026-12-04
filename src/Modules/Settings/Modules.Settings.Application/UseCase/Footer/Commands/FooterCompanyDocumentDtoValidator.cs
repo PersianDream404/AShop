@@ -12,10 +12,15 @@ public sealed class FooterCompanyDocumentDtoValidator : AbstractValidator<Footer
             .MaximumLength(150)
             .WithMessage("عنوان مدرک شرکت الزامی است و نباید بیشتر از ۱۵۰ نویسه باشد.");
 
-        RuleFor(document => document.ImageAddress)
+        RuleFor(document => document.Image)
+            .NotNull()
+            .WithMessage("تصویر مدرک شرکت الزامی است.");
+
+        RuleFor(document => document.Image!.Url)
             .NotEmpty()
             .MaximumLength(1000)
-            .WithMessage("آدرس تصویر مدرک شرکت الزامی است و نباید بیشتر از ۱۰۰۰ نویسه باشد.");
+            .WithMessage("آدرس تصویر مدرک شرکت الزامی است و نباید بیشتر از ۱۰۰۰ نویسه باشد.")
+            .When(document => document.Image is not null);
 
         RuleFor(document => document.Link)
             .NotEmpty()

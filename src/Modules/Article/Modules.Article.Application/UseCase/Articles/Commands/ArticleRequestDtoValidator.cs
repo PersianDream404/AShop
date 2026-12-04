@@ -26,9 +26,10 @@ public sealed class ArticleRequestDtoValidator : AbstractValidator<ArticleReques
             .NotEmpty()
             .WithMessage("متن مقاله الزامی است.");
 
-        RuleFor(article => article.ImageUrl)
-            .MaximumLength(1000)
-            .WithMessage("آدرس تصویر مقاله نباید بیشتر از ۱۰۰۰ نویسه باشد.");
+        RuleFor(article => article.Image)
+            .ChildRules(image => image.RuleFor(file => file!.Url)
+                .MaximumLength(1000)
+                .WithMessage("آدرس تصویر مقاله نباید بیشتر از ۱۰۰۰ نویسه باشد."));
 
         RuleFor(article => article.CategoryIds)
             .NotNull()

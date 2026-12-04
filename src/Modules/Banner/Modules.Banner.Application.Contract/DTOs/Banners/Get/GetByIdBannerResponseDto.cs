@@ -3,6 +3,7 @@ using Modules.Banner.Domain.Enums;
 using System;
 using System.Collections.Generic;
 using System.Text;
+using SharedKernel.Models;
 
 namespace Modules.Banner.Application.Contract.DTOs.Banners.Get;
 
@@ -13,7 +14,7 @@ public class GetByIdBannerResponseDto
     public long Id { get; set; }
     public string Title { get; set; } = null!;
     public string? Description { get; set; }
-    public string? ImageUrl { get; set; }
+    public FileReference? Image { get; set; }
     public string? Url { get; set; }
     public int Order { get; set; }
     public DateTime? StartDate { get; set; }

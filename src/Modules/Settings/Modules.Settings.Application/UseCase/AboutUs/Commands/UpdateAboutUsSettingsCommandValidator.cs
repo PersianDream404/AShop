@@ -24,9 +24,10 @@ public sealed class UpdateAboutUsSettingsCommandValidator
                 .NotEmpty()
                 .WithMessage("متن صفحه درباره ما الزامی است.");
 
-            RuleFor(command => command.Settings.ImageAddress)
-                .MaximumLength(1000)
-                .WithMessage("آدرس تصویر نباید بیشتر از ۱۰۰۰ نویسه باشد.");
+            RuleFor(command => command.Settings.Image)
+                .ChildRules(image => image.RuleFor(file => file!.Url)
+                    .MaximumLength(1000)
+                    .WithMessage("آدرس تصویر نباید بیشتر از ۱۰۰۰ نویسه باشد."));
         });
     }
 }

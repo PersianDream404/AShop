@@ -10,7 +10,7 @@ public static class GeneralSettingsMapper
     {
         return settings => new GeneralSettingsDto
         {
-            LogoAddress = settings.LogoAddress,
+            Logo = settings.Logo,
             SiteTitle = settings.SiteTitle,
             Description = settings.Description
         };

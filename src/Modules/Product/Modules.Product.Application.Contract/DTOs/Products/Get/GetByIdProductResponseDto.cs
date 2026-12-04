@@ -1,4 +1,5 @@
 ﻿using Modules.Product.Application.Contract.DTOs.Products.Create;
+using SharedKernel.Models;
 
 namespace Modules.Product.Application.Contract.DTOs.Products.Get;
 
@@ -38,7 +39,7 @@ public class GetByIdProductResponseDto
     /// <summary>
     /// تصویر اصلی محصول
     /// </summary>
-    public string? Image { get; set; }
+    public FileReference? Image { get; set; }
 
     /// <summary>
     /// تعداد بازدید محصول
@@ -67,4 +68,7 @@ public record GetByIdProductBrandsSelectListResponseDto(long Id,string Name);
 
 public record GetByIdProductSelectedFeaturesRequestDto(long Id, long? ProductFeaturesCategoryId, long? ProductFeaturesId, string FeatureValue);
 
-public record GetByIdProductGalleryRequestDto(long Id, int DisplayPriority, string ImageName);
+public record GetByIdProductGalleryRequestDto(
+    long Id,
+    int DisplayPriority,
+    FileReference? Image);

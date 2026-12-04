@@ -5,6 +5,7 @@ using Modules.Article.Application.Contract.UseCase.Articles.Commands;
 using Modules.Article.Application.UseCase.Articles.Commands;
 using Modules.Article.Domain.Entities;
 using Modules.Article.Domain.Interface;
+using SharedKernel.Models;
 
 namespace Ashop.UnitTest.Modules.Article;
 
@@ -56,7 +57,7 @@ public sealed class UpdateArticleCommandHandlerTests
                 Slug = "new-slug",
                 ShortDescription = "New short description",
                 Content = "New article content",
-                ImageUrl = "/article.png",
+                Image = new FileReference { Url = "/article.png" },
                 CategoryIds = [9, 12],
                 IsPublish = true,
                 AuthorName = "New author"

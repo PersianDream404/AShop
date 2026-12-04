@@ -5,6 +5,7 @@ using Modules.Settings.Application.Contract.DTOs.General;
 using Modules.Settings.Application.Contract.Interface;
 using Modules.Settings.Application.Contract.UseCase.General.Queries;
 using Modules.Settings.Application.UseCase.General.Queries;
+using SharedKernel.Models;
 
 namespace Ashop.UnitTest.Modules.Settings;
 
@@ -15,7 +16,7 @@ public sealed class GetGeneralSettingsQueryHandlerTests
     {
         var settings = new GeneralSettingsDto
         {
-            LogoAddress = "/logo.svg",
+            Logo = new FileReference { Url = "/logo.svg", FileId = 19 },
             SiteTitle = "فروشگاه",
             Description = "توضیحات"
         };

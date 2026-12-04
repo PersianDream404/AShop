@@ -49,5 +49,7 @@ public class FileStore : BaseEntityEmpty
     /// </summary>
     public bool IsActive { get; set; }
 
+    public bool IsCleanupEligible { get; set; }
+
     public DateTime UploadDate { get; set; }
 }

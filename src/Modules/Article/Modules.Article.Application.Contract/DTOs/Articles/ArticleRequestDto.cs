@@ -1,3 +1,5 @@
+using SharedKernel.Models;
+
 namespace Modules.Article.Application.Contract.DTOs.Articles;
 
 public sealed class ArticleRequestDto
@@ -6,7 +8,7 @@ public sealed class ArticleRequestDto
     public string Slug { get; set; } = string.Empty;
     public string ShortDescription { get; set; } = string.Empty;
     public string Content { get; set; } = string.Empty;
-    public string? ImageUrl { get; set; }
+    public FileReference? Image { get; set; }
     public List<long> CategoryIds { get; set; } = [];
     public DateTime? PublishedAt { get; set; }
     public bool IsPublish { get; set; }

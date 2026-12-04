@@ -1,4 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using Infrastructure.FileReferences;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Modules.Product.Application.Contract.Interface.Brands;
@@ -62,6 +63,7 @@ public static class DependencyInjection
         services.AddDbContext<ProductReadDbContext>(opt =>
             opt.UseSqlServer(configuration.GetConnectionString(AppSetting.ConnectionString)));
         services.AddScoped<IModuleMigration, DbContextMigration<ProductWriteDbContext>>();
+        services.AddScoped<IFileReferenceScanner, EfFileReferenceScanner<ProductWriteDbContext>>();
 
 
         services.AddScoped<IProductCommandRepository, ProductCommandRepository>();

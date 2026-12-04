@@ -14,9 +14,10 @@ public sealed class UpdateFooterSettingsCommandValidator
 
         When(command => command.Settings is not null, () =>
         {
-            RuleFor(command => command.Settings.LogoAddress)
-                .MaximumLength(1000)
-                .WithMessage("نشانی لوگو نباید بیشتر از ۱۰۰۰ نویسه باشد.");
+            RuleFor(command => command.Settings.Logo)
+                .ChildRules(logo => logo.RuleFor(file => file!.Url)
+                    .MaximumLength(1000)
+                    .WithMessage("نشانی لوگو نباید بیشتر از ۱۰۰۰ نویسه باشد."));
 
             RuleFor(command => command.Settings.Title)
                 .MaximumLength(200)

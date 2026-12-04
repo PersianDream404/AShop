@@ -5,6 +5,7 @@ using Modules.Settings.Application.Contract.UseCase.General.Commands;
 using Modules.Settings.Application.UseCase.General.Commands;
 using Modules.Settings.Domain.Entities;
 using Modules.Settings.Domain.Interface;
+using SharedKernel.Models;
 
 namespace Ashop.UnitTest.Modules.Settings;
 
@@ -23,7 +24,7 @@ public sealed class UpdateGeneralSettingsCommandHandlerTests
             .Returns(Task.CompletedTask);
         var dto = new GeneralSettingsDto
         {
-            LogoAddress = "/logo.svg",
+            Logo = new FileReference { Url = "/logo.svg", FileId = 19 },
             SiteTitle = "فروشگاه نمونه",
             Description = "توضیحات سایت"
         };
@@ -37,7 +38,7 @@ public sealed class UpdateGeneralSettingsCommandHandlerTests
         result.Value.Should().BeSameAs(dto);
         storedSettings.Should().NotBeNull();
         storedSettings!.Id.Should().Be(GeneralSettingsEntity.SingletonId);
-        storedSettings.LogoAddress.Should().Be(dto.LogoAddress);
+        storedSettings.Logo.Should().BeEquivalentTo(dto.Logo);
         storedSettings.SiteTitle.Should().Be(dto.SiteTitle);
         storedSettings.Description.Should().Be(dto.Description);
         repository.Verify(

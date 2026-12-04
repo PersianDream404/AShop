@@ -1,5 +1,6 @@
 using FluentAssertions;
 using Modules.Settings.Domain.Entities;
+using SharedKernel.Models;
 
 namespace Ashop.UnitTest.Modules.Settings;
 
@@ -13,7 +14,7 @@ public sealed class FooterSettingsEntityTests
         var oldDocument = new FooterCompanyDocumentEntity
         {
             Title = "Old badge",
-            ImageAddress = "/old.png",
+            Image = new FileReference { Url = "/old.png" },
             Link = "/old"
         };
         var oldBenefit = new FooterStoreBenefitEntity
@@ -34,7 +35,7 @@ public sealed class FooterSettingsEntityTests
         var newDocument = new FooterCompanyDocumentEntity
         {
             Title = "New badge",
-            ImageAddress = "/new.png",
+            Image = new FileReference { Url = "/new.png" },
             Link = "/new"
         };
         var newBenefit = new FooterStoreBenefitEntity
@@ -44,7 +45,7 @@ public sealed class FooterSettingsEntityTests
         };
         var settings = new FooterSettingsEntity
         {
-            LogoAddress = "/logo",
+            Logo = new FileReference { Url = "/logo" },
             Title = "Updated title",
             LandlinePhone = "021",
             MobilePhone = "0912",
@@ -60,7 +61,7 @@ public sealed class FooterSettingsEntityTests
         existing.UpdateFrom(settings);
 
         existing.Status.Should().BeTrue();
-        existing.LogoAddress.Should().Be("/logo");
+        existing.Logo!.Url.Should().Be("/logo");
         existing.Title.Should().Be("Updated title");
         existing.LandlinePhone.Should().Be("021");
         existing.MobilePhone.Should().Be("0912");

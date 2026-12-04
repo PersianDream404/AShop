@@ -11,7 +11,7 @@ public static class FooterSettingsMapper
     {
         return settings => new FooterSettingsDto
         {
-            LogoAddress = settings.LogoAddress,
+            Logo = settings.Logo,
             Title = settings.Title,
             LandlinePhone = settings.LandlinePhone,
             MobilePhone = settings.MobilePhone,
@@ -37,7 +37,7 @@ public static class FooterSettingsMapper
                 .Select(network => new FooterSocialNetworkDto
                 {
                     Type = network.Type,
-                    LogoAddress = network.LogoAddress,
+                    Logo = network.Logo,
                     Address = network.Address,
                     IsActive = network.IsActive,
                     Order = network.Order
@@ -47,7 +47,7 @@ public static class FooterSettingsMapper
                 .Select(document => new FooterCompanyDocumentDto
                 {
                     Title = document.Title,
-                    ImageAddress = document.ImageAddress,
+                    Image = document.Image,
                     Link = document.Link
                 })
                 .ToList(),

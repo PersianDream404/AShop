@@ -1,5 +1,6 @@
 using Modules.Banner.Domain.Enums;
 using SharedKernel.Base;
+using SharedKernel.Models;
 
 namespace Modules.Banner.Domain.Entities
 {
@@ -7,7 +8,7 @@ namespace Modules.Banner.Domain.Entities
     {
         public string Title { get; set; } = null;
         public string? Description { get; set; }
-        public string? ImageUrl { get; set; }
+        public FileReference? Image { get; set; }
         public string? Url { get; set; }
         public int Order { get; set; }
         public BannerType Type { get; set; }

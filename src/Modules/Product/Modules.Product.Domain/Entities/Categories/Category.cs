@@ -1,5 +1,6 @@
 ﻿using Modules.Product.Domain.Entities.Products;
 using SharedKernel.Base;
+using SharedKernel.Models;
 
 namespace Modules.Product.Domain.Entities.Categories;
 
@@ -21,7 +22,7 @@ public class Category : BaseEntityIdentity
     /// <summary>
     /// تصویر دسته‌بندی
     /// </summary>
-    public string? Image { get; set; }
+    public FileReference? Image { get; set; }
 
     /// <summary>
     /// نام مورد استفاده در آدرس URL

@@ -28,7 +28,7 @@ public sealed class CreateArticleCommandHandler(IArticleCommandRepository comman
             Slug = request.Slug,
             ShortDescription = request.ShortDescription,
             Content = request.Content,
-            ImageUrl = request.ImageUrl,
+            Image = request.Image,
             CreatedAt = now,
             PublishedAt = request.PublishedAt ?? (request.IsPublish ? now : null),
             IsPublish = request.IsPublish,

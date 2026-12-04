@@ -17,9 +17,16 @@ public sealed class ProductGalleryConfiguration
             .IsRequired()
             .HasDefaultValue(0);
 
-        builder.Property(x => x.ImageName)
-            .IsRequired()
-            .HasMaxLength(500);
+        builder.OwnsOne(x => x.Image, image =>
+        {
+            image.Property(file => file.Url)
+                .HasColumnName("ImageName")
+                .IsRequired()
+                .HasMaxLength(500);
+            image.Property(file => file.FileId)
+                .HasColumnName("FileId");
+        });
+        builder.Navigation(x => x.Image).IsRequired();
 
         builder.HasIndex(x => new
         {

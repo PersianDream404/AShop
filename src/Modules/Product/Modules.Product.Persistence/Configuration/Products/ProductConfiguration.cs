@@ -30,8 +30,14 @@ public class ProductConfiguration : IEntityTypeConfiguration<Modules.Product.Dom
 
         builder.Property(x => x.Description);
 
-        builder.Property(x => x.Image)
-            .HasMaxLength(500);
+        builder.OwnsOne(x => x.Image, image =>
+        {
+            image.Property(file => file.Url)
+                .HasColumnName("Image")
+                .HasMaxLength(500);
+            image.Property(file => file.FileId)
+                .HasColumnName("FileId");
+        });
 
 
 

@@ -41,10 +41,6 @@ namespace Modules.Banner.Persistence.Migrations
                     b.Property<DateTime?>("EndDate")
                         .HasColumnType("datetime2");
 
-                    b.Property<string>("ImageUrl")
-                        .HasMaxLength(500)
-                        .HasColumnType("nvarchar(500)");
-
                     b.Property<int>("Order")
                         .HasColumnType("int");
 
@@ -71,6 +67,33 @@ namespace Modules.Banner.Persistence.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Banners", "Banner");
+                });
+
+            modelBuilder.Entity("Modules.Banner.Domain.Entities.BannerEntity", b =>
+                {
+                    b.OwnsOne("SharedKernel.Models.FileReference", "Image", b1 =>
+                        {
+                            b1.Property<long>("BannerEntityId")
+                                .HasColumnType("bigint");
+
+                            b1.Property<long?>("FileId")
+                                .HasColumnType("bigint")
+                                .HasColumnName("FileId");
+
+                            b1.Property<string>("Url")
+                                .HasMaxLength(500)
+                                .HasColumnType("nvarchar(500)")
+                                .HasColumnName("ImageUrl");
+
+                            b1.HasKey("BannerEntityId");
+
+                            b1.ToTable("Banners", "Banner");
+
+                            b1.WithOwner()
+                                .HasForeignKey("BannerEntityId");
+                        });
+
+                    b.Navigation("Image");
                 });
 #pragma warning restore 612, 618
         }

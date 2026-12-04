@@ -1,4 +1,5 @@
 using SharedKernel.Base;
+using SharedKernel.Models;
 
 namespace Modules.Settings.Domain.Entities;
 
@@ -6,7 +7,7 @@ public sealed class FooterSettingsEntity : BaseEntityIdentity
 {
     public const long SingletonId = 1;
 
-    public string? LogoAddress { get; set; }
+    public FileReference? Logo { get; set; }
     public string? Title { get; set; }
     public string? LandlinePhone { get; set; }
     public string? MobilePhone { get; set; }
@@ -22,7 +23,7 @@ public sealed class FooterSettingsEntity : BaseEntityIdentity
 
     public void UpdateFrom(FooterSettingsEntity settings)
     {
-        LogoAddress = settings.LogoAddress;
+        Logo = settings.Logo;
         Title = settings.Title;
         LandlinePhone = settings.LandlinePhone;
         MobilePhone = settings.MobilePhone;

@@ -38,10 +38,6 @@ namespace Modules.Product.Persistence.Migrations
                         .HasMaxLength(250)
                         .HasColumnType("nvarchar(250)");
 
-                    b.Property<string>("Image")
-                        .HasMaxLength(250)
-                        .HasColumnType("nvarchar(250)");
-
                     b.Property<bool>("IsActive")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("bit")
@@ -87,10 +83,6 @@ namespace Modules.Product.Persistence.Migrations
                         .HasColumnType("bit");
 
                     b.Property<string>("Icon")
-                        .HasMaxLength(250)
-                        .HasColumnType("nvarchar(250)");
-
-                    b.Property<string>("Image")
                         .HasMaxLength(250)
                         .HasColumnType("nvarchar(250)");
 
@@ -285,10 +277,6 @@ namespace Modules.Product.Persistence.Migrations
                     b.Property<string>("Description")
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<string>("Image")
-                        .HasMaxLength(500)
-                        .HasColumnType("nvarchar(500)");
-
                     b.Property<int>("Price")
                         .HasColumnType("int");
 
@@ -448,11 +436,6 @@ namespace Modules.Product.Persistence.Migrations
                         .HasColumnType("int")
                         .HasDefaultValue(0);
 
-                    b.Property<string>("ImageName")
-                        .IsRequired()
-                        .HasMaxLength(500)
-                        .HasColumnType("nvarchar(500)");
-
                     b.Property<long>("ProductId")
                         .HasColumnType("bigint");
 
@@ -602,6 +585,30 @@ namespace Modules.Product.Persistence.Migrations
                         .HasForeignKey("ParentId")
                         .OnDelete(DeleteBehavior.Restrict);
 
+                    b.OwnsOne("SharedKernel.Models.FileReference", "Image", b1 =>
+                        {
+                            b1.Property<long>("BrandId")
+                                .HasColumnType("bigint");
+
+                            b1.Property<long?>("FileId")
+                                .HasColumnType("bigint")
+                                .HasColumnName("FileId");
+
+                            b1.Property<string>("Url")
+                                .HasMaxLength(250)
+                                .HasColumnType("nvarchar(250)")
+                                .HasColumnName("Image");
+
+                            b1.HasKey("BrandId");
+
+                            b1.ToTable("ProductBrands", "Product");
+
+                            b1.WithOwner()
+                                .HasForeignKey("BrandId");
+                        });
+
+                    b.Navigation("Image");
+
                     b.Navigation("Parent");
                 });
 
@@ -611,6 +618,30 @@ namespace Modules.Product.Persistence.Migrations
                         .WithMany("Children")
                         .HasForeignKey("ParentId")
                         .OnDelete(DeleteBehavior.Restrict);
+
+                    b.OwnsOne("SharedKernel.Models.FileReference", "Image", b1 =>
+                        {
+                            b1.Property<long>("CategoryId")
+                                .HasColumnType("bigint");
+
+                            b1.Property<long?>("FileId")
+                                .HasColumnType("bigint")
+                                .HasColumnName("FileId");
+
+                            b1.Property<string>("Url")
+                                .HasMaxLength(250)
+                                .HasColumnType("nvarchar(250)")
+                                .HasColumnName("Image");
+
+                            b1.HasKey("CategoryId");
+
+                            b1.ToTable("ProductCategories", "Product");
+
+                            b1.WithOwner()
+                                .HasForeignKey("CategoryId");
+                        });
+
+                    b.Navigation("Image");
 
                     b.Navigation("Parent");
                 });
@@ -630,6 +661,33 @@ namespace Modules.Product.Persistence.Migrations
                     b.Navigation("ProductFeatures");
 
                     b.Navigation("ProductFeaturesCategory");
+                });
+
+            modelBuilder.Entity("Modules.Product.Domain.Entities.Products.Product", b =>
+                {
+                    b.OwnsOne("SharedKernel.Models.FileReference", "Image", b1 =>
+                        {
+                            b1.Property<long>("ProductId")
+                                .HasColumnType("bigint");
+
+                            b1.Property<long?>("FileId")
+                                .HasColumnType("bigint")
+                                .HasColumnName("FileId");
+
+                            b1.Property<string>("Url")
+                                .HasMaxLength(500)
+                                .HasColumnType("nvarchar(500)")
+                                .HasColumnName("Image");
+
+                            b1.HasKey("ProductId");
+
+                            b1.ToTable("Products", "Product");
+
+                            b1.WithOwner()
+                                .HasForeignKey("ProductId");
+                        });
+
+                    b.Navigation("Image");
                 });
 
             modelBuilder.Entity("Modules.Product.Domain.Entities.Products.ProductComment", b =>
@@ -683,6 +741,32 @@ namespace Modules.Product.Persistence.Migrations
                         .WithMany("ProductGalleries")
                         .HasForeignKey("ProductId")
                         .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.OwnsOne("SharedKernel.Models.FileReference", "Image", b1 =>
+                        {
+                            b1.Property<long>("ProductGalleryId")
+                                .HasColumnType("bigint");
+
+                            b1.Property<long?>("FileId")
+                                .HasColumnType("bigint")
+                                .HasColumnName("FileId");
+
+                            b1.Property<string>("Url")
+                                .IsRequired()
+                                .HasMaxLength(500)
+                                .HasColumnType("nvarchar(500)")
+                                .HasColumnName("ImageName");
+
+                            b1.HasKey("ProductGalleryId");
+
+                            b1.ToTable("ProductGalleries", "Product");
+
+                            b1.WithOwner()
+                                .HasForeignKey("ProductGalleryId");
+                        });
+
+                    b.Navigation("Image")
                         .IsRequired();
 
                     b.Navigation("Product");

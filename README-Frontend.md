@@ -19,6 +19,12 @@
 
 در مثال‌های این سند، مقدار موردنیاز فرانت داخل `data` قرار دارد. پاسخ بعضی خطاها یا redirect پرداخت ممکن است این قالب را نداشته باشد.
 
+## بارگذاری و اتصال فایل
+
+برای بارگذاری فایل از `POST /api/FileStore` با `multipart/form-data` و فیلدهای `File` و `Category` استفاده کنید. پاسخ شامل `data.id` و `data.path` است. در درخواست ایجاد یا ویرایش، هر ارجاع فایل را به‌شکل یک شیء مانند `"image": { "url": data.path, "fileId": data.id }` بفرستید. برای پاک‌کردن کامل ارجاع، خود property را `null` کنید؛ خالی‌کردن `fileId` به‌تنهایی مسیر را پاک نمی‌کند.
+
+فایل‌های جدیدی که پس از بارگذاری حداقل ۲۴ ساعت به هیچ ارجاع `FileReference` در Article، Banner، Product یا Settings متصل نشوند، به‌صورت خودکار از ذخیره‌سازی و جدول FileStore حذف می‌شوند. رکوردهای قدیمی FileStore تا زمان تطبیق امن با مسیرهای قبلی، از پاک‌سازی خودکار مستثنا هستند.
+
 ## تنظیمات فوتر سایت
 
 فوتر شامل عنوان و لوگو، شماره تلفن ثابت و موبایل، آدرس شرکت، عنوان فهرست دسترسی سریع و عنوان فهرست شبکه‌های اجتماعی است. همچنین فهرست مدارک شرکت (مانند اینماد و تأییدیه‌ها) با عنوان، آدرس تصویر و لینک، و فهرست مزیت‌های فروشگاه با عنوان و نام آیکون دارد. برای لینک‌ها و شبکه‌های اجتماعی امکان فعال‌سازی و مرتب‌سازی وجود دارد.
@@ -43,13 +49,13 @@
 
 ```json
 {
-  "logoAddress": "/uploads/site-logo.svg",
+  "logo": { "url": "/uploads/site-logo.svg", "fileId": 123 },
   "siteTitle": "فروشگاه نمونه",
   "description": "توضیحات کوتاه فروشگاه"
 }
 ```
 
-تنظیمات عمومی در جدول `GeneralSettings` به‌صورت یک رکورد نگهداری می‌شود. در پاسخ عمومی نیز فیلدهای `logoAddress`، `siteTitle` و `description` برگردانده می‌شوند.
+تنظیمات عمومی در جدول `GeneralSettings` به‌صورت یک رکورد نگهداری می‌شود. در پاسخ عمومی نیز `logo` به‌صورت شیئی شامل `url` و `fileId`، به‌همراه `siteTitle` و `description` برگردانده می‌شود.
 
 ### صفحه درباره ما
 
@@ -67,17 +73,17 @@
 {
   "title": "درباره فروشگاه",
   "content": "متن معرفی فروشگاه...",
-  "imageAddress": "/uploads/about-us.jpg"
+  "image": { "url": "/uploads/about-us.jpg", "fileId": 123 }
 }
 ```
 
-تنظیمات این صفحه به‌صورت یک رکورد در جدول `AboutUsSettings` نگهداری می‌شوند. `imageAddress` اختیاری است.
+تنظیمات این صفحه به‌صورت یک رکورد در جدول `AboutUsSettings` نگهداری می‌شوند. `image` اختیاری است.
 
 بدنه‌ی `PUT` کل تنظیمات فوتر را جایگزین می‌کند. برای افزودن، ویرایش یا حذف لینک، شبکه اجتماعی، مدرک شرکت یا مزیت فروشگاه، فهرست کامل مربوطه را ارسال کنید.
 
 ```json
 {
-  "logoAddress": "/uploads/site/logo.png",
+  "logo": { "url": "/uploads/site/logo.png", "fileId": 123 },
   "title": "عنوان فوتر",
   "landlinePhone": "02112345678",
   "mobilePhone": "09123456789",
@@ -91,7 +97,7 @@
   "socialNetworks": [
     {
       "type": "Instagram",
-      "logoAddress": "/uploads/icons/instagram.svg",
+      "logo": { "url": "/uploads/icons/instagram.svg", "fileId": 124 },
       "address": "https://instagram.com/example",
       "isActive": true,
       "order": 1
@@ -100,7 +106,7 @@
   "companyDocuments": [
     {
       "title": "اینماد",
-      "imageAddress": "/uploads/trust/enamad.png",
+      "image": { "url": "/uploads/trust/enamad.png", "fileId": 125 },
       "link": "https://trustseal.enamad.ir/?id=123"
     }
   ],
@@ -135,7 +141,7 @@
   "slug": "article-title",
   "shortDescription": "توضیح کوتاه مقاله",
   "content": "متن کامل مقاله",
-  "imageUrl": "/uploads/articles/article.png",
+  "image": { "url": "/uploads/articles/article.png", "fileId": 123 },
   "categoryIds": [12, 15],
   "publishedAt": null,
   "isPublish": true,

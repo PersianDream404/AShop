@@ -1,4 +1,5 @@
 ﻿using Framwork.PagedList;
+using SharedKernel.Models;
 
 namespace Modules.Product.Application.Contract.DTOs.Products.GetAll;
 
@@ -19,7 +20,7 @@ public class GetSelectListProductResponseDto
     /// <summary>
     /// تصویر برند
     /// </summary>
-    public string? Image { get; set; }
+    public FileReference? Image { get; set; }
 
     public bool Status { get; set; }
 

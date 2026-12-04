@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Generic;
 using System.Text;
+using SharedKernel.Models;
 
 namespace Modules.Product.Application.Contract.DTOs.Products.GetAll;
 
@@ -40,7 +41,7 @@ public class GetAllProductResponseDto
     /// <summary>
     /// وضعیت فعال یا غیرفعال بودن محصول
     /// </summary>
-    public string? Image { get; set; }
+    public FileReference? Image { get; set; }
 
     /// <summary>
     /// تعداد بازدید محصول

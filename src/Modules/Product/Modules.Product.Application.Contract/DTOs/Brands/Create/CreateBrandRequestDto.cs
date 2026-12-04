@@ -4,6 +4,7 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Text;
+using SharedKernel.Models;
 
 namespace Modules.Product.Application.Contract.DTOs.Brands.Create;
 
@@ -30,7 +31,7 @@ public class CreateBrandRequestDto
         Name = nameof(BrandFieldNames.Image),
         ResourceType = typeof(BrandFieldNames)
     )]
-    public string? Image { get; set; }
+    public FileReference? Image { get; set; }
 
     /// <summary>
     /// نام مورد استفاده در آدرس URL

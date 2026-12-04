@@ -1,5 +1,6 @@
 ﻿
 using SharedKernel.Base;
+using SharedKernel.Models;
 
 namespace Modules.Product.Application.Contract.DTOs.Products.Create;
 
@@ -32,7 +33,7 @@ public class CreateProductRequestDto
     /// <summary>
     /// تصویر اصلی محصول
     /// </summary>
-    public string? Image { get; set; }
+    public FileReference? Image { get; set; }
 
 
 

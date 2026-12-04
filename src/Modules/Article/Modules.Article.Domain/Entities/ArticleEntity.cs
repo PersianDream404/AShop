@@ -1,4 +1,5 @@
 using SharedKernel.Base;
+using SharedKernel.Models;
 
 namespace Modules.Article.Domain.Entities;
 
@@ -8,7 +9,7 @@ public sealed class ArticleEntity : BaseEntityIdentity
     public string Slug { get; set; } = string.Empty;
     public string ShortDescription { get; set; } = string.Empty;
     public string Content { get; set; } = string.Empty;
-    public string? ImageUrl { get; set; }
+    public FileReference? Image { get; set; }
     public ICollection<ArticleCategoryEntity> ArticleCategories { get; set; } = [];
     public DateTime CreatedAt { get; set; }
     public DateTime? PublishedAt { get; set; }
@@ -29,7 +30,7 @@ public sealed class ArticleEntity : BaseEntityIdentity
         Slug = article.Slug;
         ShortDescription = article.ShortDescription;
         Content = article.Content;
-        ImageUrl = article.ImageUrl;
+        Image = article.Image;
         SetCategories(article.ArticleCategories.Select(category => category.CategoryId));
         PublishedAt = article.PublishedAt;
         IsPublish = article.IsPublish;

@@ -20,7 +20,7 @@ public sealed class UpdateFooterSettingsCommandHandler(
         var entity = new FooterSettingsEntity
         {
             Id = FooterSettingsEntity.SingletonId,
-            LogoAddress = settings.LogoAddress,
+            Logo = settings.Logo,
             Title = settings.Title,
             LandlinePhone = settings.LandlinePhone,
             MobilePhone = settings.MobilePhone,
@@ -38,7 +38,7 @@ public sealed class UpdateFooterSettingsCommandHandler(
             SocialNetworks = settings.SocialNetworks.Select(network => new FooterSocialNetworkEntity
             {
                 Type = network.Type,
-                LogoAddress = network.LogoAddress,
+                Logo = network.Logo,
                 Address = network.Address,
                 IsActive = network.IsActive,
                 Order = network.Order
@@ -46,7 +46,7 @@ public sealed class UpdateFooterSettingsCommandHandler(
             CompanyDocuments = settings.CompanyDocuments.Select(document => new FooterCompanyDocumentEntity
             {
                 Title = document.Title,
-                ImageAddress = document.ImageAddress,
+                Image = document.Image!,
                 Link = document.Link
             }).ToList(),
             StoreBenefits = settings.StoreBenefits.Select(benefit => new FooterStoreBenefitEntity

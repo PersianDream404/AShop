@@ -1,4 +1,5 @@
 ﻿using Framwork.PagedList;
+using SharedKernel.Models;
 
 namespace Modules.Banner.Application.Contract.DTOs.Banners.GetAll;
 
@@ -19,7 +20,7 @@ public class GetSelectListBannerResponseDto
     /// <summary>
     /// تصویر برند
     /// </summary>
-    public string? ImageUrl { get; set; }
+    public FileReference? Image { get; set; }
 
 
     public bool Status { get; set; }

@@ -21,7 +21,7 @@ public sealed class UpdateAboutUsSettingsCommandHandler(
             Id = AboutUsSettingsEntity.SingletonId,
             Title = settings.Title,
             Content = settings.Content,
-            ImageAddress = settings.ImageAddress,
+            Image = settings.Image,
             Status = true
         };
 

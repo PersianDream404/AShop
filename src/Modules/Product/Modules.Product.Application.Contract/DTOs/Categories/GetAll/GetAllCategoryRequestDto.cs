@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Generic;
 using System.Text;
+using SharedKernel.Models;
 
 namespace Modules.Product.Application.Contract.DTOs.Categorys.GetAll;
 
@@ -26,7 +27,7 @@ public class GetAllCategoryResponseDto
     /// <summary>
     /// تصویر دسته‌بندی
     /// </summary>
-    public string? Image { get; set; }
+    public FileReference? Image { get; set; }
 
     /// <summary>
     /// نام مورد استفاده در آدرس URL

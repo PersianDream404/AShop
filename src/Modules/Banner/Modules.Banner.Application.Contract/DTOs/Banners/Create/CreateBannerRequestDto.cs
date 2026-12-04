@@ -2,6 +2,7 @@
 using Modules.Banner.Domain.Enums;
 using System;
 using System.ComponentModel.DataAnnotations;
+using SharedKernel.Models;
 using static Modules.Banner.Application.Contract.Resources.Banners.BannerFieldNames;
 
 namespace Modules.Banner.Application.Contract.DTOs.Banners.Create;
@@ -15,7 +16,7 @@ public class CreateBannerRequestDto
     public string? Description { get; set; }
 
     [Display(Name = nameof(BannerFieldNames.ImageUrl), ResourceType = typeof(BannerFieldNames))]
-    public string? ImageUrl { get; set; }
+    public FileReference? Image { get; set; }
 
     [Display(Name = nameof(BannerFieldNames.Url), ResourceType = typeof(BannerFieldNames))]
     public string? Url { get; set; }

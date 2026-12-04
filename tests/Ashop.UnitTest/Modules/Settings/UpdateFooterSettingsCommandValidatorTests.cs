@@ -46,7 +46,7 @@ public sealed class UpdateFooterSettingsCommandValidatorTests
     }
 
     [Fact]
-    public async Task Validate_RejectsCompanyDocumentWithoutImageAddressOrLink()
+    public async Task Validate_RejectsCompanyDocumentWithoutImageOrLink()
     {
         var command = new UpdateFooterSettingsCommand(new FooterSettingsDto
         {
@@ -60,7 +60,7 @@ public sealed class UpdateFooterSettingsCommandValidatorTests
         var result = await validator.ValidateAsync(command);
 
         result.IsValid.Should().BeFalse();
-        result.Errors.Should().Contain(error => error.PropertyName.Contains("ImageAddress"));
+        result.Errors.Should().Contain(error => error.PropertyName.Contains("Image"));
         result.Errors.Should().Contain(error => error.PropertyName.Contains("Link"));
     }
 

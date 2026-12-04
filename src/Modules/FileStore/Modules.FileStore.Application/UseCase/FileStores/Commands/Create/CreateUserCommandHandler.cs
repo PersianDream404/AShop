@@ -38,6 +38,8 @@ public class CreateFileStoreCommandHandler(
             if (!await fileStoreQueryRepository.IsUniqueAsync(x => x.FilePath == fileResult.FilePath, true, cancellationToken))
                 return Result.Error(MessageHelper.Format(AppMessages.Found, AppEntityFileStore.FilePath));
             var fileStore = fileResult.Adapt<Domain.Entities.FileStores.FileStore>();
+            fileStore.UploadDate = DateTime.UtcNow;
+            fileStore.IsCleanupEligible = true;
             await fileStoreCommandRepository.AddAsync(fileStore, cancellationToken);
 
             await unitOfWork.CommitAsync(cancellationToken);

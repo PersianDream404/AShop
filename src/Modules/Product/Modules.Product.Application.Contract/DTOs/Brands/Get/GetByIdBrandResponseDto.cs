@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Generic;
 using System.Text;
+using SharedKernel.Models;
 
 namespace Modules.Product.Application.Contract.DTOs.Brands.GetAll;
 
@@ -23,7 +24,7 @@ public class GetByIdBrandResponseDto
     /// <summary>
     /// تصویر برند
     /// </summary>
-    public string? Image { get; set; }
+    public FileReference? Image { get; set; }
 
     /// <summary>
     /// نام مورد استفاده در آدرس URL

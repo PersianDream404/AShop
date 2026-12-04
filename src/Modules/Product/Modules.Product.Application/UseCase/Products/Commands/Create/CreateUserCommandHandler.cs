@@ -64,8 +64,9 @@ public class CreateProductCommandValidator
             .WithMessage(SharedValidationMessages.MaxLength);
 
         RuleFor(x => x.request.Image)
-            .MaximumLength(500)
-            .WithMessage(SharedValidationMessages.MaxLength);
+            .ChildRules(image => image.RuleFor(file => file!.Url)
+                .MaximumLength(500)
+                .WithMessage(SharedValidationMessages.MaxLength));
 
         //RuleFor(x => x.request.IsActive)
         //    .NotNull()
@@ -108,11 +109,16 @@ public class CreateProductCommandValidator
         RuleForEach(x => x.request.ProductGalleries)
             .ChildRules(gallery =>
             {
-                gallery.RuleFor(x => x.ImageName)
+                gallery.RuleFor(x => x.Image)
+                    .NotNull()
+                    .WithMessage(SharedValidationMessages.Required);
+
+                gallery.RuleFor(x => x.Image!.Url)
                     .NotEmpty()
                     .WithMessage(SharedValidationMessages.Required)
                     .MaximumLength(500)
-                    .WithMessage(SharedValidationMessages.MaxLength);
+                    .WithMessage(SharedValidationMessages.MaxLength)
+                    .When(x => x.Image is not null);
 
                 gallery.RuleFor(x => x.DisplayPriority)
                     .GreaterThanOrEqualTo(0)

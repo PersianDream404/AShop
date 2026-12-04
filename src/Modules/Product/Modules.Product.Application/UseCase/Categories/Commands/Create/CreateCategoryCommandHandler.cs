@@ -64,10 +64,9 @@ public class CreateCategoryCommandValidator : AbstractValidator<CreateCategoryCo
             .WithMessage(SharedValidationMessages.UrlSlugPattern);
 
         RuleFor(x => x.request.Image)
-            .MaximumLength(250)
-            .When(x => !string.IsNullOrWhiteSpace(x.request.Image))
-            .WithMessage(SharedValidationMessages.MaxLength)
-            ;
+            .ChildRules(image => image.RuleFor(file => file!.Url)
+                .MaximumLength(250)
+                .WithMessage(SharedValidationMessages.MaxLength));
 
         RuleFor(x => x.request.Icon)
             .MaximumLength(250)

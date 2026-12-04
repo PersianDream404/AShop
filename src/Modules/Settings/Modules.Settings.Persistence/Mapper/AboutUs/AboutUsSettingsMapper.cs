@@ -12,7 +12,7 @@ public static class AboutUsSettingsMapper
         {
             Title = settings.Title,
             Content = settings.Content,
-            ImageAddress = settings.ImageAddress
+            Image = settings.Image
         };
     }
 }

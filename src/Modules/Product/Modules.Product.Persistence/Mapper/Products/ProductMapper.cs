@@ -28,7 +28,7 @@ public static class ProductMapper
             Categories=x.ProductSelectedCategories.Select(z=> new GetByIdProductCategoriesSelectListResponseDto(z.ProductCategoryId,z.ProductCategory.Title)),
             Colors=x.ProductSelectedColors.Select(z=> new GetByIdProductColorsSelectListResponseDto(z.ProductColorId,z.ProductColor.ColorName)),
             ProductFeatures=x.ProductFeatures.Select(z=> new GetByIdProductSelectedFeaturesRequestDto(z.Id,z.ProductFeaturesCategoryId,z.ProductFeaturesId,z.FeatureValue)),
-            ProductGalleries=x.ProductGalleries.Select(z=> new GetByIdProductGalleryRequestDto(z.Id,z.DisplayPriority,z.ImageName)),
+            ProductGalleries=x.ProductGalleries.Select(z=> new GetByIdProductGalleryRequestDto(z.Id,z.DisplayPriority,z.Image)),
         };
     }
 

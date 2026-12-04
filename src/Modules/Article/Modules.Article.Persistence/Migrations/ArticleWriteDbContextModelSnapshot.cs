@@ -64,10 +64,6 @@ namespace Modules.Article.Persistence.Migrations
                     b.Property<bool>("Deleted")
                         .HasColumnType("bit");
 
-                    b.Property<string>("ImageUrl")
-                        .HasMaxLength(1000)
-                        .HasColumnType("nvarchar(1000)");
-
                     b.Property<bool>("IsPublish")
                         .HasColumnType("bit");
 
@@ -139,6 +135,33 @@ namespace Modules.Article.Persistence.Migrations
                         .HasForeignKey("ArticleId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+                });
+
+            modelBuilder.Entity("Modules.Article.Domain.Entities.ArticleEntity", b =>
+                {
+                    b.OwnsOne("SharedKernel.Models.FileReference", "Image", b1 =>
+                        {
+                            b1.Property<long>("ArticleEntityId")
+                                .HasColumnType("bigint");
+
+                            b1.Property<long?>("FileId")
+                                .HasColumnType("bigint")
+                                .HasColumnName("FileId");
+
+                            b1.Property<string>("Url")
+                                .HasMaxLength(1000)
+                                .HasColumnType("nvarchar(1000)")
+                                .HasColumnName("ImageUrl");
+
+                            b1.HasKey("ArticleEntityId");
+
+                            b1.ToTable("Articles", "Article");
+
+                            b1.WithOwner()
+                                .HasForeignKey("ArticleEntityId");
+                        });
+
+                    b.Navigation("Image");
                 });
 
             modelBuilder.Entity("Modules.Article.Domain.Entities.ArticleEntity", b =>

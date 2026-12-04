@@ -4,6 +4,7 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Text;
+using SharedKernel.Models;
 
 namespace Modules.Product.Application.Contract.DTOs.Categorys.Create;
 
@@ -30,7 +31,7 @@ public class CreateCategoryRequestDto
         Name = nameof(CategoryFieldNames.Image),
         ResourceType = typeof(CategoryFieldNames)
     )]
-    public string? Image { get; set; }
+    public FileReference? Image { get; set; }
 
     /// <summary>
     /// نام مورد استفاده در آدرس URL

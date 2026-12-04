@@ -2,6 +2,7 @@ using FluentAssertions;
 using Modules.Settings.Application.Contract.DTOs.AboutUs;
 using Modules.Settings.Application.Contract.UseCase.AboutUs.Commands;
 using Modules.Settings.Application.UseCase.AboutUs.Commands;
+using SharedKernel.Models;
 
 namespace Ashop.UnitTest.Modules.Settings;
 
@@ -30,12 +31,12 @@ public sealed class UpdateAboutUsSettingsCommandValidatorTests
         {
             Title = "درباره ما",
             Content = "متن",
-            ImageAddress = new string('a', 1001)
+            Image = new FileReference { Url = new string('a', 1001) }
         };
 
         var result = await validator.ValidateAsync(new UpdateAboutUsSettingsCommand(settings));
 
         result.Errors.Should().Contain(error =>
-            error.PropertyName.Contains(nameof(AboutUsSettingsDto.ImageAddress)));
+            error.PropertyName.Contains(nameof(AboutUsSettingsDto.Image)));
     }
 }

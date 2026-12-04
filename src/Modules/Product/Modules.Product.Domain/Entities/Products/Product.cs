@@ -1,6 +1,7 @@
 ﻿using Modules.Product.Domain.Entities.Colors;
 using Modules.Product.Domain.Entities.Discounts;
 using SharedKernel.Base;
+using SharedKernel.Models;
 
 namespace Modules.Product.Domain.Entities.Products;
 
@@ -42,7 +43,7 @@ public class Product : BaseEntityIdentity
     /// <summary>
     /// تصویر اصلی محصول
     /// </summary>
-    public string? Image { get; set; }
+    public FileReference? Image { get; set; }
 
     /// <summary>
     /// تعداد بازدید محصول

@@ -15,9 +15,16 @@ public sealed class FooterCompanyDocumentConfiguration : IEntityTypeConfiguratio
             .IsRequired()
             .HasMaxLength(150);
 
-        builder.Property(document => document.ImageAddress)
-            .IsRequired()
-            .HasMaxLength(1000);
+        builder.OwnsOne(document => document.Image, image =>
+        {
+            image.Property(file => file.Url)
+                .HasColumnName("ImageAddress")
+                .IsRequired()
+                .HasMaxLength(1000);
+            image.Property(file => file.FileId)
+                .HasColumnName("FileId");
+        });
+        builder.Navigation(document => document.Image).IsRequired();
 
         builder.Property(document => document.Link)
             .IsRequired()

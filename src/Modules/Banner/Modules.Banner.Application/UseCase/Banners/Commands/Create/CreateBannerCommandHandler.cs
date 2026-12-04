@@ -55,12 +55,10 @@ public class CreateBannerCommandValidator : AbstractValidator<CreateBannerComman
             .WithMessage(SharedValidationMessages.MaxLength)
             .When(x => !string.IsNullOrWhiteSpace(x.request.Description));
 
-        RuleFor(x => x.request.ImageUrl)
-            .MaximumLength(500)
-            .WithMessage(SharedValidationMessages.MaxLength)
-            //.Must(StringHelper.BeValidUrl)
-            //.WithMessage(SharedValidationMessages.Invalid)
-            .When(x => !string.IsNullOrWhiteSpace(x.request.ImageUrl));
+        RuleFor(x => x.request.Image)
+            .ChildRules(image => image.RuleFor(file => file!.Url)
+                .MaximumLength(500)
+                .WithMessage(SharedValidationMessages.MaxLength));
 
         RuleFor(x => x.request.Url)
             .MaximumLength(500)

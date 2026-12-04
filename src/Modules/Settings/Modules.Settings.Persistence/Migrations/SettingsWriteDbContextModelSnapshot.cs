@@ -34,10 +34,6 @@ namespace Modules.Settings.Persistence.Migrations
                     b.Property<bool>("Deleted")
                         .HasColumnType("bit");
 
-                    b.Property<string>("ImageAddress")
-                        .HasMaxLength(1000)
-                        .HasColumnType("nvarchar(1000)");
-
                     b.Property<bool>("Status")
                         .HasColumnType("bit");
 
@@ -74,11 +70,6 @@ namespace Modules.Settings.Persistence.Migrations
 
                     b.Property<long>("FooterSettingsId")
                         .HasColumnType("bigint");
-
-                    b.Property<string>("ImageAddress")
-                        .IsRequired()
-                        .HasMaxLength(1000)
-                        .HasColumnType("nvarchar(1000)");
 
                     b.Property<string>("Link")
                         .IsRequired()
@@ -156,10 +147,6 @@ namespace Modules.Settings.Persistence.Migrations
                         .HasMaxLength(30)
                         .HasColumnType("nvarchar(30)");
 
-                    b.Property<string>("LogoAddress")
-                        .HasMaxLength(1000)
-                        .HasColumnType("nvarchar(1000)");
-
                     b.Property<string>("MobilePhone")
                         .HasMaxLength(30)
                         .HasColumnType("nvarchar(30)");
@@ -213,10 +200,6 @@ namespace Modules.Settings.Persistence.Migrations
 
                     b.Property<bool>("IsActive")
                         .HasColumnType("bit");
-
-                    b.Property<string>("LogoAddress")
-                        .HasMaxLength(1000)
-                        .HasColumnType("nvarchar(1000)");
 
                     b.Property<int>("Order")
                         .HasColumnType("int");
@@ -283,10 +266,6 @@ namespace Modules.Settings.Persistence.Migrations
                         .HasMaxLength(1000)
                         .HasColumnType("nvarchar(1000)");
 
-                    b.Property<string>("LogoAddress")
-                        .HasMaxLength(1000)
-                        .HasColumnType("nvarchar(1000)");
-
                     b.Property<string>("SiteTitle")
                         .IsRequired()
                         .HasMaxLength(200)
@@ -310,6 +289,33 @@ namespace Modules.Settings.Persistence.Migrations
                         });
                 });
 
+            modelBuilder.Entity("Modules.Settings.Domain.Entities.AboutUsSettingsEntity", b =>
+                {
+                    b.OwnsOne("SharedKernel.Models.FileReference", "Image", b1 =>
+                        {
+                            b1.Property<long>("AboutUsSettingsEntityId")
+                                .HasColumnType("bigint");
+
+                            b1.Property<long?>("FileId")
+                                .HasColumnType("bigint")
+                                .HasColumnName("FileId");
+
+                            b1.Property<string>("Url")
+                                .HasMaxLength(1000)
+                                .HasColumnType("nvarchar(1000)")
+                                .HasColumnName("ImageAddress");
+
+                            b1.HasKey("AboutUsSettingsEntityId");
+
+                            b1.ToTable("AboutUsSettings", "Settings");
+
+                            b1.WithOwner()
+                                .HasForeignKey("AboutUsSettingsEntityId");
+                        });
+
+                    b.Navigation("Image");
+                });
+
             modelBuilder.Entity("Modules.Settings.Domain.Entities.FooterCompanyDocumentEntity", b =>
                 {
                     b.HasOne("Modules.Settings.Domain.Entities.FooterSettingsEntity", "FooterSettings")
@@ -318,7 +324,33 @@ namespace Modules.Settings.Persistence.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.OwnsOne("SharedKernel.Models.FileReference", "Image", b1 =>
+                        {
+                            b1.Property<long>("FooterCompanyDocumentEntityId")
+                                .HasColumnType("bigint");
+
+                            b1.Property<long?>("FileId")
+                                .HasColumnType("bigint")
+                                .HasColumnName("FileId");
+
+                            b1.Property<string>("Url")
+                                .IsRequired()
+                                .HasMaxLength(1000)
+                                .HasColumnType("nvarchar(1000)")
+                                .HasColumnName("ImageAddress");
+
+                            b1.HasKey("FooterCompanyDocumentEntityId");
+
+                            b1.ToTable("FooterCompanyDocuments", "Settings");
+
+                            b1.WithOwner()
+                                .HasForeignKey("FooterCompanyDocumentEntityId");
+                        });
+
                     b.Navigation("FooterSettings");
+
+                    b.Navigation("Image")
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("Modules.Settings.Domain.Entities.FooterQuickLinkEntity", b =>
@@ -332,6 +364,33 @@ namespace Modules.Settings.Persistence.Migrations
                     b.Navigation("FooterSettings");
                 });
 
+            modelBuilder.Entity("Modules.Settings.Domain.Entities.FooterSettingsEntity", b =>
+                {
+                    b.OwnsOne("SharedKernel.Models.FileReference", "Logo", b1 =>
+                        {
+                            b1.Property<long>("FooterSettingsEntityId")
+                                .HasColumnType("bigint");
+
+                            b1.Property<long?>("FileId")
+                                .HasColumnType("bigint")
+                                .HasColumnName("FileId");
+
+                            b1.Property<string>("Url")
+                                .HasMaxLength(1000)
+                                .HasColumnType("nvarchar(1000)")
+                                .HasColumnName("LogoAddress");
+
+                            b1.HasKey("FooterSettingsEntityId");
+
+                            b1.ToTable("FooterSettings", "Settings");
+
+                            b1.WithOwner()
+                                .HasForeignKey("FooterSettingsEntityId");
+                        });
+
+                    b.Navigation("Logo");
+                });
+
             modelBuilder.Entity("Modules.Settings.Domain.Entities.FooterSocialNetworkEntity", b =>
                 {
                     b.HasOne("Modules.Settings.Domain.Entities.FooterSettingsEntity", "FooterSettings")
@@ -340,7 +399,31 @@ namespace Modules.Settings.Persistence.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.OwnsOne("SharedKernel.Models.FileReference", "Logo", b1 =>
+                        {
+                            b1.Property<long>("FooterSocialNetworkEntityId")
+                                .HasColumnType("bigint");
+
+                            b1.Property<long?>("FileId")
+                                .HasColumnType("bigint")
+                                .HasColumnName("FileId");
+
+                            b1.Property<string>("Url")
+                                .HasMaxLength(1000)
+                                .HasColumnType("nvarchar(1000)")
+                                .HasColumnName("LogoAddress");
+
+                            b1.HasKey("FooterSocialNetworkEntityId");
+
+                            b1.ToTable("FooterSocialNetworks", "Settings");
+
+                            b1.WithOwner()
+                                .HasForeignKey("FooterSocialNetworkEntityId");
+                        });
+
                     b.Navigation("FooterSettings");
+
+                    b.Navigation("Logo");
                 });
 
             modelBuilder.Entity("Modules.Settings.Domain.Entities.FooterStoreBenefitEntity", b =>
@@ -352,6 +435,33 @@ namespace Modules.Settings.Persistence.Migrations
                         .IsRequired();
 
                     b.Navigation("FooterSettings");
+                });
+
+            modelBuilder.Entity("Modules.Settings.Domain.Entities.GeneralSettingsEntity", b =>
+                {
+                    b.OwnsOne("SharedKernel.Models.FileReference", "Logo", b1 =>
+                        {
+                            b1.Property<long>("GeneralSettingsEntityId")
+                                .HasColumnType("bigint");
+
+                            b1.Property<long?>("FileId")
+                                .HasColumnType("bigint")
+                                .HasColumnName("FileId");
+
+                            b1.Property<string>("Url")
+                                .HasMaxLength(1000)
+                                .HasColumnType("nvarchar(1000)")
+                                .HasColumnName("LogoAddress");
+
+                            b1.HasKey("GeneralSettingsEntityId");
+
+                            b1.ToTable("GeneralSettings", "Settings");
+
+                            b1.WithOwner()
+                                .HasForeignKey("GeneralSettingsEntityId");
+                        });
+
+                    b.Navigation("Logo");
                 });
 
             modelBuilder.Entity("Modules.Settings.Domain.Entities.FooterSettingsEntity", b =>

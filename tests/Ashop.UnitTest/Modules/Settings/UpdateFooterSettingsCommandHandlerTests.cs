@@ -5,6 +5,7 @@ using Modules.Settings.Application.Contract.UseCase.Footer.Commands;
 using Modules.Settings.Application.UseCase.Footer.Commands;
 using Modules.Settings.Domain.Entities;
 using Modules.Settings.Domain.Interface;
+using SharedKernel.Models;
 
 namespace Ashop.UnitTest.Modules.Settings;
 
@@ -24,7 +25,7 @@ public sealed class UpdateFooterSettingsCommandHandlerTests
 
         var settings = new FooterSettingsDto
         {
-            LogoAddress = "/logo.png",
+            Logo = new FileReference { Url = "/logo.png", FileId = 29 },
             Title = "فروشگاه",
             LandlinePhone = "02112345678",
             MobilePhone = "09123456789",
@@ -45,7 +46,7 @@ public sealed class UpdateFooterSettingsCommandHandlerTests
                 new FooterSocialNetworkDto
                 {
                     Type = "Instagram",
-                    LogoAddress = "/instagram.svg",
+                    Logo = new FileReference { Url = "/instagram.svg" },
                     Address = "https://instagram.com/example",
                     Order = 2
                 }
@@ -55,7 +56,7 @@ public sealed class UpdateFooterSettingsCommandHandlerTests
                 new FooterCompanyDocumentDto
                 {
                     Title = "اینماد",
-                    ImageAddress = "/enamad.png",
+                    Image = new FileReference { Url = "/enamad.png" },
                     Link = "https://trustseal.enamad.ir/?id=123"
                 }
             ],
@@ -77,7 +78,7 @@ public sealed class UpdateFooterSettingsCommandHandlerTests
         result.IsSuccess.Should().BeTrue();
         persistedSettings.Should().NotBeNull();
         persistedSettings!.Id.Should().Be(FooterSettingsEntity.SingletonId);
-        persistedSettings.LogoAddress.Should().Be(settings.LogoAddress);
+        persistedSettings.Logo.Should().BeEquivalentTo(settings.Logo);
         persistedSettings.Title.Should().Be(settings.Title);
         persistedSettings.LandlinePhone.Should().Be(settings.LandlinePhone);
         persistedSettings.MobilePhone.Should().Be(settings.MobilePhone);
@@ -85,9 +86,9 @@ public sealed class UpdateFooterSettingsCommandHandlerTests
         persistedSettings.QuickLinksTitle.Should().Be(settings.QuickLinksTitle);
         persistedSettings.SocialNetworksTitle.Should().Be(settings.SocialNetworksTitle);
         persistedSettings.QuickLinks.Single().Address.Should().Be("/");
-        persistedSettings.SocialNetworks.Single().LogoAddress.Should().Be("/instagram.svg");
+        persistedSettings.SocialNetworks.Single().Logo!.Url.Should().Be("/instagram.svg");
         persistedSettings.CompanyDocuments.Should().ContainSingle().Which.Title.Should().Be("اینماد");
-        persistedSettings.CompanyDocuments.Single().ImageAddress.Should().Be("/enamad.png");
+        persistedSettings.CompanyDocuments.Single().Image!.Url.Should().Be("/enamad.png");
         persistedSettings.CompanyDocuments.Single().Link.Should().Be("https://trustseal.enamad.ir/?id=123");
         persistedSettings.StoreBenefits.Should().ContainSingle().Which.Title.Should().Be("ارسال سریع");
         persistedSettings.StoreBenefits.Single().IconName.Should().Be("truck-fast");

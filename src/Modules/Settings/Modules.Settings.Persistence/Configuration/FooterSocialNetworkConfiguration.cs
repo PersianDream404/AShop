@@ -15,8 +15,14 @@ public sealed class FooterSocialNetworkConfiguration : IEntityTypeConfiguration<
             .IsRequired()
             .HasMaxLength(50);
 
-        builder.Property(network => network.LogoAddress)
-            .HasMaxLength(1000);
+        builder.OwnsOne(network => network.Logo, logo =>
+        {
+            logo.Property(file => file.Url)
+                .HasColumnName("LogoAddress")
+                .HasMaxLength(1000);
+            logo.Property(file => file.FileId)
+                .HasColumnName("FileId");
+        });
 
         builder.Property(network => network.Address)
             .IsRequired()

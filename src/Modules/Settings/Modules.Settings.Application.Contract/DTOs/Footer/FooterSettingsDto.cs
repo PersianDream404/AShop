@@ -1,8 +1,10 @@
+using SharedKernel.Models;
+
 namespace Modules.Settings.Application.Contract.DTOs.Footer;
 
 public sealed class FooterSettingsDto
 {
-    public string? LogoAddress { get; set; }
+    public FileReference? Logo { get; set; }
     public string? Title { get; set; }
     public string? LandlinePhone { get; set; }
     public string? MobilePhone { get; set; }

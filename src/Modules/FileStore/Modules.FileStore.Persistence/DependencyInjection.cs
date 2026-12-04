@@ -2,6 +2,7 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Modules.FileStore.Persistence.BackgroundServices;
 using Modules.FileStore.Application.Contract.DTOs.FileUploader;
 using Modules.FileStore.Application.Contract.Interface.FileStores;
 using Modules.FileStore.Persistence.Context;
@@ -47,6 +48,7 @@ public static class DependencyInjection
         services.AddDbContext<FileStoreReadDbContext>(opt =>
             opt.UseSqlServer(configuration.GetConnectionString(AppSetting.ConnectionString)));
         services.AddScoped<IModuleMigration, DbContextMigration<FileStoreWriteDbContext>>();
+        services.AddHostedService<OrphanFileCleanupWorker>();
 
 
         services.AddScoped<IFileStoreCommandRepository, FileStoreCommandRepository>();

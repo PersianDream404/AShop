@@ -65,9 +65,9 @@ public class UpdateCategoryCommandValidator
             .WithMessage(SharedValidationMessages.UrlSlugPattern);
 
         RuleFor(x => x.request.Image)
-            .MaximumLength(250)
-            .WithMessage(SharedValidationMessages.MaxLength)
-            .When(x => !string.IsNullOrWhiteSpace(x.request.Image));
+            .ChildRules(image => image.RuleFor(file => file!.Url)
+                .MaximumLength(250)
+                .WithMessage(SharedValidationMessages.MaxLength));
 
         RuleFor(x => x.request.Icon)
             .MaximumLength(250)

@@ -2,6 +2,7 @@ using FluentAssertions;
 using Modules.Settings.Application.Contract.DTOs.General;
 using Modules.Settings.Application.Contract.UseCase.General.Commands;
 using Modules.Settings.Application.UseCase.General.Commands;
+using SharedKernel.Models;
 
 namespace Ashop.UnitTest.Modules.Settings;
 
@@ -28,7 +29,7 @@ public sealed class UpdateGeneralSettingsCommandValidatorTests
         var validator = new UpdateGeneralSettingsCommandValidator();
         var settings = new GeneralSettingsDto
         {
-            LogoAddress = new string('a', 1001),
+            Logo = new FileReference { Url = new string('a', 1001) },
             SiteTitle = "فروشگاه",
             Description = "توضیحات"
         };
@@ -36,6 +37,6 @@ public sealed class UpdateGeneralSettingsCommandValidatorTests
         var result = await validator.ValidateAsync(new UpdateGeneralSettingsCommand(settings));
 
         result.Errors.Should().Contain(error =>
-            error.PropertyName.Contains(nameof(GeneralSettingsDto.LogoAddress)));
+            error.PropertyName.Contains(nameof(GeneralSettingsDto.Logo)));
     }
 }

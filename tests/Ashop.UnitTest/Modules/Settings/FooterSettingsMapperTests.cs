@@ -1,6 +1,7 @@
 using FluentAssertions;
 using Modules.Settings.Domain.Entities;
 using Modules.Settings.Persistence.Mapper.Footers;
+using SharedKernel.Models;
 
 namespace Ashop.UnitTest.Modules.Settings;
 
@@ -22,7 +23,7 @@ public sealed class FooterSettingsMapperTests
             new
             {
                 Title = "اینماد",
-                ImageAddress = "/enamad.png",
+                Image = new { Url = "/enamad.png", FileId = (long?)null },
                 Link = "https://trustseal.enamad.ir/?id=123"
             });
         result.StoreBenefits.Should().ContainSingle().Which.Should().BeEquivalentTo(
@@ -67,7 +68,7 @@ public sealed class FooterSettingsMapperTests
                 new FooterCompanyDocumentEntity
                 {
                     Title = "اینماد",
-                    ImageAddress = "/enamad.png",
+                    Image = new FileReference { Url = "/enamad.png" },
                     Link = "https://trustseal.enamad.ir/?id=123"
                 }
             ],

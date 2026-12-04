@@ -5,6 +5,7 @@ using Modules.Settings.Application.Contract.DTOs.AboutUs;
 using Modules.Settings.Application.Contract.Interface;
 using Modules.Settings.Application.Contract.UseCase.AboutUs.Queries;
 using Modules.Settings.Application.UseCase.AboutUs.Queries;
+using SharedKernel.Models;
 
 namespace Ashop.UnitTest.Modules.Settings;
 
@@ -17,7 +18,7 @@ public sealed class GetAboutUsSettingsQueryHandlerTests
         {
             Title = "درباره فروشگاه",
             Content = "متن معرفی",
-            ImageAddress = "/about.jpg"
+            Image = new FileReference { Url = "/about.jpg", FileId = 23 }
         };
         var repository = new Mock<IAboutUsSettingsQueryRepository>();
         repository

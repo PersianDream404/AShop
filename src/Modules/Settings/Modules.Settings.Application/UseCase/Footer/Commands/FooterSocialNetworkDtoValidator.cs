@@ -12,9 +12,10 @@ public sealed class FooterSocialNetworkDtoValidator : AbstractValidator<FooterSo
             .MaximumLength(50)
             .WithMessage("نوع شبکه اجتماعی الزامی است و نباید بیشتر از ۵۰ نویسه باشد.");
 
-        RuleFor(network => network.LogoAddress)
-            .MaximumLength(1000)
-            .WithMessage("آدرس لوگوی شبکه اجتماعی نباید بیشتر از ۱۰۰۰ نویسه باشد.");
+        RuleFor(network => network.Logo)
+            .ChildRules(logo => logo.RuleFor(file => file!.Url)
+                .MaximumLength(1000)
+                .WithMessage("آدرس لوگوی شبکه اجتماعی نباید بیشتر از ۱۰۰۰ نویسه باشد."));
 
         RuleFor(network => network.Address)
             .NotEmpty()

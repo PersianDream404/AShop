@@ -23,8 +23,14 @@ public sealed class BannerConfiguration : IEntityTypeConfiguration<BannerEntity>
         builder.Property(x => x.Description)
             .HasMaxLength(1000);
 
-        builder.Property(x => x.ImageUrl)
-            .HasMaxLength(500);
+        builder.OwnsOne(x => x.Image, image =>
+        {
+            image.Property(file => file.Url)
+                .HasColumnName("ImageUrl")
+                .HasMaxLength(500);
+            image.Property(file => file.FileId)
+                .HasColumnName("FileId");
+        });
 
         builder.Property(x => x.Url)
             .HasMaxLength(500);

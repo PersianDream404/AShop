@@ -1,4 +1,5 @@
 using Infrastructure.Migrations;
+using Infrastructure.FileReferences;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -25,6 +26,7 @@ public static class DependencyInjection
             options.UseSqlServer(connectionString));
 
         services.AddScoped<IModuleMigration, DbContextMigration<SettingsWriteDbContext>>();
+        services.AddScoped<IFileReferenceScanner, EfFileReferenceScanner<SettingsWriteDbContext>>();
         services.AddScoped<IAboutUsSettingsCommandRepository, AboutUsSettingsCommandRepository>();
         services.AddScoped<IAboutUsSettingsQueryRepository, AboutUsSettingsQueryRepository>();
         services.AddScoped<IGeneralSettingsCommandRepository, GeneralSettingsCommandRepository>();

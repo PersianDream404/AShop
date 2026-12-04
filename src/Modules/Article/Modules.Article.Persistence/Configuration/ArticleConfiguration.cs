@@ -35,8 +35,14 @@ public sealed class ArticleConfiguration : IEntityTypeConfiguration<ArticleEntit
             .IsRequired()
             .HasColumnType("nvarchar(max)");
 
-        builder.Property(article => article.ImageUrl)
-            .HasMaxLength(1000);
+        builder.OwnsOne(article => article.Image, image =>
+        {
+            image.Property(file => file.Url)
+                .HasColumnName("ImageUrl")
+                .HasMaxLength(1000);
+            image.Property(file => file.FileId)
+                .HasColumnName("FileId");
+        });
 
         builder.Property(article => article.AuthorName)
             .IsRequired()

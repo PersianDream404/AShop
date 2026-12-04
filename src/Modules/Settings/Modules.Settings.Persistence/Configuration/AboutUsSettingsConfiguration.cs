@@ -18,8 +18,14 @@ public sealed class AboutUsSettingsConfiguration : IEntityTypeConfiguration<Abou
         builder.Property(settings => settings.Content)
             .IsRequired()
             .HasColumnType("nvarchar(max)");
-        builder.Property(settings => settings.ImageAddress)
-            .HasMaxLength(1000);
+        builder.OwnsOne(settings => settings.Image, image =>
+        {
+            image.Property(file => file.Url)
+                .HasColumnName("ImageAddress")
+                .HasMaxLength(1000);
+            image.Property(file => file.FileId)
+                .HasColumnName("FileId");
+        });
 
         builder.HasData(new AboutUsSettingsEntity
         {

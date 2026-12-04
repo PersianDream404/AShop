@@ -12,7 +12,14 @@ public sealed class GeneralSettingsConfiguration : IEntityTypeConfiguration<Gene
         builder.HasKey(settings => settings.Id);
         builder.Property(settings => settings.Id).ValueGeneratedNever();
 
-        builder.Property(settings => settings.LogoAddress).HasMaxLength(1000);
+        builder.OwnsOne(settings => settings.Logo, logo =>
+        {
+            logo.Property(file => file.Url)
+                .HasColumnName("LogoAddress")
+                .HasMaxLength(1000);
+            logo.Property(file => file.FileId)
+                .HasColumnName("FileId");
+        });
         builder.Property(settings => settings.SiteTitle)
             .IsRequired()
             .HasMaxLength(200);

@@ -1,4 +1,5 @@
 ﻿namespace Modules.Product.Application.Contract.DTOs.Products.Create;
+using SharedKernel.Models;
 
 /// <summary>
 /// تصویر گالری محصول
@@ -15,5 +16,5 @@ public class CreateProductGalleryRequestDto
     /// <summary>
     /// نام فایل تصویر
     /// </summary>
-    public string ImageName { get; set; } = null!;
+    public FileReference? Image { get; set; }
 }

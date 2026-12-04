@@ -19,7 +19,7 @@ public sealed class UpdateGeneralSettingsCommandHandler(
         var entity = new GeneralSettingsEntity
         {
             Id = GeneralSettingsEntity.SingletonId,
-            LogoAddress = settings.LogoAddress,
+            Logo = settings.Logo,
             SiteTitle = settings.SiteTitle,
             Description = settings.Description,
             Status = true

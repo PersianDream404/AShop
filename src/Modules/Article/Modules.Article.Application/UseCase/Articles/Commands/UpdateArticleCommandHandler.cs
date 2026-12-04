@@ -31,7 +31,7 @@ public sealed class UpdateArticleCommandHandler(IArticleCommandRepository comman
             Slug = request.Slug,
             ShortDescription = request.ShortDescription,
             Content = request.Content,
-            ImageUrl = request.ImageUrl,
+            Image = request.Image,
             PublishedAt = request.PublishedAt
                 ?? (request.IsPublish ? article.PublishedAt ?? DateTime.UtcNow : null),
             IsPublish = request.IsPublish,

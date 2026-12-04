@@ -14,7 +14,7 @@ public static class BannerMapper
             Id = x.Id,
             Description = x.Description,
             EndDate = x.EndDate,
-            ImageUrl = x.ImageUrl,
+            Image = x.Image,
             Order = x.Order,
             StartDate = x.StartDate,
             Url = x.Url,
@@ -31,7 +31,7 @@ public static class BannerMapper
             Id = x.Id,
             Description = x.Description,
             EndDate = x.EndDate,
-            ImageUrl = x.ImageUrl,
+            Image = x.Image,
             Order = x.Order,
             StartDate = x.StartDate,
             Url = x.Url,
@@ -47,7 +47,7 @@ public static class BannerMapper
         {
             Id = x.Id,
 
-            ImageUrl = x.ImageUrl,
+            Image = x.Image,
             Status = x.Status,
             Title = x.Title,
         };
