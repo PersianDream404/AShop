@@ -4,7 +4,7 @@ using Modules.Product.Domain.Entities.Features;
 using SharedKernel.Base;
 using System.Linq.Expressions;
 
-namespace Identity.Persistence.Context;
+namespace Modules.Product.Persistence.Context;
 public class ProductReadDbContext : BaseDbContext
 {
     public ProductReadDbContext(DbContextOptions<BaseDbContext> options) : base(options)

@@ -1,4 +1,4 @@
-using Identity.Persistence.Context;
+using Modules.Product.Persistence.Context;
 using Microsoft.EntityFrameworkCore;
 using Modules.Product.Application.Contract.DTOs.Products.GetAll;
 using Modules.Product.Application.Contract.Interface.Products;
