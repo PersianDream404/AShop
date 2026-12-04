@@ -95,6 +95,14 @@ Adjust names and folders to match the neighboring feature in the same module.
 - Keep repositories focused on data access and orchestration. Put state changes in Domain entities: use entity methods such as `Active()` and `SoftDelete()` rather than setting `Status` or `Deleted` directly in repositories.
 - Put aggregate updates in aggregate-root methods such as `UpdateFrom(...)`; these methods should update scalar state and coordinate child soft-deletion/replacement. Repositories should load the aggregate, call its domain method, and save changes rather than copying fields or mutating child state themselves.
 
+## File references
+
+- Whenever an entity or API contract stores an uploaded file or image, use the shared `SharedKernel.Models.FileReference` class, which contains `Url` and nullable `FileId`. Do not add a separate URL string and `FileId` pair or create a module-specific equivalent.
+- Give each file role a clearly named property typed as `FileReference?` (for example, `Image` or `Logo`). If an entity uses multiple files, give each file its own `FileReference` property.
+- Keep the API shape nested, for example `"image": { "url": "...", "fileId": 123 }`; use `null` for the whole property when removing the reference.
+- Configure file references as owned properties in EF Core so their columns remain in the owning entity's table. Preserve existing column names and data when refactoring; do not create a separate file-reference table unless the feature explicitly requires it.
+- When a module's file references need orphan cleanup, register its scanner with the existing `IFileReferenceScanner` infrastructure and verify that owned `FileReference` properties are included.
+
 ## EF Core migrations
 
 - Register migrations with the module's write DbContext in that module's Persistence dependency-injection setup using `IModuleMigration` and `DbContextMigration<TWriteDbContext>`.
