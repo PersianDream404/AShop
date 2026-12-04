@@ -29,7 +29,7 @@ public class GetProductQueryHandler(IProductQueryRepository ProductQueryReposito
 
             return res;
         }
-        catch (Exception)
+        catch (Exception ex)
         {
             return Result.Error(MessageHelper.Format(AppMessages.ErrorIn, AppEntity.Product));
         }

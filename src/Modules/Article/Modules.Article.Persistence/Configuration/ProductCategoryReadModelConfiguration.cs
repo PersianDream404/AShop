@@ -9,7 +9,7 @@ public sealed class ProductCategoryReadModelConfiguration
 {
     public void Configure(EntityTypeBuilder<ProductCategoryReadModel> builder)
     {
-        builder.ToTable("ProductCategories", table => table.ExcludeFromMigrations());
+        builder.ToTable("ProductCategories", "Product", table => table.ExcludeFromMigrations());
         builder.HasKey(category => category.Id);
 
         builder.Property(category => category.Title)

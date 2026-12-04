@@ -122,7 +122,7 @@ namespace Modules.Article.Persistence.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("ProductCategories", "Article", t =>
+                    b.ToTable("ProductCategories", "Product", t =>
                         {
                             t.ExcludeFromMigrations();
                         });

@@ -26,6 +26,7 @@ public class ProductQueryRepository
     {
         var query = _dbContext.Products
             .AsQueryable()
+            .AsNoTracking()
             .WhereIf(!string.IsNullOrEmpty(request.Q),x=>x.Title.Contains(request.Q!));
 
 
@@ -47,6 +48,7 @@ public class ProductQueryRepository
     {
         var query = _dbContext.Products
       .AsQueryable()
+      .AsNoTracking()
       .WhereIf(!string.IsNullOrEmpty(request.Q), x => x.Title.Contains(request.Q!));
 
 
