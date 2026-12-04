@@ -12,15 +12,16 @@ using Modules.FileStore.Persistence.Context;
 namespace Modules.FileStore.Persistence.Migrations
 {
     [DbContext(typeof(FileStoreWriteDbContext))]
-    [Migration("20260612050415_add-FileStore-UploadDate")]
-    partial class addFileStoreUploadDate
+    [Migration("20261204094217_init-data")]
+    partial class initdata
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "10.0.1")
+                .HasDefaultSchema("FileStore")
+                .HasAnnotation("ProductVersion", "10.0.5")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
@@ -37,9 +38,6 @@ namespace Modules.FileStore.Persistence.Migrations
                         .IsRequired()
                         .HasMaxLength(200)
                         .HasColumnType("nvarchar(200)");
-
-                    b.Property<bool>("Deleted")
-                        .HasColumnType("bit");
 
                     b.Property<string>("Description")
                         .HasColumnType("nvarchar(max)");
@@ -77,9 +75,6 @@ namespace Modules.FileStore.Persistence.Migrations
                         .HasMaxLength(500)
                         .HasColumnType("nvarchar(500)");
 
-                    b.Property<bool>("Status")
-                        .HasColumnType("bit");
-
                     b.Property<string>("StoredFileName")
                         .IsRequired()
                         .HasMaxLength(500)
@@ -97,7 +92,7 @@ namespace Modules.FileStore.Persistence.Migrations
                     b.HasIndex("StoredFileName")
                         .IsUnique();
 
-                    b.ToTable("FileStores", (string)null);
+                    b.ToTable("FileStores", "FileStore");
                 });
 #pragma warning restore 612, 618
         }

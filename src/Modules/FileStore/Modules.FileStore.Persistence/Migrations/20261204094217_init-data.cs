@@ -1,17 +1,22 @@
-﻿using Microsoft.EntityFrameworkCore.Migrations;
+﻿using System;
+using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
 
 namespace Modules.FileStore.Persistence.Migrations
 {
     /// <inheritdoc />
-    public partial class AddFileStore : Migration
+    public partial class initdata : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
         {
+            migrationBuilder.EnsureSchema(
+                name: "FileStore");
+
             migrationBuilder.CreateTable(
                 name: "FileStores",
+                schema: "FileStore",
                 columns: table => new
                 {
                     Id = table.Column<long>(type: "bigint", nullable: false)
@@ -26,8 +31,7 @@ namespace Modules.FileStore.Persistence.Migrations
                     FileStoreCategory = table.Column<int>(type: "int", nullable: false, defaultValue: 0),
                     FileProvider = table.Column<int>(type: "int", nullable: false, defaultValue: 1),
                     IsActive = table.Column<bool>(type: "bit", nullable: false, defaultValue: true),
-                    Deleted = table.Column<bool>(type: "bit", nullable: false),
-                    Status = table.Column<bool>(type: "bit", nullable: false)
+                    UploadDate = table.Column<DateTime>(type: "datetime2", nullable: false, defaultValueSql: "GETDATE()")
                 },
                 constraints: table =>
                 {
@@ -36,11 +40,13 @@ namespace Modules.FileStore.Persistence.Migrations
 
             migrationBuilder.CreateIndex(
                 name: "IX_FileStores_FilePath",
+                schema: "FileStore",
                 table: "FileStores",
                 column: "FilePath");
 
             migrationBuilder.CreateIndex(
                 name: "IX_FileStores_StoredFileName",
+                schema: "FileStore",
                 table: "FileStores",
                 column: "StoredFileName",
                 unique: true);
@@ -50,7 +56,8 @@ namespace Modules.FileStore.Persistence.Migrations
         protected override void Down(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.DropTable(
-                name: "FileStores");
+                name: "FileStores",
+                schema: "FileStore");
         }
     }
 }

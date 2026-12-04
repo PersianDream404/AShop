@@ -12,8 +12,8 @@ using Modules.Article.Persistence.Context;
 namespace Modules.Article.Persistence.Migrations
 {
     [DbContext(typeof(ArticleWriteDbContext))]
-    [Migration("20261204085904_ModuleSchemas")]
-    partial class ModuleSchemas
+    [Migration("20261204094023_init-data")]
+    partial class initdata
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)

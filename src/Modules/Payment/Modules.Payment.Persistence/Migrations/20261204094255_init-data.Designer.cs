@@ -11,15 +11,16 @@ using Modules.Payment.Persistence.Context;
 namespace Modules.Payment.Persistence.Migrations
 {
     [DbContext(typeof(PaymentWriteDbContext))]
-    [Migration("20260703130901_add-ReturnURL")]
-    partial class addReturnURL
+    [Migration("20261204094255_init-data")]
+    partial class initdata
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "10.0.1")
+                .HasDefaultSchema("Payment")
+                .HasAnnotation("ProductVersion", "10.0.5")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
@@ -64,7 +65,7 @@ namespace Modules.Payment.Persistence.Migrations
 
                     b.HasIndex("TrackingNumber");
 
-                    b.ToTable("Payments", (string)null);
+                    b.ToTable("Payments", "Payment");
                 });
 #pragma warning restore 612, 618
         }

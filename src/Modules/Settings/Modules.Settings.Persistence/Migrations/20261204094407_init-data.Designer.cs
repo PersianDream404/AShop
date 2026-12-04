@@ -11,8 +11,8 @@ using Modules.Settings.Persistence.Context;
 namespace Modules.Settings.Persistence.Migrations
 {
     [DbContext(typeof(SettingsWriteDbContext))]
-    [Migration("20261204085904_ModuleSchemas")]
-    partial class ModuleSchemas
+    [Migration("20261204094407_init-data")]
+    partial class initdata
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
