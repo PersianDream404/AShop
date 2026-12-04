@@ -24,6 +24,7 @@
     <ProjectReference Include="..\..\src\Modules\Article\Modules.Article.Application\Modules.Article.Application.csproj" />
     <ProjectReference Include="..\..\src\Modules\Article\Modules.Article.Persistence\Modules.Article.Persistence.csproj" />
     <ProjectReference Include="..\..\src\Modules\Product\Modules.Product.Persistence\Modules.Product.Persistence.csproj" />
+    <ProjectReference Include="..\..\src\Modules\Contact\Modules.Contact.Application\Modules.Contact.Application.csproj" />
   </ItemGroup>
 
   <ItemGroup>
