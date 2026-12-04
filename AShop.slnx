@@ -31,6 +31,13 @@
     <Project Path="src/Modules/Contact/Modules.Contact.Persistence/Modules.Contact.Persistence.csproj" />
     <Project Path="src/Modules/Contact/Modules.Contact.Presentation/Modules.Contact.Presentation.csproj" />
   </Folder>
+  <Folder Name="/src/Modules/Faq/">
+    <Project Path="src/Modules/Faq/Modules.Faq.Application.Contract/Modules.Faq.Application.Contract.csproj" />
+    <Project Path="src/Modules/Faq/Modules.Faq.Application/Modules.Faq.Application.csproj" />
+    <Project Path="src/Modules/Faq/Modules.Faq.Domain/Modules.Faq.Domain.csproj" />
+    <Project Path="src/Modules/Faq/Modules.Faq.Persistence/Modules.Faq.Persistence.csproj" />
+    <Project Path="src/Modules/Faq/Modules.Faq.Presentation/Modules.Faq.Presentation.csproj" />
+  </Folder>
   <Folder Name="/src/Modules/FileStore/">
     <Project Path="src/Modules/FileStore/Modules.FileStore.Application.Contract/Modules.FileStore.Application.Contract.csproj" />
     <Project Path="src/Modules/FileStore/Modules.FileStore.Application/Modules.FileStore.Application.csproj" />

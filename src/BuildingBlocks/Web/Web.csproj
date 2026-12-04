@@ -15,6 +15,7 @@
 		<ProjectReference Include="..\Aspire\Project.ServiceDefaults\Project.ServiceDefaults.csproj" />
 		<ProjectReference Include="..\..\Modules\Article\Modules.Article.Presentation\Modules.Article.Presentation.csproj" />
 		<ProjectReference Include="..\..\Modules\Contact\Modules.Contact.Presentation\Modules.Contact.Presentation.csproj" />
+		<ProjectReference Include="..\..\Modules\Faq\Modules.Faq.Presentation\Modules.Faq.Presentation.csproj" />
 	</ItemGroup>
 
 	<ItemGroup>
