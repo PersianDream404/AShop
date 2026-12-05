@@ -26,6 +26,21 @@ public sealed class GeneralSettingsConfiguration : IEntityTypeConfiguration<Gene
         builder.Property(settings => settings.Description)
             .IsRequired()
             .HasMaxLength(1000);
+        builder.Property(settings => settings.HomePageShowLatestProducts)
+            .HasDefaultValue(true)
+            .HasSentinel(true);
+        builder.Property(settings => settings.HomePageShowArticles)
+            .HasDefaultValue(true)
+            .HasSentinel(true);
+        builder.Property(settings => settings.HomePageShowBrands)
+            .HasDefaultValue(true)
+            .HasSentinel(true);
+        builder.Property(settings => settings.HomePageShowRecommendedProducts)
+            .HasDefaultValue(true)
+            .HasSentinel(true);
+        builder.Property(settings => settings.HomePageShowCategories)
+            .HasDefaultValue(true)
+            .HasSentinel(true);
 
         builder.HasData(new GeneralSettingsEntity
         {
@@ -33,7 +48,12 @@ public sealed class GeneralSettingsConfiguration : IEntityTypeConfiguration<Gene
             Deleted = false,
             Status = true,
             SiteTitle = string.Empty,
-            Description = string.Empty
+            Description = string.Empty,
+            HomePageShowLatestProducts = true,
+            HomePageShowArticles = true,
+            HomePageShowBrands = true,
+            HomePageShowRecommendedProducts = true,
+            HomePageShowCategories = true
         });
     }
 }

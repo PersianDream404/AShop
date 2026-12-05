@@ -26,7 +26,12 @@ public sealed class UpdateGeneralSettingsCommandHandlerTests
         {
             Logo = new FileReference { Url = "/logo.svg", FileId = 19 },
             SiteTitle = "فروشگاه نمونه",
-            Description = "توضیحات سایت"
+            Description = "توضیحات سایت",
+            HomePageShowLatestProducts = false,
+            HomePageShowArticles = true,
+            HomePageShowBrands = false,
+            HomePageShowRecommendedProducts = true,
+            HomePageShowCategories = false
         };
         var handler = new UpdateGeneralSettingsCommandHandler(repository.Object);
 
@@ -41,6 +46,11 @@ public sealed class UpdateGeneralSettingsCommandHandlerTests
         storedSettings.Logo.Should().BeEquivalentTo(dto.Logo);
         storedSettings.SiteTitle.Should().Be(dto.SiteTitle);
         storedSettings.Description.Should().Be(dto.Description);
+        storedSettings.HomePageShowLatestProducts.Should().Be(dto.HomePageShowLatestProducts);
+        storedSettings.HomePageShowArticles.Should().Be(dto.HomePageShowArticles);
+        storedSettings.HomePageShowBrands.Should().Be(dto.HomePageShowBrands);
+        storedSettings.HomePageShowRecommendedProducts.Should().Be(dto.HomePageShowRecommendedProducts);
+        storedSettings.HomePageShowCategories.Should().Be(dto.HomePageShowCategories);
         repository.Verify(
             value => value.ReplaceAsync(
                 It.IsAny<GeneralSettingsEntity>(),

@@ -266,6 +266,31 @@ namespace Modules.Settings.Persistence.Migrations
                         .HasMaxLength(1000)
                         .HasColumnType("nvarchar(1000)");
 
+                    b.Property<bool>("HomePageShowArticles")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bit")
+                        .HasDefaultValue(true);
+
+                    b.Property<bool>("HomePageShowBrands")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bit")
+                        .HasDefaultValue(true);
+
+                    b.Property<bool>("HomePageShowCategories")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bit")
+                        .HasDefaultValue(true);
+
+                    b.Property<bool>("HomePageShowLatestProducts")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bit")
+                        .HasDefaultValue(true);
+
+                    b.Property<bool>("HomePageShowRecommendedProducts")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bit")
+                        .HasDefaultValue(true);
+
                     b.Property<string>("SiteTitle")
                         .IsRequired()
                         .HasMaxLength(200)
@@ -284,6 +309,11 @@ namespace Modules.Settings.Persistence.Migrations
                             Id = 1L,
                             Deleted = false,
                             Description = "",
+                            HomePageShowArticles = true,
+                            HomePageShowBrands = true,
+                            HomePageShowCategories = true,
+                            HomePageShowLatestProducts = true,
+                            HomePageShowRecommendedProducts = true,
                             SiteTitle = "",
                             Status = true
                         });

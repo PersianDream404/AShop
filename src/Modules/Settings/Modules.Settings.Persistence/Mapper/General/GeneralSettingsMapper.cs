@@ -12,7 +12,12 @@ public static class GeneralSettingsMapper
         {
             Logo = settings.Logo,
             SiteTitle = settings.SiteTitle,
-            Description = settings.Description
+            Description = settings.Description,
+            HomePageShowLatestProducts = settings.HomePageShowLatestProducts,
+            HomePageShowArticles = settings.HomePageShowArticles,
+            HomePageShowBrands = settings.HomePageShowBrands,
+            HomePageShowRecommendedProducts = settings.HomePageShowRecommendedProducts,
+            HomePageShowCategories = settings.HomePageShowCategories
         };
     }
 }
