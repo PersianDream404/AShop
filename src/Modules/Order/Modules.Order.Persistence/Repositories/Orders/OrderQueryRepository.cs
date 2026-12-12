@@ -3,6 +3,7 @@ using Infrastructure.Extensions;
 using Framwork.PagedList;
 using Microsoft.EntityFrameworkCore;
 using Modules.Order.Application.Contract.DTOs;
+using Modules.Order.Application.Contract.DTOs.Dashboard;
 using Modules.Order.Application.Contract.Interface.Orders;
 using Modules.Order.Domain.Entities;
 using Modules.Order.Domain.Enums;
@@ -45,6 +46,107 @@ public class OrderQueryRepository : QueryRepository<OrderEntity>, IOrderQueryRep
             .AsNoTracking()
             .Select(OrderMapper.ToGetAllDto())
             .ToListAsync(cancellationToken);
+    }
+
+    public async Task<OrderDashboardDataDto> GetDashboardDataAsync(
+        int months,
+        int recentOrders,
+        CancellationToken cancellationToken = default)
+    {
+        var now = DateTime.UtcNow;
+        var today = now.Date;
+        var tomorrow = today.AddDays(1);
+        var currentMonth = new DateTime(now.Year, now.Month, 1, 0, 0, 0, DateTimeKind.Utc);
+        var firstMonth = currentMonth.AddMonths(1 - months);
+        var nextMonth = currentMonth.AddMonths(1);
+
+        var revenueOrders = _context.Orders
+            .AsNoTracking()
+            .Where(order =>
+                order.OrderStatus == OrderStatus.Paid ||
+                order.OrderStatus == OrderStatus.Processing ||
+                order.OrderStatus == OrderStatus.Shipped ||
+                order.OrderStatus == OrderStatus.Completed);
+
+        var totalRevenue = await revenueOrders
+            .SumAsync(order => (decimal?)order.TotalAmount, cancellationToken) ?? 0m;
+
+        var todayRevenue = await revenueOrders
+            .Where(order => order.CreatedAt >= today && order.CreatedAt < tomorrow)
+            .SumAsync(order => (decimal?)order.TotalAmount, cancellationToken) ?? 0m;
+
+        var ordersToday = await _context.Orders
+            .AsNoTracking()
+            .CountAsync(order => order.CreatedAt >= today && order.CreatedAt < tomorrow, cancellationToken);
+
+        var monthlyRevenueByMonth = await revenueOrders
+            .Where(order => order.CreatedAt >= firstMonth && order.CreatedAt < nextMonth)
+            .GroupBy(order => new { order.CreatedAt.Year, order.CreatedAt.Month })
+            .Select(group => new OrderMonthlyRevenueDto(
+                group.Key.Year,
+                group.Key.Month,
+                group.Sum(order => order.TotalAmount)))
+            .ToDictionaryAsync(
+                item => (item.Year, item.Month),
+                item => item.Revenue,
+                cancellationToken);
+
+        var monthlyRevenue = Enumerable.Range(0, months)
+            .Select(offset =>
+            {
+                var month = firstMonth.AddMonths(offset);
+                var revenue = monthlyRevenueByMonth.TryGetValue((month.Year, month.Month), out var amount)
+                    ? amount
+                    : 0m;
+
+                return new OrderMonthlyRevenueDto(month.Year, month.Month, revenue);
+            })
+            .ToArray();
+
+        var topSellingProducts = await _context.OrderItems
+            .AsNoTracking()
+            .Where(item =>
+                item.Order.OrderStatus == OrderStatus.Paid ||
+                item.Order.OrderStatus == OrderStatus.Processing ||
+                item.Order.OrderStatus == OrderStatus.Shipped ||
+                item.Order.OrderStatus == OrderStatus.Completed)
+            .GroupBy(item => item.ProductId)
+            .Select(group => new
+            {
+                ProductId = group.Key,
+                QuantitySold = group.Sum(item => item.Quantity),
+                Revenue = group.Sum(item => item.TotalPrice)
+            })
+            .OrderByDescending(product => product.QuantitySold)
+            .ThenByDescending(product => product.Revenue)
+            .Take(5)
+            .ToListAsync(cancellationToken);
+        var topSellingProductDtos = topSellingProducts
+            .Select(product => new DashboardTopSellingProductDto(
+                product.ProductId,
+                product.QuantitySold,
+                product.Revenue))
+            .ToArray();
+
+        var latestOrders = await _context.Orders
+            .AsNoTracking()
+            .OrderByDescending(order => order.CreatedAt)
+            .ThenByDescending(order => order.Id)
+            .Take(recentOrders)
+            .Select(order => new DashboardRecentOrderDto(
+                order.Id,
+                order.TotalAmount,
+                order.OrderStatus,
+                order.CreatedAt))
+            .ToListAsync(cancellationToken);
+
+        return new OrderDashboardDataDto(
+            totalRevenue,
+            todayRevenue,
+            ordersToday,
+            monthlyRevenue,
+            topSellingProductDtos,
+            latestOrders);
     }
 
     public async Task<OrderDto?> GetByIdProjectedAsync(long id, CancellationToken cancellationToken = default)

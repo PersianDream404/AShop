@@ -10,6 +10,11 @@
     <Project Path="src/BuildingBlocks/SharedKernel/SharedKernel.csproj" Id="e9d5425e-3d9f-4088-8ccd-fd9edb22ee23" />
   </Folder>
   <Folder Name="/src/Modules/" />
+  <Folder Name="/src/Modules/AdminDashboard/">
+    <Project Path="src/Modules/AdminDashboard/Modules.AdminDashboard.Application.Contract/Modules.AdminDashboard.Application.Contract.csproj" />
+    <Project Path="src/Modules/AdminDashboard/Modules.AdminDashboard.Application/Modules.AdminDashboard.Application.csproj" />
+    <Project Path="src/Modules/AdminDashboard/Modules.AdminDashboard.Presentation/Modules.AdminDashboard.Presentation.csproj" />
+  </Folder>
   <Folder Name="/src/Modules/Article/">
     <Project Path="src/Modules/Article/Modules.Article.Application.Contract/Modules.Article.Application.Contract.csproj" />
     <Project Path="src/Modules/Article/Modules.Article.Application/Modules.Article.Application.csproj" />

@@ -5,6 +5,7 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 using Framwork.PagedList;
+using Modules.Order.Application.Contract.DTOs.Dashboard;
 
 namespace Modules.Order.Application.Contract.Interface.Orders;
 
@@ -27,6 +28,10 @@ public interface IOrderQueryRepository : IQueryRepository<OrderEntity>
     Task<OrderDto?> GetByUserIdProjectedAsync(long id, CancellationToken cancellationToken = default);
 
     Task<decimal> GetTotalAmountByItemsAsync(long orderId);
+    Task<OrderDashboardDataDto> GetDashboardDataAsync(
+        int months,
+        int recentOrders,
+        CancellationToken cancellationToken = default);
 
 
     #region Transations

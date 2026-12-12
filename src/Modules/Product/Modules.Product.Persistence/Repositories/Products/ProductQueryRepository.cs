@@ -6,6 +6,7 @@ using Microsoft.EntityFrameworkCore;
 using Modules.Product.Application.Contract.DTOs.Brands.GetAll;
 using Modules.Product.Application.Contract.DTOs.Products.Get;
 using Modules.Product.Application.Contract.DTOs.Products.GetAll;
+using Modules.Product.Application.Contract.DTOs.Dashboard;
 using Modules.Product.Application.Contract.Interface.Products;
 using Modules.Product.Domain.Entities.Products;
 using Modules.Product.Domain.Interface.Products;
@@ -42,6 +43,24 @@ public class ProductQueryRepository
             .Where(x => x.Id == Id)
             .Select(ProductMapper.ToGetByIdDto())
             .FirstOrDefaultAsync(ct);
+    }
+
+    public Task<int> GetDashboardProductCountAsync(CancellationToken ct)
+    {
+        return _dbContext.Products
+            .AsNoTracking()
+            .CountAsync(ct);
+    }
+
+    public async Task<IReadOnlyList<ProductDashboardItemDto>> GetDashboardProductsByIdsAsync(
+        IReadOnlyCollection<long> productIds,
+        CancellationToken ct)
+    {
+        return await _dbContext.Products
+            .AsNoTracking()
+            .Where(product => productIds.Contains(product.Id))
+            .Select(product => new ProductDashboardItemDto(product.Id, product.Title))
+            .ToListAsync(ct);
     }
 
     public async Task<PagedList<GetSelectListProductResponseDto>> GetSelectListAsync(GetSelectListProductRequestDto request, CancellationToken ct)
