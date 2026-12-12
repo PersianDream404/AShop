@@ -69,6 +69,152 @@ namespace Modules.Product.Persistence.Migrations
                         .IsUnique();
 
                     b.ToTable("ProductBrands", "Product");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 9101L,
+                            Deleted = false,
+                            IsActive = true,
+                            Status = true,
+                            Title = "سامسونگ",
+                            UrlName = "samsung"
+                        },
+                        new
+                        {
+                            Id = 9102L,
+                            Deleted = false,
+                            IsActive = true,
+                            Status = true,
+                            Title = "اپل",
+                            UrlName = "apple"
+                        },
+                        new
+                        {
+                            Id = 9103L,
+                            Deleted = false,
+                            IsActive = true,
+                            Status = true,
+                            Title = "شیائومی",
+                            UrlName = "xiaomi"
+                        },
+                        new
+                        {
+                            Id = 9104L,
+                            Deleted = false,
+                            IsActive = true,
+                            Status = true,
+                            Title = "هواوی",
+                            UrlName = "huawei"
+                        },
+                        new
+                        {
+                            Id = 9105L,
+                            Deleted = false,
+                            IsActive = true,
+                            Status = true,
+                            Title = "لنوو",
+                            UrlName = "lenovo"
+                        },
+                        new
+                        {
+                            Id = 9106L,
+                            Deleted = false,
+                            IsActive = true,
+                            Status = true,
+                            Title = "ایسوس",
+                            UrlName = "asus"
+                        },
+                        new
+                        {
+                            Id = 9107L,
+                            Deleted = false,
+                            IsActive = true,
+                            Status = true,
+                            Title = "اچ‌پی",
+                            UrlName = "hp"
+                        },
+                        new
+                        {
+                            Id = 9108L,
+                            Deleted = false,
+                            IsActive = true,
+                            Status = true,
+                            Title = "دل",
+                            UrlName = "dell"
+                        },
+                        new
+                        {
+                            Id = 9109L,
+                            Deleted = false,
+                            IsActive = true,
+                            Status = true,
+                            Title = "سونی",
+                            UrlName = "sony"
+                        },
+                        new
+                        {
+                            Id = 9110L,
+                            Deleted = false,
+                            IsActive = true,
+                            Status = true,
+                            Title = "ال‌جی",
+                            UrlName = "lg"
+                        },
+                        new
+                        {
+                            Id = 9111L,
+                            Deleted = false,
+                            IsActive = true,
+                            Status = true,
+                            Title = "نایک",
+                            UrlName = "nike"
+                        },
+                        new
+                        {
+                            Id = 9112L,
+                            Deleted = false,
+                            IsActive = true,
+                            Status = true,
+                            Title = "آدیداس",
+                            UrlName = "adidas"
+                        },
+                        new
+                        {
+                            Id = 9113L,
+                            Deleted = false,
+                            IsActive = true,
+                            Status = true,
+                            Title = "پوما",
+                            UrlName = "puma"
+                        },
+                        new
+                        {
+                            Id = 9114L,
+                            Deleted = false,
+                            IsActive = true,
+                            Status = true,
+                            Title = "بوش",
+                            UrlName = "bosch"
+                        },
+                        new
+                        {
+                            Id = 9115L,
+                            Deleted = false,
+                            IsActive = true,
+                            Status = true,
+                            Title = "فیلیپس",
+                            UrlName = "philips"
+                        },
+                        new
+                        {
+                            Id = 9116L,
+                            Deleted = false,
+                            IsActive = true,
+                            Status = true,
+                            Title = "لورآل",
+                            UrlName = "loreal"
+                        });
                 });
 
             modelBuilder.Entity("Modules.Product.Domain.Entities.Categories.Category", b =>
@@ -355,6 +501,104 @@ namespace Modules.Product.Persistence.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("ProductColors", "Product");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 9201L,
+                            ColorCode = "#000000",
+                            ColorName = "مشکی",
+                            Deleted = false,
+                            Status = true
+                        },
+                        new
+                        {
+                            Id = 9202L,
+                            ColorCode = "#FFFFFF",
+                            ColorName = "سفید",
+                            Deleted = false,
+                            Status = true
+                        },
+                        new
+                        {
+                            Id = 9203L,
+                            ColorCode = "#808080",
+                            ColorName = "خاکستری",
+                            Deleted = false,
+                            Status = true
+                        },
+                        new
+                        {
+                            Id = 9204L,
+                            ColorCode = "#C0C0C0",
+                            ColorName = "نقره‌ای",
+                            Deleted = false,
+                            Status = true
+                        },
+                        new
+                        {
+                            Id = 9205L,
+                            ColorCode = "#FF0000",
+                            ColorName = "قرمز",
+                            Deleted = false,
+                            Status = true
+                        },
+                        new
+                        {
+                            Id = 9206L,
+                            ColorCode = "#0000FF",
+                            ColorName = "آبی",
+                            Deleted = false,
+                            Status = true
+                        },
+                        new
+                        {
+                            Id = 9207L,
+                            ColorCode = "#008000",
+                            ColorName = "سبز",
+                            Deleted = false,
+                            Status = true
+                        },
+                        new
+                        {
+                            Id = 9208L,
+                            ColorCode = "#FFFF00",
+                            ColorName = "زرد",
+                            Deleted = false,
+                            Status = true
+                        },
+                        new
+                        {
+                            Id = 9209L,
+                            ColorCode = "#FFA500",
+                            ColorName = "نارنجی",
+                            Deleted = false,
+                            Status = true
+                        },
+                        new
+                        {
+                            Id = 9210L,
+                            ColorCode = "#FFC0CB",
+                            ColorName = "صورتی",
+                            Deleted = false,
+                            Status = true
+                        },
+                        new
+                        {
+                            Id = 9211L,
+                            ColorCode = "#800080",
+                            ColorName = "بنفش",
+                            Deleted = false,
+                            Status = true
+                        },
+                        new
+                        {
+                            Id = 9212L,
+                            ColorCode = "#8B4513",
+                            ColorName = "قهوه‌ای",
+                            Deleted = false,
+                            Status = true
+                        });
                 });
 
             modelBuilder.Entity("Modules.Product.Domain.Entities.Discounts.ProductDiscount", b =>

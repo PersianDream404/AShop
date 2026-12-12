@@ -39,5 +39,19 @@ public sealed class ProductColorConfiguration : IEntityTypeConfiguration<Color>
         //    x.ProductId,
         //    x.ColorCode
         //});
+
+        builder.HasData(
+            new Color { Id = 9201, ColorName = "مشکی", ColorCode = "#000000", Status = true, Deleted = false },
+            new Color { Id = 9202, ColorName = "سفید", ColorCode = "#FFFFFF", Status = true, Deleted = false },
+            new Color { Id = 9203, ColorName = "خاکستری", ColorCode = "#808080", Status = true, Deleted = false },
+            new Color { Id = 9204, ColorName = "نقره‌ای", ColorCode = "#C0C0C0", Status = true, Deleted = false },
+            new Color { Id = 9205, ColorName = "قرمز", ColorCode = "#FF0000", Status = true, Deleted = false },
+            new Color { Id = 9206, ColorName = "آبی", ColorCode = "#0000FF", Status = true, Deleted = false },
+            new Color { Id = 9207, ColorName = "سبز", ColorCode = "#008000", Status = true, Deleted = false },
+            new Color { Id = 9208, ColorName = "زرد", ColorCode = "#FFFF00", Status = true, Deleted = false },
+            new Color { Id = 9209, ColorName = "نارنجی", ColorCode = "#FFA500", Status = true, Deleted = false },
+            new Color { Id = 9210, ColorName = "صورتی", ColorCode = "#FFC0CB", Status = true, Deleted = false },
+            new Color { Id = 9211, ColorName = "بنفش", ColorCode = "#800080", Status = true, Deleted = false },
+            new Color { Id = 9212, ColorName = "قهوه‌ای", ColorCode = "#8B4513", Status = true, Deleted = false });
     }
 }

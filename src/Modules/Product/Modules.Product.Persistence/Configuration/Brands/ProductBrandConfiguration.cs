@@ -49,5 +49,23 @@ public sealed class ProductBrandConfiguration
         builder.HasMany(x => x.ProductSelectedBrands)
             .WithOne(x => x.ProductBrand)
             .HasForeignKey(x => x.ProductBrandId);
+
+        builder.HasData(
+            new Brand { Id = 9101, Title = "سامسونگ", UrlName = "samsung", IsActive = true, Status = true, Deleted = false },
+            new Brand { Id = 9102, Title = "اپل", UrlName = "apple", IsActive = true, Status = true, Deleted = false },
+            new Brand { Id = 9103, Title = "شیائومی", UrlName = "xiaomi", IsActive = true, Status = true, Deleted = false },
+            new Brand { Id = 9104, Title = "هواوی", UrlName = "huawei", IsActive = true, Status = true, Deleted = false },
+            new Brand { Id = 9105, Title = "لنوو", UrlName = "lenovo", IsActive = true, Status = true, Deleted = false },
+            new Brand { Id = 9106, Title = "ایسوس", UrlName = "asus", IsActive = true, Status = true, Deleted = false },
+            new Brand { Id = 9107, Title = "اچ‌پی", UrlName = "hp", IsActive = true, Status = true, Deleted = false },
+            new Brand { Id = 9108, Title = "دل", UrlName = "dell", IsActive = true, Status = true, Deleted = false },
+            new Brand { Id = 9109, Title = "سونی", UrlName = "sony", IsActive = true, Status = true, Deleted = false },
+            new Brand { Id = 9110, Title = "ال‌جی", UrlName = "lg", IsActive = true, Status = true, Deleted = false },
+            new Brand { Id = 9111, Title = "نایک", UrlName = "nike", IsActive = true, Status = true, Deleted = false },
+            new Brand { Id = 9112, Title = "آدیداس", UrlName = "adidas", IsActive = true, Status = true, Deleted = false },
+            new Brand { Id = 9113, Title = "پوما", UrlName = "puma", IsActive = true, Status = true, Deleted = false },
+            new Brand { Id = 9114, Title = "بوش", UrlName = "bosch", IsActive = true, Status = true, Deleted = false },
+            new Brand { Id = 9115, Title = "فیلیپس", UrlName = "philips", IsActive = true, Status = true, Deleted = false },
+            new Brand { Id = 9116, Title = "لورآل", UrlName = "loreal", IsActive = true, Status = true, Deleted = false });
     }
 }
