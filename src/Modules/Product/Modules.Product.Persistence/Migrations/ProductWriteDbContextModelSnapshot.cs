@@ -18,7 +18,7 @@ namespace Modules.Product.Persistence.Migrations
 #pragma warning disable 612, 618
             modelBuilder
                 .HasDefaultSchema("Product")
-                .HasAnnotation("ProductVersion", "10.0.5")
+                .HasAnnotation("ProductVersion", "10.0.1")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
@@ -112,6 +112,220 @@ namespace Modules.Product.Persistence.Migrations
                         .IsUnique();
 
                     b.ToTable("ProductCategories", "Product");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 9001L,
+                            Deleted = false,
+                            Status = true,
+                            Title = "کالای دیجیتال",
+                            UrlName = "digital"
+                        },
+                        new
+                        {
+                            Id = 9002L,
+                            Deleted = false,
+                            Status = true,
+                            Title = "مد و پوشاک",
+                            UrlName = "fashion"
+                        },
+                        new
+                        {
+                            Id = 9003L,
+                            Deleted = false,
+                            Status = true,
+                            Title = "خانه و زندگی",
+                            UrlName = "home-lifestyle"
+                        },
+                        new
+                        {
+                            Id = 9004L,
+                            Deleted = false,
+                            Status = true,
+                            Title = "زیبایی و سلامت",
+                            UrlName = "beauty-health"
+                        },
+                        new
+                        {
+                            Id = 9011L,
+                            Deleted = false,
+                            ParentId = 9001L,
+                            Status = true,
+                            Title = "موبایل",
+                            UrlName = "mobile"
+                        },
+                        new
+                        {
+                            Id = 9012L,
+                            Deleted = false,
+                            ParentId = 9001L,
+                            Status = true,
+                            Title = "لپتاپ",
+                            UrlName = "laptop"
+                        },
+                        new
+                        {
+                            Id = 9013L,
+                            Deleted = false,
+                            ParentId = 9001L,
+                            Status = true,
+                            Title = "هدفون و هندزفری",
+                            UrlName = "headphones"
+                        },
+                        new
+                        {
+                            Id = 9014L,
+                            Deleted = false,
+                            ParentId = 9001L,
+                            Status = true,
+                            Title = "اسپیکر",
+                            UrlName = "speakers"
+                        },
+                        new
+                        {
+                            Id = 9015L,
+                            Deleted = false,
+                            ParentId = 9001L,
+                            Status = true,
+                            Title = "ساعت هوشمند",
+                            UrlName = "smartwatches"
+                        },
+                        new
+                        {
+                            Id = 9021L,
+                            Deleted = false,
+                            ParentId = 9002L,
+                            Status = true,
+                            Title = "پوشاک زنانه",
+                            UrlName = "women-clothing"
+                        },
+                        new
+                        {
+                            Id = 9022L,
+                            Deleted = false,
+                            ParentId = 9002L,
+                            Status = true,
+                            Title = "پوشاک مردانه",
+                            UrlName = "men-clothing"
+                        },
+                        new
+                        {
+                            Id = 9023L,
+                            Deleted = false,
+                            ParentId = 9002L,
+                            Status = true,
+                            Title = "کفش",
+                            UrlName = "shoes"
+                        },
+                        new
+                        {
+                            Id = 9024L,
+                            Deleted = false,
+                            ParentId = 9002L,
+                            Status = true,
+                            Title = "کیف",
+                            UrlName = "bags"
+                        },
+                        new
+                        {
+                            Id = 9025L,
+                            Deleted = false,
+                            ParentId = 9002L,
+                            Status = true,
+                            Title = "ساعت و اکسسوری",
+                            UrlName = "watches-accessories"
+                        },
+                        new
+                        {
+                            Id = 9031L,
+                            Deleted = false,
+                            ParentId = 9003L,
+                            Status = true,
+                            Title = "لوازم خانه",
+                            UrlName = "home-appliances"
+                        },
+                        new
+                        {
+                            Id = 9032L,
+                            Deleted = false,
+                            ParentId = 9003L,
+                            Status = true,
+                            Title = "آشپزخانه",
+                            UrlName = "kitchen"
+                        },
+                        new
+                        {
+                            Id = 9033L,
+                            Deleted = false,
+                            ParentId = 9003L,
+                            Status = true,
+                            Title = "دکوراسیون",
+                            UrlName = "decoration"
+                        },
+                        new
+                        {
+                            Id = 9034L,
+                            Deleted = false,
+                            ParentId = 9003L,
+                            Status = true,
+                            Title = "نظافت",
+                            UrlName = "cleaning"
+                        },
+                        new
+                        {
+                            Id = 9035L,
+                            Deleted = false,
+                            ParentId = 9003L,
+                            Status = true,
+                            Title = "ابزار کاربردی",
+                            UrlName = "home-tools"
+                        },
+                        new
+                        {
+                            Id = 9041L,
+                            Deleted = false,
+                            ParentId = 9004L,
+                            Status = true,
+                            Title = "مراقبت پوست",
+                            UrlName = "skincare"
+                        },
+                        new
+                        {
+                            Id = 9042L,
+                            Deleted = false,
+                            ParentId = 9004L,
+                            Status = true,
+                            Title = "مراقبت مو",
+                            UrlName = "haircare"
+                        },
+                        new
+                        {
+                            Id = 9043L,
+                            Deleted = false,
+                            ParentId = 9004L,
+                            Status = true,
+                            Title = "عطر و ادکلن",
+                            UrlName = "perfume"
+                        },
+                        new
+                        {
+                            Id = 9044L,
+                            Deleted = false,
+                            ParentId = 9004L,
+                            Status = true,
+                            Title = "آرایشی",
+                            UrlName = "makeup"
+                        },
+                        new
+                        {
+                            Id = 9045L,
+                            Deleted = false,
+                            ParentId = 9004L,
+                            Status = true,
+                            Title = "بهداشت شخصی",
+                            UrlName = "personal-care"
+                        });
                 });
 
             modelBuilder.Entity("Modules.Product.Domain.Entities.Colors.Color", b =>

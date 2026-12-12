@@ -16,7 +16,6 @@ public class ProductWriteDbContext : BaseDbContext
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
-        modelBuilder.ApplyConfigurationsFromAssembly(GetType().Assembly);
     }
     #region DbSet
     public DbSet<Modules.Product.Domain.Entities.Products.Product> Products { get; set; }
