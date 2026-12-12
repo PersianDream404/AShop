@@ -49,4 +49,27 @@ public static class CategoryMapper
             Status = x.Status
         };
     }
+
+    public static Expression<Func<Category, MegaMenuCategoryDto>> ToMegaMenuParentDto()
+    {
+        return category => new MegaMenuCategoryDto
+        {
+            Id = category.Id,
+            Title = category.Title,
+            UrlName = category.UrlName,
+            Icon = category.Icon
+        };
+    }
+
+    public static Expression<Func<Category, MegaMenuSubcategoryDto>> ToMegaMenuSubcategoryDto()
+    {
+        return category => new MegaMenuSubcategoryDto
+        {
+            Id = category.Id,
+            ParentId = category.ParentId!.Value,
+            Title = category.Title,
+            UrlName = category.UrlName,
+            Icon = category.Icon
+        };
+    }
 }

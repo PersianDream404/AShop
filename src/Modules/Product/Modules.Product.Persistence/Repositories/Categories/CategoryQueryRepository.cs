@@ -59,4 +59,40 @@ public class CategoryQueryRepository
             .FirstOrDefaultAsync(ct);
     }
 
+    public async Task<IReadOnlyList<MegaMenuCategoryDto>> GetMegaMenuProjectedAsync(CancellationToken ct)
+    {
+        var parents = await _dbContext.Category
+            .AsNoTracking()
+            .Where(category => category.Status && category.ParentId == null)
+            .OrderBy(category => category.Title)
+            .Select(CategoryMapper.ToMegaMenuParentDto())
+            .ToListAsync(ct);
+
+        if (parents.Count == 0)
+            return parents;
+
+        var parentIds = parents.Select(parent => parent.Id).ToArray();
+        var children = await _dbContext.Category
+            .AsNoTracking()
+            .Where(category =>
+                category.Status &&
+                category.ParentId.HasValue &&
+                parentIds.Contains(category.ParentId.Value))
+            .OrderBy(category => category.Title)
+            .Select(CategoryMapper.ToMegaMenuSubcategoryDto())
+            .ToListAsync(ct);
+
+        var childrenByParentId = children
+            .GroupBy(category => category.ParentId)
+            .ToDictionary(group => group.Key, group => (IReadOnlyList<MegaMenuSubcategoryDto>)group.ToArray());
+
+        foreach (var parent in parents)
+        {
+            if (childrenByParentId.TryGetValue(parent.Id, out var subcategories))
+                parent.Children = subcategories;
+        }
+
+        return parents;
+    }
+
 }

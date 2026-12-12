@@ -12,4 +12,5 @@ public interface ICategoryQueryRepository : IQueryRepository<Category>
     Task<PagedList<GetAllCategoryResponseDto>> GetAllProjectedAsync(GetAllCategoryRequestDto request, CancellationToken ct);
     Task<PagedList<GetSelectListCategoryResponseDto>> GetSelectListProjectedAsync(GetSelectListCategoryRequestDto request, CancellationToken ct);
     Task<GetByIdCategoryResponseDto?> GetByIdProjectedAsync(long id, CancellationToken ct);
+    Task<IReadOnlyList<MegaMenuCategoryDto>> GetMegaMenuProjectedAsync(CancellationToken ct);
 }
