@@ -23,5 +23,13 @@ public sealed class ProductFeaturesCategoryConfiguration
             .WithOne(x => x.ProductFeaturesCategory)
             .HasForeignKey(x => x.ProductFeaturesCategoryId)
             .OnDelete(DeleteBehavior.Cascade);
+
+        builder.HasData(
+            new FeaturesCategory { Id = 9301, Title = "سخت‌افزار و پردازنده", Status = true, Deleted = false },
+            new FeaturesCategory { Id = 9302, Title = "نمایشگر", Status = true, Deleted = false },
+            new FeaturesCategory { Id = 9303, Title = "اتصال و شبکه", Status = true, Deleted = false },
+            new FeaturesCategory { Id = 9304, Title = "پوشاک", Status = true, Deleted = false },
+            new FeaturesCategory { Id = 9305, Title = "لوازم خانگی", Status = true, Deleted = false },
+            new FeaturesCategory { Id = 9306, Title = "زیبایی و سلامت", Status = true, Deleted = false });
     }
 }

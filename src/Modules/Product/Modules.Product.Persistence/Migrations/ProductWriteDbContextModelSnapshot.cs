@@ -666,6 +666,512 @@ namespace Modules.Product.Persistence.Migrations
                     b.HasIndex("ProductFeaturesId");
 
                     b.ToTable("FeaturesValues", "Product");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 9501L,
+                            Deleted = false,
+                            FeatureValue = "Intel Core i5",
+                            ProductFeaturesCategoryId = 9301L,
+                            ProductFeaturesId = 9401L,
+                            Status = true
+                        },
+                        new
+                        {
+                            Id = 9502L,
+                            Deleted = false,
+                            FeatureValue = "Intel Core i7",
+                            ProductFeaturesCategoryId = 9301L,
+                            ProductFeaturesId = 9401L,
+                            Status = true
+                        },
+                        new
+                        {
+                            Id = 9503L,
+                            Deleted = false,
+                            FeatureValue = "AMD Ryzen 7",
+                            ProductFeaturesCategoryId = 9301L,
+                            ProductFeaturesId = 9401L,
+                            Status = true
+                        },
+                        new
+                        {
+                            Id = 9504L,
+                            Deleted = false,
+                            FeatureValue = "4 گیگابایت",
+                            ProductFeaturesCategoryId = 9301L,
+                            ProductFeaturesId = 9402L,
+                            Status = true
+                        },
+                        new
+                        {
+                            Id = 9505L,
+                            Deleted = false,
+                            FeatureValue = "8 گیگابایت",
+                            ProductFeaturesCategoryId = 9301L,
+                            ProductFeaturesId = 9402L,
+                            Status = true
+                        },
+                        new
+                        {
+                            Id = 9506L,
+                            Deleted = false,
+                            FeatureValue = "16 گیگابایت",
+                            ProductFeaturesCategoryId = 9301L,
+                            ProductFeaturesId = 9402L,
+                            Status = true
+                        },
+                        new
+                        {
+                            Id = 9507L,
+                            Deleted = false,
+                            FeatureValue = "32 گیگابایت",
+                            ProductFeaturesCategoryId = 9301L,
+                            ProductFeaturesId = 9402L,
+                            Status = true
+                        },
+                        new
+                        {
+                            Id = 9508L,
+                            Deleted = false,
+                            FeatureValue = "64 گیگابایت",
+                            ProductFeaturesCategoryId = 9301L,
+                            ProductFeaturesId = 9403L,
+                            Status = true
+                        },
+                        new
+                        {
+                            Id = 9509L,
+                            Deleted = false,
+                            FeatureValue = "128 گیگابایت",
+                            ProductFeaturesCategoryId = 9301L,
+                            ProductFeaturesId = 9403L,
+                            Status = true
+                        },
+                        new
+                        {
+                            Id = 9510L,
+                            Deleted = false,
+                            FeatureValue = "256 گیگابایت",
+                            ProductFeaturesCategoryId = 9301L,
+                            ProductFeaturesId = 9403L,
+                            Status = true
+                        },
+                        new
+                        {
+                            Id = 9511L,
+                            Deleted = false,
+                            FeatureValue = "512 گیگابایت",
+                            ProductFeaturesCategoryId = 9301L,
+                            ProductFeaturesId = 9403L,
+                            Status = true
+                        },
+                        new
+                        {
+                            Id = 9512L,
+                            Deleted = false,
+                            FeatureValue = "Android",
+                            ProductFeaturesCategoryId = 9301L,
+                            ProductFeaturesId = 9404L,
+                            Status = true
+                        },
+                        new
+                        {
+                            Id = 9513L,
+                            Deleted = false,
+                            FeatureValue = "iOS",
+                            ProductFeaturesCategoryId = 9301L,
+                            ProductFeaturesId = 9404L,
+                            Status = true
+                        },
+                        new
+                        {
+                            Id = 9514L,
+                            Deleted = false,
+                            FeatureValue = "Windows",
+                            ProductFeaturesCategoryId = 9301L,
+                            ProductFeaturesId = 9404L,
+                            Status = true
+                        },
+                        new
+                        {
+                            Id = 9515L,
+                            Deleted = false,
+                            FeatureValue = "macOS",
+                            ProductFeaturesCategoryId = 9301L,
+                            ProductFeaturesId = 9404L,
+                            Status = true
+                        },
+                        new
+                        {
+                            Id = 9516L,
+                            Deleted = false,
+                            FeatureValue = "6.1 اینچ",
+                            ProductFeaturesCategoryId = 9302L,
+                            ProductFeaturesId = 9405L,
+                            Status = true
+                        },
+                        new
+                        {
+                            Id = 9517L,
+                            Deleted = false,
+                            FeatureValue = "6.7 اینچ",
+                            ProductFeaturesCategoryId = 9302L,
+                            ProductFeaturesId = 9405L,
+                            Status = true
+                        },
+                        new
+                        {
+                            Id = 9518L,
+                            Deleted = false,
+                            FeatureValue = "13.3 اینچ",
+                            ProductFeaturesCategoryId = 9302L,
+                            ProductFeaturesId = 9405L,
+                            Status = true
+                        },
+                        new
+                        {
+                            Id = 9519L,
+                            Deleted = false,
+                            FeatureValue = "15.6 اینچ",
+                            ProductFeaturesCategoryId = 9302L,
+                            ProductFeaturesId = 9405L,
+                            Status = true
+                        },
+                        new
+                        {
+                            Id = 9520L,
+                            Deleted = false,
+                            FeatureValue = "HD",
+                            ProductFeaturesCategoryId = 9302L,
+                            ProductFeaturesId = 9406L,
+                            Status = true
+                        },
+                        new
+                        {
+                            Id = 9521L,
+                            Deleted = false,
+                            FeatureValue = "Full HD",
+                            ProductFeaturesCategoryId = 9302L,
+                            ProductFeaturesId = 9406L,
+                            Status = true
+                        },
+                        new
+                        {
+                            Id = 9522L,
+                            Deleted = false,
+                            FeatureValue = "QHD",
+                            ProductFeaturesCategoryId = 9302L,
+                            ProductFeaturesId = 9406L,
+                            Status = true
+                        },
+                        new
+                        {
+                            Id = 9523L,
+                            Deleted = false,
+                            FeatureValue = "4K",
+                            ProductFeaturesCategoryId = 9302L,
+                            ProductFeaturesId = 9406L,
+                            Status = true
+                        },
+                        new
+                        {
+                            Id = 9524L,
+                            Deleted = false,
+                            FeatureValue = "LCD",
+                            ProductFeaturesCategoryId = 9302L,
+                            ProductFeaturesId = 9407L,
+                            Status = true
+                        },
+                        new
+                        {
+                            Id = 9525L,
+                            Deleted = false,
+                            FeatureValue = "OLED",
+                            ProductFeaturesCategoryId = 9302L,
+                            ProductFeaturesId = 9407L,
+                            Status = true
+                        },
+                        new
+                        {
+                            Id = 9526L,
+                            Deleted = false,
+                            FeatureValue = "AMOLED",
+                            ProductFeaturesCategoryId = 9302L,
+                            ProductFeaturesId = 9407L,
+                            Status = true
+                        },
+                        new
+                        {
+                            Id = 9527L,
+                            Deleted = false,
+                            FeatureValue = "Wi-Fi",
+                            ProductFeaturesCategoryId = 9303L,
+                            ProductFeaturesId = 9408L,
+                            Status = true
+                        },
+                        new
+                        {
+                            Id = 9528L,
+                            Deleted = false,
+                            FeatureValue = "Bluetooth",
+                            ProductFeaturesCategoryId = 9303L,
+                            ProductFeaturesId = 9408L,
+                            Status = true
+                        },
+                        new
+                        {
+                            Id = 9529L,
+                            Deleted = false,
+                            FeatureValue = "5G",
+                            ProductFeaturesCategoryId = 9303L,
+                            ProductFeaturesId = 9408L,
+                            Status = true
+                        },
+                        new
+                        {
+                            Id = 9530L,
+                            Deleted = false,
+                            FeatureValue = "XS",
+                            ProductFeaturesCategoryId = 9304L,
+                            ProductFeaturesId = 9409L,
+                            Status = true
+                        },
+                        new
+                        {
+                            Id = 9531L,
+                            Deleted = false,
+                            FeatureValue = "S",
+                            ProductFeaturesCategoryId = 9304L,
+                            ProductFeaturesId = 9409L,
+                            Status = true
+                        },
+                        new
+                        {
+                            Id = 9532L,
+                            Deleted = false,
+                            FeatureValue = "M",
+                            ProductFeaturesCategoryId = 9304L,
+                            ProductFeaturesId = 9409L,
+                            Status = true
+                        },
+                        new
+                        {
+                            Id = 9533L,
+                            Deleted = false,
+                            FeatureValue = "L",
+                            ProductFeaturesCategoryId = 9304L,
+                            ProductFeaturesId = 9409L,
+                            Status = true
+                        },
+                        new
+                        {
+                            Id = 9534L,
+                            Deleted = false,
+                            FeatureValue = "XL",
+                            ProductFeaturesCategoryId = 9304L,
+                            ProductFeaturesId = 9409L,
+                            Status = true
+                        },
+                        new
+                        {
+                            Id = 9535L,
+                            Deleted = false,
+                            FeatureValue = "XXL",
+                            ProductFeaturesCategoryId = 9304L,
+                            ProductFeaturesId = 9409L,
+                            Status = true
+                        },
+                        new
+                        {
+                            Id = 9536L,
+                            Deleted = false,
+                            FeatureValue = "پنبه",
+                            ProductFeaturesCategoryId = 9304L,
+                            ProductFeaturesId = 9410L,
+                            Status = true
+                        },
+                        new
+                        {
+                            Id = 9537L,
+                            Deleted = false,
+                            FeatureValue = "پلی‌استر",
+                            ProductFeaturesCategoryId = 9304L,
+                            ProductFeaturesId = 9410L,
+                            Status = true
+                        },
+                        new
+                        {
+                            Id = 9538L,
+                            Deleted = false,
+                            FeatureValue = "چرم",
+                            ProductFeaturesCategoryId = 9304L,
+                            ProductFeaturesId = 9410L,
+                            Status = true
+                        },
+                        new
+                        {
+                            Id = 9539L,
+                            Deleted = false,
+                            FeatureValue = "زنانه",
+                            ProductFeaturesCategoryId = 9304L,
+                            ProductFeaturesId = 9411L,
+                            Status = true
+                        },
+                        new
+                        {
+                            Id = 9540L,
+                            Deleted = false,
+                            FeatureValue = "مردانه",
+                            ProductFeaturesCategoryId = 9304L,
+                            ProductFeaturesId = 9411L,
+                            Status = true
+                        },
+                        new
+                        {
+                            Id = 9541L,
+                            Deleted = false,
+                            FeatureValue = "یونیسکس",
+                            ProductFeaturesCategoryId = 9304L,
+                            ProductFeaturesId = 9411L,
+                            Status = true
+                        },
+                        new
+                        {
+                            Id = 9542L,
+                            Deleted = false,
+                            FeatureValue = "500 وات",
+                            ProductFeaturesCategoryId = 9305L,
+                            ProductFeaturesId = 9412L,
+                            Status = true
+                        },
+                        new
+                        {
+                            Id = 9543L,
+                            Deleted = false,
+                            FeatureValue = "1000 وات",
+                            ProductFeaturesCategoryId = 9305L,
+                            ProductFeaturesId = 9412L,
+                            Status = true
+                        },
+                        new
+                        {
+                            Id = 9544L,
+                            Deleted = false,
+                            FeatureValue = "1500 وات",
+                            ProductFeaturesCategoryId = 9305L,
+                            ProductFeaturesId = 9412L,
+                            Status = true
+                        },
+                        new
+                        {
+                            Id = 9545L,
+                            Deleted = false,
+                            FeatureValue = "2000 وات",
+                            ProductFeaturesCategoryId = 9305L,
+                            ProductFeaturesId = 9412L,
+                            Status = true
+                        },
+                        new
+                        {
+                            Id = 9546L,
+                            Deleted = false,
+                            FeatureValue = "1 لیتر",
+                            ProductFeaturesCategoryId = 9305L,
+                            ProductFeaturesId = 9413L,
+                            Status = true
+                        },
+                        new
+                        {
+                            Id = 9547L,
+                            Deleted = false,
+                            FeatureValue = "1.5 لیتر",
+                            ProductFeaturesCategoryId = 9305L,
+                            ProductFeaturesId = 9413L,
+                            Status = true
+                        },
+                        new
+                        {
+                            Id = 9548L,
+                            Deleted = false,
+                            FeatureValue = "2 لیتر",
+                            ProductFeaturesCategoryId = 9305L,
+                            ProductFeaturesId = 9413L,
+                            Status = true
+                        },
+                        new
+                        {
+                            Id = 9549L,
+                            Deleted = false,
+                            FeatureValue = "5 لیتر",
+                            ProductFeaturesCategoryId = 9305L,
+                            ProductFeaturesId = 9413L,
+                            Status = true
+                        },
+                        new
+                        {
+                            Id = 9550L,
+                            Deleted = false,
+                            FeatureValue = "معمولی",
+                            ProductFeaturesCategoryId = 9306L,
+                            ProductFeaturesId = 9414L,
+                            Status = true
+                        },
+                        new
+                        {
+                            Id = 9551L,
+                            Deleted = false,
+                            FeatureValue = "خشک",
+                            ProductFeaturesCategoryId = 9306L,
+                            ProductFeaturesId = 9414L,
+                            Status = true
+                        },
+                        new
+                        {
+                            Id = 9552L,
+                            Deleted = false,
+                            FeatureValue = "چرب",
+                            ProductFeaturesCategoryId = 9306L,
+                            ProductFeaturesId = 9414L,
+                            Status = true
+                        },
+                        new
+                        {
+                            Id = 9553L,
+                            Deleted = false,
+                            FeatureValue = "مختلط",
+                            ProductFeaturesCategoryId = 9306L,
+                            ProductFeaturesId = 9414L,
+                            Status = true
+                        },
+                        new
+                        {
+                            Id = 9554L,
+                            Deleted = false,
+                            FeatureValue = "گلی",
+                            ProductFeaturesCategoryId = 9306L,
+                            ProductFeaturesId = 9415L,
+                            Status = true
+                        },
+                        new
+                        {
+                            Id = 9555L,
+                            Deleted = false,
+                            FeatureValue = "چوبی",
+                            ProductFeaturesCategoryId = 9306L,
+                            ProductFeaturesId = 9415L,
+                            Status = true
+                        },
+                        new
+                        {
+                            Id = 9556L,
+                            Deleted = false,
+                            FeatureValue = "مرکباتی",
+                            ProductFeaturesCategoryId = 9306L,
+                            ProductFeaturesId = 9415L,
+                            Status = true
+                        });
                 });
 
             modelBuilder.Entity("Modules.Product.Domain.Entities.Features.ProductFeatures", b =>
@@ -689,6 +1195,113 @@ namespace Modules.Product.Persistence.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("ProductFeatures", "Product");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 9401L,
+                            Deleted = false,
+                            Status = true,
+                            Title = "پردازنده"
+                        },
+                        new
+                        {
+                            Id = 9402L,
+                            Deleted = false,
+                            Status = true,
+                            Title = "حافظه RAM"
+                        },
+                        new
+                        {
+                            Id = 9403L,
+                            Deleted = false,
+                            Status = true,
+                            Title = "حافظه داخلی"
+                        },
+                        new
+                        {
+                            Id = 9404L,
+                            Deleted = false,
+                            Status = true,
+                            Title = "سیستم‌عامل"
+                        },
+                        new
+                        {
+                            Id = 9405L,
+                            Deleted = false,
+                            Status = true,
+                            Title = "اندازه نمایشگر"
+                        },
+                        new
+                        {
+                            Id = 9406L,
+                            Deleted = false,
+                            Status = true,
+                            Title = "وضوح تصویر"
+                        },
+                        new
+                        {
+                            Id = 9407L,
+                            Deleted = false,
+                            Status = true,
+                            Title = "نوع پنل"
+                        },
+                        new
+                        {
+                            Id = 9408L,
+                            Deleted = false,
+                            Status = true,
+                            Title = "نوع اتصال"
+                        },
+                        new
+                        {
+                            Id = 9409L,
+                            Deleted = false,
+                            Status = true,
+                            Title = "سایز"
+                        },
+                        new
+                        {
+                            Id = 9410L,
+                            Deleted = false,
+                            Status = true,
+                            Title = "جنس"
+                        },
+                        new
+                        {
+                            Id = 9411L,
+                            Deleted = false,
+                            Status = true,
+                            Title = "مناسب برای"
+                        },
+                        new
+                        {
+                            Id = 9412L,
+                            Deleted = false,
+                            Status = true,
+                            Title = "توان مصرفی"
+                        },
+                        new
+                        {
+                            Id = 9413L,
+                            Deleted = false,
+                            Status = true,
+                            Title = "ظرفیت"
+                        },
+                        new
+                        {
+                            Id = 9414L,
+                            Deleted = false,
+                            Status = true,
+                            Title = "نوع پوست"
+                        },
+                        new
+                        {
+                            Id = 9415L,
+                            Deleted = false,
+                            Status = true,
+                            Title = "رایحه"
+                        });
                 });
 
             modelBuilder.Entity("Modules.Product.Domain.Entities.FeaturesCategories.FeaturesCategory", b =>
@@ -715,6 +1328,50 @@ namespace Modules.Product.Persistence.Migrations
                     b.HasIndex("Title");
 
                     b.ToTable("ProductFeaturesCategories", "Product");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 9301L,
+                            Deleted = false,
+                            Status = true,
+                            Title = "سخت‌افزار و پردازنده"
+                        },
+                        new
+                        {
+                            Id = 9302L,
+                            Deleted = false,
+                            Status = true,
+                            Title = "نمایشگر"
+                        },
+                        new
+                        {
+                            Id = 9303L,
+                            Deleted = false,
+                            Status = true,
+                            Title = "اتصال و شبکه"
+                        },
+                        new
+                        {
+                            Id = 9304L,
+                            Deleted = false,
+                            Status = true,
+                            Title = "پوشاک"
+                        },
+                        new
+                        {
+                            Id = 9305L,
+                            Deleted = false,
+                            Status = true,
+                            Title = "لوازم خانگی"
+                        },
+                        new
+                        {
+                            Id = 9306L,
+                            Deleted = false,
+                            Status = true,
+                            Title = "زیبایی و سلامت"
+                        });
                 });
 
             modelBuilder.Entity("Modules.Product.Domain.Entities.Products.Product", b =>
