@@ -34,5 +34,21 @@ public sealed class ProductSelectedCategoryConfiguration
         // جلوگیری از ثبت تکراری
         builder.HasIndex(x => new { x.ProductId, x.ProductCategoryId })
             .IsUnique();
+
+        builder.HasData(
+            new ProductSelectedCategory { Id = 9701, ProductId = 9601, ProductCategoryId = 9001, Status = true, Deleted = false },
+            new ProductSelectedCategory { Id = 9702, ProductId = 9601, ProductCategoryId = 9011, Status = true, Deleted = false },
+            new ProductSelectedCategory { Id = 9703, ProductId = 9602, ProductCategoryId = 9001, Status = true, Deleted = false },
+            new ProductSelectedCategory { Id = 9704, ProductId = 9602, ProductCategoryId = 9011, Status = true, Deleted = false },
+            new ProductSelectedCategory { Id = 9705, ProductId = 9603, ProductCategoryId = 9001, Status = true, Deleted = false },
+            new ProductSelectedCategory { Id = 9706, ProductId = 9603, ProductCategoryId = 9012, Status = true, Deleted = false },
+            new ProductSelectedCategory { Id = 9707, ProductId = 9604, ProductCategoryId = 9001, Status = true, Deleted = false },
+            new ProductSelectedCategory { Id = 9708, ProductId = 9604, ProductCategoryId = 9013, Status = true, Deleted = false },
+            new ProductSelectedCategory { Id = 9709, ProductId = 9605, ProductCategoryId = 9002, Status = true, Deleted = false },
+            new ProductSelectedCategory { Id = 9710, ProductId = 9605, ProductCategoryId = 9022, Status = true, Deleted = false },
+            new ProductSelectedCategory { Id = 9711, ProductId = 9606, ProductCategoryId = 9003, Status = true, Deleted = false },
+            new ProductSelectedCategory { Id = 9712, ProductId = 9606, ProductCategoryId = 9032, Status = true, Deleted = false },
+            new ProductSelectedCategory { Id = 9713, ProductId = 9607, ProductCategoryId = 9004, Status = true, Deleted = false },
+            new ProductSelectedCategory { Id = 9714, ProductId = 9607, ProductCategoryId = 9041, Status = true, Deleted = false });
     }
 }
