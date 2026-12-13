@@ -61,12 +61,12 @@ public class GetByIdProductResponseDto
     public IEnumerable<GetByIdProductCategoriesSelectListResponseDto> Categories { get; set; } = [];
     public IEnumerable<GetByIdProductBrandsSelectListResponseDto> Brands { get; set; } = [];
 }
-public record GetByIdProductColorsSelectListResponseDto(long Id,string Name);
+public record GetByIdProductColorsSelectListResponseDto(long Id,string Name,string Code);
 public record GetByIdProductCategoriesSelectListResponseDto(long Id,string Name);
 public record GetByIdProductBrandsSelectListResponseDto(long Id,string Name);
 
 
-public record GetByIdProductSelectedFeaturesRequestDto(long Id, long? ProductFeaturesCategoryId, long? ProductFeaturesId, string FeatureValue);
+public record GetByIdProductSelectedFeaturesRequestDto(long Id, long? ProductFeaturesCategoryId, long? ProductFeaturesId, string FeatureValue, string? ProductFeaturesCategoryTitle, string? ProductFeaturesTitle);
 
 public record GetByIdProductGalleryRequestDto(
     long Id,

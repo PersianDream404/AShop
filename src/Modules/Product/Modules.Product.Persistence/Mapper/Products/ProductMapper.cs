@@ -26,8 +26,8 @@ public static class ProductMapper
             IsActive=x.Status,
             Brands=x.ProductSelectedBrands.Select(z=> new GetByIdProductBrandsSelectListResponseDto(z.ProductBrandId,z.ProductBrand.Title)),
             Categories=x.ProductSelectedCategories.Select(z=> new GetByIdProductCategoriesSelectListResponseDto(z.ProductCategoryId,z.ProductCategory.Title)),
-            Colors=x.ProductSelectedColors.Select(z=> new GetByIdProductColorsSelectListResponseDto(z.ProductColorId,z.ProductColor.ColorName)),
-            ProductFeatures=x.ProductFeatures.Select(z=> new GetByIdProductSelectedFeaturesRequestDto(z.Id,z.ProductFeaturesCategoryId,z.ProductFeaturesId,z.FeatureValue)),
+            Colors=x.ProductSelectedColors.Select(z=> new GetByIdProductColorsSelectListResponseDto(z.ProductColorId,z.ProductColor.ColorName,z.ProductColor.ColorCode)),
+            ProductFeatures=x.ProductFeatures.Select(z=> new GetByIdProductSelectedFeaturesRequestDto(z.Id,z.ProductFeaturesCategoryId,z.ProductFeaturesId,z.FeatureValue, z.ProductFeaturesCategory!=null?z.ProductFeaturesCategory.Title:null, z.ProductFeatures!=null?z.ProductFeatures.Title:null)),
             ProductGalleries=x.ProductGalleries.Select(z=> new GetByIdProductGalleryRequestDto(z.Id,z.DisplayPriority,z.Image)),
         };
     }
