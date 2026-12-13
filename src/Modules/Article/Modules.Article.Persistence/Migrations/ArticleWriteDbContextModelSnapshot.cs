@@ -18,7 +18,7 @@ namespace Modules.Article.Persistence.Migrations
 #pragma warning disable 612, 618
             modelBuilder
                 .HasDefaultSchema("Article")
-                .HasAnnotation("ProductVersion", "10.0.5")
+                .HasAnnotation("ProductVersion", "10.0.1")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
@@ -36,6 +36,58 @@ namespace Modules.Article.Persistence.Migrations
                     b.HasIndex("CategoryId");
 
                     b.ToTable("ArticleCategories", "Article");
+
+                    b.HasData(
+                        new
+                        {
+                            ArticleId = 3101L,
+                            CategoryId = 9001L
+                        },
+                        new
+                        {
+                            ArticleId = 3101L,
+                            CategoryId = 9011L
+                        },
+                        new
+                        {
+                            ArticleId = 3102L,
+                            CategoryId = 9001L
+                        },
+                        new
+                        {
+                            ArticleId = 3102L,
+                            CategoryId = 9011L
+                        },
+                        new
+                        {
+                            ArticleId = 3103L,
+                            CategoryId = 9001L
+                        },
+                        new
+                        {
+                            ArticleId = 3103L,
+                            CategoryId = 9012L
+                        },
+                        new
+                        {
+                            ArticleId = 3104L,
+                            CategoryId = 9002L
+                        },
+                        new
+                        {
+                            ArticleId = 3104L,
+                            CategoryId = 9022L
+                        },
+                        new
+                        {
+                            ArticleId = 3105L,
+                            CategoryId = 9003L
+                        },
+                        new
+                        {
+                            ArticleId = 3105L,
+                            CategoryId = 9032L
+                        });
                 });
 
             modelBuilder.Entity("Modules.Article.Domain.Entities.ArticleEntity", b =>
@@ -94,6 +146,78 @@ namespace Modules.Article.Persistence.Migrations
                         .IsUnique();
 
                     b.ToTable("Articles", "Article");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 3101L,
+                            AuthorName = "تیم تحریریه AShop",
+                            Content = "انتخاب گوشی موبایل زمانی ساده‌تر می‌شود که ابتدا نیاز روزمره و بودجه خود را مشخص کنید. برای استفاده معمولی، عمر باتری، کیفیت نمایشگر و پشتیبانی نرم‌افزاری اهمیت زیادی دارند. اگر عکاسی می‌کنید، کیفیت دوربین در نور کم و لرزش‌گیر را بررسی کنید. حافظه داخلی را متناسب با تعداد برنامه‌ها و فایل‌ها انتخاب کنید و پیش از خرید، سازگاری شبکه و مدت گارانتی را هم بسنجید.",
+                            CreatedAt = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Deleted = false,
+                            IsPublish = true,
+                            PublishedAt = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            ShortDescription = "برای انتخاب گوشی مناسب، از نوع استفاده و بودجه شروع کنید و سپس نمایشگر، دوربین، باتری و حافظه را مقایسه کنید.",
+                            Slug = "mobile-phone-buying-guide",
+                            Status = true,
+                            Title = "راهنمای خرید گوشی موبایل؛ چه مشخصاتی مهم‌تر است؟"
+                        },
+                        new
+                        {
+                            Id = 3102L,
+                            AuthorName = "تیم تحریریه AShop",
+                            Content = "روشنایی نمایشگر را متناسب با محیط تنظیم کنید و دسترسی برنامه‌های غیرضروری به موقعیت مکانی را محدود کنید. قابلیت ذخیره انرژی در زمان‌هایی که شارژر در دسترس نیست مفید است. از شارژر استاندارد و کابل سالم استفاده کنید و گوشی را برای مدت طولانی در محیط بسیار گرم رها نکنید. سلامت باتری را نیز از بخش تنظیمات دستگاه بررسی کنید.",
+                            CreatedAt = new DateTime(2026, 12, 3, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Deleted = false,
+                            IsPublish = true,
+                            PublishedAt = new DateTime(2026, 12, 3, 0, 0, 0, 0, DateTimeKind.Utc),
+                            ShortDescription = "با چند تنظیم ساده و عادت درست در شارژ، می‌توانید مصرف روزانه باتری گوشی را بهتر مدیریت کنید.",
+                            Slug = "how-to-improve-phone-battery-life",
+                            Status = true,
+                            Title = "چطور عمر باتری گوشی را بیشتر کنیم؟"
+                        },
+                        new
+                        {
+                            Id = 3103L,
+                            AuthorName = "تیم تحریریه AShop",
+                            Content = "برای کارهای درسی، وب‌گردی و نرم‌افزارهای اداری، یک لپ‌تاپ سبک با حافظه SSD و شارژدهی مناسب انتخاب خوبی است. اجرای نرم‌افزارهای مهندسی، طراحی یا تدوین به پردازنده قوی‌تر، حافظه RAM بیشتر و گاهی کارت گرافیک مجزا نیاز دارد. اندازه نمایشگر و وزن دستگاه را با توجه به رفت‌وآمد روزانه بسنجید و تعداد درگاه‌های موردنیاز خود را پیش از خرید بررسی کنید.",
+                            CreatedAt = new DateTime(2026, 12, 5, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Deleted = false,
+                            IsPublish = true,
+                            PublishedAt = new DateTime(2026, 12, 5, 0, 0, 0, 0, DateTimeKind.Utc),
+                            ShortDescription = "پردازنده، حافظه، وزن و شارژدهی را بر اساس رشته تحصیلی و نرم‌افزارهایی که استفاده می‌کنید انتخاب کنید.",
+                            Slug = "laptop-buying-guide-for-students",
+                            Status = true,
+                            Title = "راهنمای انتخاب لپ‌تاپ برای دانشجو و کار روزمره"
+                        },
+                        new
+                        {
+                            Id = 3104L,
+                            AuthorName = "تیم تحریریه AShop",
+                            Content = "برای انتخاب سایز لباس، متر را بدون کشیدن بیش از حد دور بدن قرار دهید و اندازه‌ها را یادداشت کنید. دور سینه، دور کمر و دور باسن از اندازه‌های اصلی هستند. سپس آن‌ها را با جدول سایزبندی همان برند مقایسه کنید؛ سایزها ممکن است بین تولیدکنندگان متفاوت باشند. برای لباس‌های آزاد یا جذب، فرم موردنظر و توضیحات محصول را نیز در نظر بگیرید.",
+                            CreatedAt = new DateTime(2026, 12, 7, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Deleted = false,
+                            IsPublish = true,
+                            PublishedAt = new DateTime(2026, 12, 7, 0, 0, 0, 0, DateTimeKind.Utc),
+                            ShortDescription = "با اندازه‌گیری دور سینه، کمر و باسن و بررسی جدول هر برند، احتمال انتخاب سایز نامناسب را کاهش دهید.",
+                            Slug = "how-to-choose-clothing-size",
+                            Status = true,
+                            Title = "راهنمای انتخاب سایز لباس؛ اندازه‌گیری دقیق در خانه"
+                        },
+                        new
+                        {
+                            Id = 3105L,
+                            AuthorName = "تیم تحریریه AShop",
+                            Content = "پیش از خرید لوازم برقی کوچک آشپزخانه، مشخص کنید دستگاه را چند بار و برای چه تعداد نفر استفاده می‌کنید. ظرفیت و توان مصرفی باید با نیاز شما متناسب باشد. قطعات قابل شست‌وشو، ایمنی، ابعاد دستگاه و در دسترس بودن خدمات پس از فروش را بررسی کنید. خواندن دفترچه راهنما و رعایت دستورالعمل تمیزکاری به حفظ کارایی دستگاه کمک می‌کند.",
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Deleted = false,
+                            IsPublish = true,
+                            PublishedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            ShortDescription = "ظرفیت، توان مصرفی، سهولت شست‌وشو و خدمات پس از فروش را پیش از خرید لوازم آشپزخانه مقایسه کنید.",
+                            Slug = "small-kitchen-appliances-buying-guide",
+                            Status = true,
+                            Title = "راهنمای خرید لوازم برقی کوچک آشپزخانه"
+                        });
                 });
 
             modelBuilder.Entity("Modules.Article.Persistence.ReadModels.ProductCategoryReadModel", b =>
