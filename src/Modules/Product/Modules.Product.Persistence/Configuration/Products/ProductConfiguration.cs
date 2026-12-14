@@ -37,6 +37,15 @@ public class ProductConfiguration : IEntityTypeConfiguration<Modules.Product.Dom
                 .HasMaxLength(500);
             image.Property(file => file.FileId)
                 .HasColumnName("FileId");
+
+            image.HasData(
+                new { ProductId = 9601L, Url = "https://placehold.co/600x600?text=iPhone+15", FileId = (long?)null },
+                new { ProductId = 9602L, Url = "https://placehold.co/600x600?text=Galaxy+A55", FileId = (long?)null },
+                new { ProductId = 9603L, Url = "https://placehold.co/600x600?text=ASUS+Vivobook+15", FileId = (long?)null },
+                new { ProductId = 9604L, Url = "https://placehold.co/600x600?text=Sony+WH-1000XM5", FileId = (long?)null },
+                new { ProductId = 9605L, Url = "https://placehold.co/600x600?text=Nike+T-Shirt", FileId = (long?)null },
+                new { ProductId = 9606L, Url = "https://placehold.co/600x600?text=Philips+Kettle", FileId = (long?)null },
+                new { ProductId = 9607L, Url = "https://placehold.co/600x600?text=Loreal+Moisturizer", FileId = (long?)null });
         });
 
 

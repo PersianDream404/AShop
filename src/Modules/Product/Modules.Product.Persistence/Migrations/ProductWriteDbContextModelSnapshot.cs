@@ -18,7 +18,7 @@ namespace Modules.Product.Persistence.Migrations
 #pragma warning disable 612, 618
             modelBuilder
                 .HasDefaultSchema("Product")
-                .HasAnnotation("ProductVersion", "10.0.1")
+                .HasAnnotation("ProductVersion", "10.0.5")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
@@ -1648,6 +1648,120 @@ namespace Modules.Product.Persistence.Migrations
                     b.HasIndex("ProductId", "DisplayPriority");
 
                     b.ToTable("ProductGalleries", "Product");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 10101L,
+                            Deleted = false,
+                            DisplayPriority = 1,
+                            ProductId = 9601L,
+                            Status = true
+                        },
+                        new
+                        {
+                            Id = 10102L,
+                            Deleted = false,
+                            DisplayPriority = 2,
+                            ProductId = 9601L,
+                            Status = true
+                        },
+                        new
+                        {
+                            Id = 10103L,
+                            Deleted = false,
+                            DisplayPriority = 1,
+                            ProductId = 9602L,
+                            Status = true
+                        },
+                        new
+                        {
+                            Id = 10104L,
+                            Deleted = false,
+                            DisplayPriority = 2,
+                            ProductId = 9602L,
+                            Status = true
+                        },
+                        new
+                        {
+                            Id = 10105L,
+                            Deleted = false,
+                            DisplayPriority = 1,
+                            ProductId = 9603L,
+                            Status = true
+                        },
+                        new
+                        {
+                            Id = 10106L,
+                            Deleted = false,
+                            DisplayPriority = 2,
+                            ProductId = 9603L,
+                            Status = true
+                        },
+                        new
+                        {
+                            Id = 10107L,
+                            Deleted = false,
+                            DisplayPriority = 1,
+                            ProductId = 9604L,
+                            Status = true
+                        },
+                        new
+                        {
+                            Id = 10108L,
+                            Deleted = false,
+                            DisplayPriority = 2,
+                            ProductId = 9604L,
+                            Status = true
+                        },
+                        new
+                        {
+                            Id = 10109L,
+                            Deleted = false,
+                            DisplayPriority = 1,
+                            ProductId = 9605L,
+                            Status = true
+                        },
+                        new
+                        {
+                            Id = 10110L,
+                            Deleted = false,
+                            DisplayPriority = 2,
+                            ProductId = 9605L,
+                            Status = true
+                        },
+                        new
+                        {
+                            Id = 10111L,
+                            Deleted = false,
+                            DisplayPriority = 1,
+                            ProductId = 9606L,
+                            Status = true
+                        },
+                        new
+                        {
+                            Id = 10112L,
+                            Deleted = false,
+                            DisplayPriority = 2,
+                            ProductId = 9606L,
+                            Status = true
+                        },
+                        new
+                        {
+                            Id = 10113L,
+                            Deleted = false,
+                            DisplayPriority = 1,
+                            ProductId = 9607L,
+                            Status = true
+                        },
+                        new
+                        {
+                            Id = 10114L,
+                            Deleted = false,
+                            DisplayPriority = 2,
+                            ProductId = 9607L,
+                            Status = true
+                        });
                 });
 
             modelBuilder.Entity("Modules.Product.Domain.Entities.Products.ProductSelectedBrands", b =>
@@ -2314,6 +2428,43 @@ namespace Modules.Product.Persistence.Migrations
 
                             b1.WithOwner()
                                 .HasForeignKey("ProductId");
+
+                            b1.HasData(
+                                new
+                                {
+                                    ProductId = 9601L,
+                                    Url = "https://placehold.co/600x600?text=iPhone+15"
+                                },
+                                new
+                                {
+                                    ProductId = 9602L,
+                                    Url = "https://placehold.co/600x600?text=Galaxy+A55"
+                                },
+                                new
+                                {
+                                    ProductId = 9603L,
+                                    Url = "https://placehold.co/600x600?text=ASUS+Vivobook+15"
+                                },
+                                new
+                                {
+                                    ProductId = 9604L,
+                                    Url = "https://placehold.co/600x600?text=Sony+WH-1000XM5"
+                                },
+                                new
+                                {
+                                    ProductId = 9605L,
+                                    Url = "https://placehold.co/600x600?text=Nike+T-Shirt"
+                                },
+                                new
+                                {
+                                    ProductId = 9606L,
+                                    Url = "https://placehold.co/600x600?text=Philips+Kettle"
+                                },
+                                new
+                                {
+                                    ProductId = 9607L,
+                                    Url = "https://placehold.co/600x600?text=Loreal+Moisturizer"
+                                });
                         });
 
                     b.Navigation("Image");
@@ -2393,6 +2544,78 @@ namespace Modules.Product.Persistence.Migrations
 
                             b1.WithOwner()
                                 .HasForeignKey("ProductGalleryId");
+
+                            b1.HasData(
+                                new
+                                {
+                                    ProductGalleryId = 10101L,
+                                    Url = "https://placehold.co/600x600?text=iPhone+15+Front"
+                                },
+                                new
+                                {
+                                    ProductGalleryId = 10102L,
+                                    Url = "https://placehold.co/600x600?text=iPhone+15+Back"
+                                },
+                                new
+                                {
+                                    ProductGalleryId = 10103L,
+                                    Url = "https://placehold.co/600x600?text=Galaxy+A55+Front"
+                                },
+                                new
+                                {
+                                    ProductGalleryId = 10104L,
+                                    Url = "https://placehold.co/600x600?text=Galaxy+A55+Back"
+                                },
+                                new
+                                {
+                                    ProductGalleryId = 10105L,
+                                    Url = "https://placehold.co/600x600?text=ASUS+Vivobook+15+Side"
+                                },
+                                new
+                                {
+                                    ProductGalleryId = 10106L,
+                                    Url = "https://placehold.co/600x600?text=ASUS+Vivobook+15+Keyboard"
+                                },
+                                new
+                                {
+                                    ProductGalleryId = 10107L,
+                                    Url = "https://placehold.co/600x600?text=Sony+WH-1000XM5+Side"
+                                },
+                                new
+                                {
+                                    ProductGalleryId = 10108L,
+                                    Url = "https://placehold.co/600x600?text=Sony+WH-1000XM5+Case"
+                                },
+                                new
+                                {
+                                    ProductGalleryId = 10109L,
+                                    Url = "https://placehold.co/600x600?text=Nike+T-Shirt+Front"
+                                },
+                                new
+                                {
+                                    ProductGalleryId = 10110L,
+                                    Url = "https://placehold.co/600x600?text=Nike+T-Shirt+Back"
+                                },
+                                new
+                                {
+                                    ProductGalleryId = 10111L,
+                                    Url = "https://placehold.co/600x600?text=Philips+Kettle+Side"
+                                },
+                                new
+                                {
+                                    ProductGalleryId = 10112L,
+                                    Url = "https://placehold.co/600x600?text=Philips+Kettle+Details"
+                                },
+                                new
+                                {
+                                    ProductGalleryId = 10113L,
+                                    Url = "https://placehold.co/600x600?text=Loreal+Moisturizer+Front"
+                                },
+                                new
+                                {
+                                    ProductGalleryId = 10114L,
+                                    Url = "https://placehold.co/600x600?text=Loreal+Moisturizer+Details"
+                                });
                         });
 
                     b.Navigation("Image")

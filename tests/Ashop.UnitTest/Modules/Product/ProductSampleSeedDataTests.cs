@@ -24,6 +24,7 @@ public class ProductSampleSeedDataTests
         await context.Database.EnsureCreatedAsync();
 
         var products = await context.Set<ProductEntity>().AsNoTracking().ToListAsync();
+        var galleries = await context.Set<ProductGallery>().AsNoTracking().ToListAsync();
         var selectedCategories = await context.Set<ProductSelectedCategory>().AsNoTracking().ToListAsync();
         var selectedBrands = await context.Set<ProductSelectedBrands>().AsNoTracking().ToListAsync();
         var selectedColors = await context.Set<ProductSelectedColors>().AsNoTracking().ToListAsync();
@@ -44,6 +45,15 @@ public class ProductSampleSeedDataTests
 
         products.Should().HaveCount(7);
         products.Should().OnlyContain(product => product.Status && product.Price > 0);
+        products.Should().OnlyContain(product =>
+            product.Image != null &&
+            !string.IsNullOrWhiteSpace(product.Image.Url));
+        galleries.Should().HaveCount(14);
+        galleries.Should().OnlyContain(gallery =>
+            productIds.Contains(gallery.ProductId) &&
+            !string.IsNullOrWhiteSpace(gallery.Image.Url));
+        galleries.GroupBy(gallery => gallery.ProductId)
+            .Should().OnlyContain(group => group.Count() == 2);
         selectedCategories.Should().HaveCount(14);
         selectedCategories.Should().OnlyContain(selection =>
             productIds.Contains(selection.ProductId) &&
