@@ -31,7 +31,9 @@ public class ProductQueryRepository
             .WhereIf(!string.IsNullOrEmpty(request.Q),x=>x.Title.Contains(request.Q!));
 
 
-        var result = await query.ToPagedListAsync(ProductMapper.ToGetAllDto(), request.PageNumber, request.PageSize,ct);
+        var result = await query
+            .OrderByDescending(x=>x.Id)
+            .ToPagedListAsync(ProductMapper.ToGetAllDto(), request.PageNumber, request.PageSize,ct);
         return result;
 
     }
@@ -71,7 +73,7 @@ public class ProductQueryRepository
       .WhereIf(!string.IsNullOrEmpty(request.Q), x => x.Title.Contains(request.Q!));
 
 
-        var result = await query.ToPagedListAsync(ProductMapper.ToGetAllSelectListDto(), request.PageNumber, request.PageSize, ct);
+        var result = await query.OrderByDescending(x => x.Id).ToPagedListAsync(ProductMapper.ToGetAllSelectListDto(), request.PageNumber, request.PageSize, ct);
         return result;
     }
 }
